@@ -12,6 +12,7 @@ permissions: {}
 
 jobs:
   lane-maintenance:
+    name: Reusable SOTA 24/5 Lane Maintenance Gate
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -70,6 +71,10 @@ jobs:
           printf '%s\n' "$TEST_OUT"
           if ! printf '%s\n' "$TEST_OUT" | grep -Eq '^Ran [1-9][0-9]* tests? in '; then
             echo "FAIL: unittest discovered 0 tests in tests/ (fail-closed)." >&2
+            exit 1
+          fi
+          if ! printf '%s\n' "$TEST_OUT" | grep -Eq '^OK$'; then
+            echo "FAIL: unittest did not complete with clean zero-skip OK (fail-closed)." >&2
             exit 1
           fi
           CHECKS_RUN=$((CHECKS_RUN + 1))

@@ -12,6 +12,7 @@ permissions: {}
 
 jobs:
   lane-maintenance:
+    name: Reusable SOTA 24/5 Lane Maintenance Gate
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

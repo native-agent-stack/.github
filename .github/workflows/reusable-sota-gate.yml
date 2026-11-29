@@ -12,6 +12,7 @@ permissions: {}
 
 jobs:
   sota-gate:
+    name: Reusable SOTA Deterministic Gate
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

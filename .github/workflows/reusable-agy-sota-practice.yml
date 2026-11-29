@@ -16,6 +16,7 @@ permissions: {}
 
 jobs:
   agy-sota-practice:
+    name: AGY SOTA Practice & Supply-Chain Gate
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:

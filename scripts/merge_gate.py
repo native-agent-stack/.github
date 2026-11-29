@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
-SECRET_PATTERNS = (
+TRIPWIRE_PATTERNS = (
     ("Broker Account ID", re.compile(r"\b(?:PA|DU)(?=[0-9A-Z]*[0-9])[0-9A-Z]{8,14}\b")),
     ("Alpaca Key Prefix", re.compile(r"\b(?:AK|PK)[0-9A-Z]{16,28}\b")),
     (
@@ -775,9 +775,9 @@ def main(argv: list[str] | None = None) -> int:
             txt = fp.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
-        for label, rx in SECRET_PATTERNS:
+        for idx, (label, rx) in enumerate(TRIPWIRE_PATTERNS, start=1):
             if rx.search(txt):
-                errors.append(f"{rel}: triggered {label}")
+                errors.append(f"{rel}: triggered tripwire rule #{idx} ({label})")
         errors.extend(_check_forbidden_broker_ports(rel, txt))
         if rel.startswith(".github/workflows/") and rel.endswith((".yml", ".yaml")):
             errors.extend(_validate_workflow_uses(rel, txt))

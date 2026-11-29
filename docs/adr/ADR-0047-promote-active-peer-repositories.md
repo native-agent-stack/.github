@@ -4,7 +4,7 @@
 - **Date:** 2026-11-29
 - **Layer:** Organization governance
 - **Evidence Grade:** GitHub default-branch commits and upstream releases
-- **GitHub Evidence:** [Noesis upstream map](https://github.com/seathatflowsinourveins/noesis/blob/fffa10b2a87b4d18cac06f4c434167f50096646a/upstream-map.toml), [Mac ecosystem](https://github.com/seathatflowsinourveins/mac-sota-ecosystem/commit/451aab26770f634bfca5e580bfe1667fa8ccab40), [AGY convergence](https://github.com/seathatflowsinourveins/agy-sota-convergence/commit/957be1c4b59e28cf1737bb2d7ff86fa34e0e3ad9)
+- **GitHub Evidence:** [Noesis upstream map](https://github.com/seathatflowsinourveins/noesis/blob/fffa10b2a87b4d18cac06f4c434167f50096646a/upstream-map.toml), [Mac ecosystem](https://github.com/seathatflowsinourveins/mac-sota-ecosystem/commit/6371939f81baac33d942df13b4a84c608ccbf1d9), [AGY convergence](https://github.com/seathatflowsinourveins/agy-sota-convergence/commit/957be1c4b59e28cf1737bb2d7ff86fa34e0e3ad9)
 - **Revisit Trigger:** A peer is archived, its role moves, or Noesis changes its admitted upstreams.
 
 ## Context and Problem Statement

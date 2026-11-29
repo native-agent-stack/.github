@@ -35,6 +35,8 @@ jobs:
           python3 scripts/architecture_catalog.py --check
           python3 scripts/merge_gate.py
           python3 -m unittest discover -s tests -v
+      - name: Verify AGY Policy, Retiring Models & Per-Job Runner Hardening
+        run: python3 scripts/merge_gate.py --agy-policy
 
       - name: Run MIT Gitleaks Secret & Privacy Scan (SHA-256 pinned v8.30.1)
         run: |
@@ -44,8 +46,8 @@ jobs:
           echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz" | sha256sum -c -
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
           chmod +x /tmp/gitleaks
-          /tmp/gitleaks git --no-banner
-          /tmp/gitleaks detect --no-git --source . --no-banner
+          /tmp/gitleaks git --redact --no-banner .
+          /tmp/gitleaks dir --redact --no-banner .
 
       - name: Run Zizmor GitHub Actions Security Audit (SHA-256 pinned v1.33.1)
         run: |
@@ -57,4 +59,4 @@ jobs:
           tar -xzf /tmp/zizmor.tar.gz -C /tmp/zizmor-bin
           ZIZMOR_BIN="$(find /tmp/zizmor-bin -type f -name zizmor | head -n 1)"
           chmod +x "$ZIZMOR_BIN"
-          "$ZIZMOR_BIN" --offline .github/workflows
+          "$ZIZMOR_BIN" --strict-collection --offline .github/workflows

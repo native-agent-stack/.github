@@ -129,7 +129,7 @@
         "url": "https://github.com/native-agent-stack/.github",
         "visibility": "public",
         "actionsEnabled": true,
-        "role": "Org control plane, Next-Era schemaVersion 4.0.0 ECOSYSTEM_ORG_MANIFEST.json, active main-gate ruleset #27960306 (deletion, non_fast_forward, pull_request, required verify-org-manifest-and-adrs), 45 MADR 4.0 ADRs, reusable AGY SOTA practice & lane workflows, standalone merge_gate.py & weekday scheduled CI"
+        "role": "Org control plane, Next-Era schemaVersion 4.0.0 ECOSYSTEM_ORG_MANIFEST.json, active main-gate ruleset #27960306 (deletion, non_fast_forward, pull_request, required verify-org-manifest-and-adrs), 46 MADR 4.0 ADRs, reusable AGY SOTA practice & lane workflows, standalone merge_gate.py & weekday scheduled CI"
       },
       "tier0-quant": {
         "url": "https://github.com/seathatflowsinourveins/tier0-quant",

@@ -417,11 +417,23 @@ class TestOrgControlPlane(unittest.TestCase):
                 ci_errs = merge_gate._verify_adr0023_hard_upstream_rule(tmp, pins_file=empty_pins_md)
             self.assertEqual(len(ci_errs), 18)
 
-            # Matching UPSTREAM.md rows verify all 18 shelf pins cleanly even without host PINS.md.
+            # Matching UPSTREAM.md rows verify local parity (shelf_verified=False without PINS.md, True with PINS.md).
             files[tmp / "UPSTREAM.md"] = "\n".join(
                 [f"| `pkg{i}` | `{sha}` | MIT | https://example.invalid | 2026-11-29 | pin | upstream |" for i, sha in enumerate(valid_shas, start=1)]
             )
-            self.assertEqual(merge_gate._verify_adr0023_hard_upstream_rule(tmp), [])
+            local_errs, local_shelf = merge_gate._verify_adr0023_with_shelf_status(tmp)
+            self.assertEqual(local_errs, [])
+            self.assertFalse(local_shelf)
+
+            good_pins_md = tmp / "PINS_GOOD.md"
+            files[good_pins_md] = "\n".join(
+                [f"- pkg{i} {sha}" for i, sha in enumerate(valid_shas, start=1)]
+            )
+            shelf_errs, full_shelf = merge_gate._verify_adr0023_with_shelf_status(
+                tmp, pins_file=good_pins_md
+            )
+            self.assertEqual(shelf_errs, [])
+            self.assertTrue(full_shelf)
 
     def test_broker_port_firewall_and_orca_and_agy_policy_invariants(self) -> None:
         # Construct forbidden ports dynamically so this test file never triggers literal port scans.
@@ -471,13 +483,26 @@ class TestOrgControlPlane(unittest.TestCase):
         )
         self.assertTrue(any("must be a YAML string" in e for e in merge_gate._validate_orca_yaml_text(nested_script)))
 
+        int_script = (
+            "setupAgentStartupPolicy: wait-for-setup\n"
+            "scripts:\n  setup: 123\n  archive: echo clean\n"
+        )
+        self.assertTrue(any("must be a YAML string" in e for e in merge_gate._validate_orca_yaml_text(int_script)))
+
+        bool_script = (
+            "setupAgentStartupPolicy: wait-for-setup\n"
+            "scripts:\n  setup: true\n  archive: echo clean\n"
+        )
+        self.assertTrue(any("must be a YAML string" in e for e in merge_gate._validate_orca_yaml_text(bool_script)))
+
         block_script = (
             "setupAgentStartupPolicy: wait-for-setup\n"
             "scripts:\n  setup: |\n    python3 -V\n  archive: echo clean\n"
         )
         self.assertEqual(merge_gate._validate_orca_yaml_text(block_script), [])
 
-        # P2: First step must be unconditional SHA-pinned step-security/harden-runner.
+        # P1: First step must be unconditional non-continue-on-error SHA-pinned step-security/harden-runner;
+        # YAML parser must handle flow steps, compact sequences, permissions: {}, and ignore symlinks.
         cond_job = (
             "  runs-on: ubuntu-24.04\n"
             "  steps:\n"
@@ -486,6 +511,91 @@ class TestOrgControlPlane(unittest.TestCase):
             "      uses: step-security/harden-runner@" + "a" * 40 + "\n"
         )
         self.assertFalse(merge_gate._first_step_has_unconditional_harden_runner(cond_job))
+
+        coe_job = (
+            "  runs-on: ubuntu-24.04\n"
+            "  steps:\n"
+            "    - { uses: 'step-security/harden-runner@" + "a" * 40 + "', continue-on-error: true }\n"
+        )
+        self.assertFalse(merge_gate._first_step_has_unconditional_harden_runner(coe_job))
+
+        flow_good_job = (
+            "  runs-on: [ubuntu-24.04]\n"
+            "  steps:\n"
+            "  - uses: \"step-security/harden-runner@" + "a" * 40 + "\"\n"
+            "    continue-on-error: false\n"
+        )
+        self.assertTrue(merge_gate._first_step_has_unconditional_harden_runner(flow_good_job))
+
+        # Top-level permissions: {} and symlink-skipping in retiring-model scan (in-memory Seatbelt safe).
+        wf_root = Path("/virtual-wf-test")
+        bad_wf = wf_root / ".github" / "workflows" / "bad.yml"
+        sym_md = wf_root / ".agents" / "symlinked-outside.md"
+        sym_wf = wf_root / ".github" / "workflows" / "link.yml"
+        wf_txt = (
+            "name: bad\n"
+            "on: push\n"
+            "permissions: read-all\n"
+            "jobs:\n"
+            "  test:\n"
+            "    runs-on: ubuntu-24.04\n"
+            "    steps:\n"
+            "      - uses: step-security/harden-runner@" + "a" * 40 + "\n"
+        )
+        orig_is_dir = Path.is_dir
+        orig_is_file = Path.is_file
+        orig_is_symlink = Path.is_symlink
+        orig_iterdir = Path.iterdir
+        orig_read_text = Path.read_text
+
+        with (
+            mock.patch.object(
+                Path,
+                "is_dir",
+                lambda s: True
+                if s in {wf_root / ".github", wf_root / ".github" / "workflows", wf_root / ".agents"}
+                else (False if s.is_relative_to(wf_root) else orig_is_dir(s)),
+            ),
+            mock.patch.object(
+                Path,
+                "is_file",
+                lambda s: True
+                if s in {bad_wf, sym_md, sym_wf}
+                else (False if s.is_relative_to(wf_root) else orig_is_file(s)),
+            ),
+            mock.patch.object(
+                Path,
+                "is_symlink",
+                lambda s: True
+                if s in {sym_md, sym_wf}
+                else (False if s.is_relative_to(wf_root) else orig_is_symlink(s)),
+            ),
+            mock.patch.object(
+                Path,
+                "iterdir",
+                lambda s: iter([bad_wf, sym_wf])
+                if s == wf_root / ".github" / "workflows"
+                else (iter([]) if s.is_relative_to(wf_root) else orig_iterdir(s)),
+            ),
+            mock.patch.object(
+                os,
+                "walk",
+                lambda p, followlinks=False: [(str(p), [], ["symlinked-outside.md"])]
+                if Path(p) == wf_root / ".agents"
+                else [],
+            ),
+            mock.patch.object(
+                Path,
+                "read_text",
+                lambda s, *a, **kw: (
+                    (_ for _ in ()).throw(AssertionError("symlink must not be read"))
+                    if s in {sym_md, sym_wf}
+                    else (wf_txt if s == bad_wf else orig_read_text(s, *a, **kw))
+                ),
+            ),
+        ):
+            agy_errs = merge_gate._verify_agy_policy(wf_root)
+            self.assertTrue(any("permissions must be empty mapping" in e for e in agy_errs))
 
         late_job = (
             "  runs-on: ubuntu-24.04\n"

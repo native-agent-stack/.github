@@ -156,108 +156,359 @@ jobs:
                           if not dm or len(dm.group(1).strip().strip("'\"")) > 1024:
                               errors.append(f"{sk}: missing or >1,024c description frontmatter")
 
+          def _iter_regular_files(base: pathlib.Path) -> list[pathlib.Path]:
+              out: list[pathlib.Path] = []
+              if not base.is_dir() or base.is_symlink():
+                  return out
+              for dp_str, dirnames, filenames in os.walk(base, followlinks=False):
+                  dp = pathlib.Path(dp_str)
+                  dirnames[:] = sorted(d for d in dirnames if not (dp / d).is_symlink())
+                  for fn in sorted(filenames):
+                      fp = dp / fn
+                      if not fp.is_symlink() and fp.is_file():
+                          out.append(fp)
+              return out
+
           retiring_re = re.compile(
               r"(?i)(gemini[-_ ]pro[-_ ]orchestrator[-_ ]argon|gemini[-_ ]4[-_ ]argon|gemini[-_ ]3[._-]8([-_ ]flash)?|gpt[-_ ]oss[-_ ]120b|(?:claude[-_ ](?:(?:sonnet|opus)[-_ ])?|(?:sonnet|opus)[-_ ]?)4[._-]6)"
           )
-          scan_targets = [p for p in (root / "AGENTS.md", root / "orca.yaml") if p.is_file()]
+          scan_targets = [
+              p
+              for p in (root / "AGENTS.md", root / "orca.yaml")
+              if p.is_file() and not p.is_symlink()
+          ]
           for base in (root / ".agents", root / "plugins", root / ".github" / "workflows"):
-              if base.is_dir():
-                  scan_targets.extend(sorted(p for p in base.rglob("*") if p.is_file()))
+              scan_targets.extend(_iter_regular_files(base))
           for target in scan_targets:
               txt = target.read_text(encoding="utf-8", errors="replace")
               hit = retiring_re.search(txt)
               if hit:
                   errors.append(f"{target}: retiring Nov-30 model slug '{hit.group(0)}'")
 
-          def _extract_workflow_jobs(text: str) -> dict[str, str]:
-              jobs: dict[str, list[str]] = {}
-              in_jobs = False
-              job_indent: int | None = None
-              current_job: str | None = None
-              for line in text.splitlines():
-                  stripped = line.strip()
-                  if not stripped or stripped.startswith("#"):
-                      if current_job is not None:
-                          jobs[current_job].append(line)
+          def _strip_yaml_comment(raw: str) -> str:
+              in_sq = False
+              in_dq = False
+              esc = False
+              for idx, ch in enumerate(raw):
+                  if esc:
+                      esc = False
                       continue
-                  indent = len(line) - len(line.lstrip(" "))
-                  if not in_jobs:
-                      if indent == 0 and stripped == "jobs:":
-                          in_jobs = True
-                      continue
-                  if indent == 0:
-                      break
-                  if job_indent is None:
-                      job_indent = indent
-                  if indent == job_indent and ":" in stripped:
-                      key = stripped.split(":", 1)[0].strip()
-                      current_job = key
-                      jobs[current_job] = []
-                  elif current_job is not None:
-                      jobs[current_job].append(line)
-              return {k: "\n".join(v) for k, v in jobs.items()}
+                  if in_dq:
+                      if ch == "\\":
+                          esc = True
+                      elif ch == '"':
+                          in_dq = False
+                  elif in_sq:
+                      if ch == "'":
+                          in_sq = False
+                  elif ch == "'":
+                      in_sq = True
+                  elif ch == '"':
+                      in_dq = True
+                  elif ch == "#" and (idx == 0 or raw[idx - 1].isspace()):
+                      return raw[:idx].rstrip()
+              return raw.rstrip()
 
-          def _first_step_has_unconditional_harden_runner(body: str) -> bool:
-              lines = body.splitlines()
-              steps_indent: int | None = None
-              first_dash_indent: int | None = None
-              first_step_lines: list[str] = []
-              for line in lines:
-                  stripped = line.strip()
-                  if not stripped or stripped.startswith("#"):
+          def _unquote_yaml_key(raw: str) -> str:
+              s = raw.strip()
+              if len(s) >= 2 and ((s[0] == '"' and s[-1] == '"') or (s[0] == "'" and s[-1] == "'")):
+                  return s[1:-1]
+              return s
+
+          def _split_yaml_mapping_pair(text: str) -> tuple[str, str] | None:
+              in_sq = False
+              in_dq = False
+              esc = False
+              for idx, ch in enumerate(text):
+                  if esc:
+                      esc = False
                       continue
-                  indent = len(line) - len(line.lstrip(" "))
-                  if steps_indent is None:
-                      if stripped == "steps:":
-                          steps_indent = indent
+                  if in_dq:
+                      if ch == "\\":
+                          esc = True
+                      elif ch == '"':
+                          in_dq = False
+                  elif in_sq:
+                      if ch == "'":
+                          in_sq = False
+                  elif ch == "'":
+                      in_sq = True
+                  elif ch == '"':
+                      in_dq = True
+                  elif ch == ":" and (idx + 1 == len(text) or text[idx + 1] == " "):
+                      return _unquote_yaml_key(text[:idx]), text[idx + 1 :].strip()
+              return None
+
+          def _split_flow_top_level(inner: str) -> list[str]:
+              parts: list[str] = []
+              buf: list[str] = []
+              depth = 0
+              in_sq = False
+              in_dq = False
+              esc = False
+              for ch in inner:
+                  buf.append(ch)
+                  if esc:
+                      esc = False
                       continue
-                  if indent <= steps_indent and not stripped.startswith("-"):
-                      break
-                  if first_dash_indent is None:
-                      if not stripped.startswith("-"):
-                          return False
-                      first_dash_indent = indent
-                      first_step_lines.append(stripped[1:].strip())
-                      continue
-                  if indent == first_dash_indent and stripped.startswith("-"):
-                      break
-                  if indent > first_dash_indent:
-                      first_step_lines.append(stripped)
-              if not first_step_lines:
+                  if in_dq:
+                      if ch == "\\":
+                          esc = True
+                      elif ch == '"':
+                          in_dq = False
+                  elif in_sq:
+                      if ch == "'":
+                          in_sq = False
+                  elif ch == "'":
+                      in_sq = True
+                  elif ch == '"':
+                      in_dq = True
+                  elif ch in "{[":
+                      depth += 1
+                  elif ch in "}]":
+                      depth -= 1
+                  elif ch == "," and depth == 0:
+                      buf.pop()
+                      item = "".join(buf).strip()
+                      if item:
+                          parts.append(item)
+                      buf = []
+              tail = "".join(buf).strip()
+              if tail:
+                  parts.append(tail)
+              return parts
+
+          def _parse_yaml_scalar_or_flow(expr: str) -> object:
+              s = expr.strip()
+              if not s:
+                  return None
+              if len(s) >= 2 and s[0] == "{" and s[-1] == "}":
+                  out: dict[str, object] = {}
+                  inner = s[1:-1].strip()
+                  if not inner:
+                      return out
+                  for entry in _split_flow_top_level(inner):
+                      pair = _split_yaml_mapping_pair(entry)
+                      if pair is None:
+                          raise ValueError(f"malformed flow mapping entry {entry!r}")
+                      k, v = pair
+                      if k in out:
+                          raise ValueError(f"duplicate key {k!r}")
+                      out[k] = _parse_yaml_scalar_or_flow(v)
+                  return out
+              if len(s) >= 2 and s[0] == "[" and s[-1] == "]":
+                  inner = s[1:-1].strip()
+                  return [_parse_yaml_scalar_or_flow(item) for item in _split_flow_top_level(inner)] if inner else []
+              if len(s) >= 2 and s[0] == '"' and s[-1] == '"':
+                  return bytes(s[1:-1], "utf-8").decode("unicode_escape") if "\\" in s else s[1:-1]
+              if len(s) >= 2 and s[0] == "'" and s[-1] == "'":
+                  return s[1:-1].replace("''", "'")
+              low = s.lower()
+              if low in {"null", "~"}:
+                  return None
+              if low == "true":
+                  return True
+              if low == "false":
                   return False
-              has_harden = any(
-                  re.match(r"^uses:\s*step-security/harden-runner@[0-9a-f]{40}\b", ln)
-                  for ln in first_step_lines
-              )
-              has_if = any(re.match(r"^if\s*:", ln) for ln in first_step_lines)
-              return has_harden and not has_if
+              if re.fullmatch(r"-?\d+", s):
+                  return int(s)
+              if re.fullmatch(r"-?\d+\.\d+", s):
+                  return float(s)
+              return s
 
-          def _extract_yaml_uses(text: str) -> list[str]:
-              targets: list[str] = []
-              block_indent: int | None = None
-              for line in text.splitlines():
-                  stripped = line.strip()
-                  if not stripped or stripped.startswith("#"):
+          def _consume_block_scalar(lines: list[str], start_idx: int, owner_indent: int, header: str) -> tuple[str, int]:
+              collected: list[tuple[int, str]] = []
+              idx = start_idx
+              min_indent: int | None = None
+              while idx < len(lines):
+                  raw = lines[idx]
+                  if not raw.strip():
+                      collected.append((owner_indent + 1, ""))
+                      idx += 1
                       continue
-                  indent = len(line) - len(line.lstrip(" "))
-                  if block_indent is not None:
-                      if indent > block_indent:
+                  indent = len(raw) - len(raw.lstrip(" "))
+                  if indent <= owner_indent:
+                      break
+                  if min_indent is None or indent < min_indent:
+                      min_indent = indent
+                  collected.append((indent, raw))
+                  idx += 1
+              if not collected or min_indent is None:
+                  return "", idx
+              body_lines = [line[min_indent:] if len(line) >= min_indent else "" for _, line in collected]
+              while body_lines and not body_lines[-1]:
+                  body_lines.pop()
+              joined = " ".join(ln.strip() for ln in body_lines) if header.startswith(">") else "\n".join(body_lines)
+              return joined, idx
+
+          def _parse_yaml_doc(text: str) -> object:
+              raw_lines = text.splitlines()
+              for ln in raw_lines:
+                  if "\t" in ln[: len(ln) - len(ln.lstrip(" \t"))]:
+                      raise ValueError("tabs are not allowed in YAML indentation")
+
+              def next_token(idx: int) -> tuple[int, int, str] | None:
+                  while idx < len(raw_lines):
+                      stripped = _strip_yaml_comment(raw_lines[idx]).strip()
+                      if not stripped or stripped in {"---", "..."}:
+                          idx += 1
                           continue
-                      block_indent = None
-                  if re.match(r"^(?:-\s*)?run:\s*[|>][+-]?\s*(?:#.*)?$", stripped):
-                      block_indent = indent
+                      indent = len(raw_lines[idx]) - len(raw_lines[idx].lstrip(" "))
+                      return idx, indent, stripped
+                  return None
+
+              def parse_block(idx: int, min_indent: int, path: str = "top-level") -> tuple[object, int]:
+                  tok = next_token(idx)
+                  if tok is None or tok[1] < min_indent:
+                      return None, idx
+                  idx, base_indent, stripped = tok
+                  if stripped == "-" or stripped.startswith("- "):
+                      return parse_seq(idx, base_indent, path)
+                  return parse_map(idx, base_indent, path)
+
+              def parse_seq(idx: int, base_indent: int, path: str) -> tuple[list[object], int]:
+                  items: list[object] = []
+                  while True:
+                      tok = next_token(idx)
+                      if tok is None or tok[1] != base_indent:
+                          break
+                      cur_idx, _, stripped = tok
+                      if not (stripped == "-" or stripped.startswith("- ")):
+                          break
+                      rest = stripped[1:].strip() if stripped != "-" else ""
+                      if not rest:
+                          sub, idx = parse_block(cur_idx + 1, base_indent + 1, path)
+                          items.append(sub)
+                          continue
+                      pair = _split_yaml_mapping_pair(rest)
+                      if pair is not None and not rest.startswith(("{", "[", "'", '"')):
+                          first_k, first_v = pair
+                          after_dash = raw_lines[cur_idx][base_indent + 1 :]
+                          item_indent = base_indent + 1 + (len(after_dash) - len(after_dash.lstrip(" ")))
+                          item_map: dict[str, object] = {}
+                          next_idx = cur_idx + 1
+                          if re.fullmatch(r"[|>][+-]?\d*", first_v):
+                              item_map[first_k], next_idx = _consume_block_scalar(raw_lines, next_idx, item_indent, first_v)
+                          elif first_v == "":
+                              ntok = next_token(next_idx)
+                              if ntok and (ntok[1] > item_indent or (ntok[1] >= item_indent and ntok[2].startswith("- "))):
+                                  item_map[first_k], next_idx = parse_block(next_idx, ntok[1], first_k)
+                              else:
+                                  item_map[first_k] = None
+                          else:
+                              item_map[first_k] = _parse_yaml_scalar_or_flow(first_v)
+                          more, idx = parse_map(next_idx, item_indent, first_k, seed=item_map)
+                          items.append(more)
+                      else:
+                          items.append(_parse_yaml_scalar_or_flow(rest))
+                          idx = cur_idx + 1
+                  return items, idx
+
+              def parse_map(
+                  idx: int, base_indent: int, path: str, seed: dict[str, object] | None = None
+              ) -> tuple[dict[str, object], int]:
+                  mapping: dict[str, object] = dict(seed) if seed else {}
+                  while True:
+                      tok = next_token(idx)
+                      if tok is None or tok[1] != base_indent:
+                          break
+                      cur_idx, _, stripped = tok
+                      if stripped == "-" or stripped.startswith("- "):
+                          break
+                      pair = _split_yaml_mapping_pair(stripped)
+                      if pair is None:
+                          raise ValueError(f"malformed {path} line {stripped!r}")
+                      k, v = pair
+                      if k in mapping:
+                          raise ValueError(f"duplicate {path} key {k!r}")
+                      next_idx = cur_idx + 1
+                      if re.fullmatch(r"[|>][+-]?\d*", v):
+                          mapping[k], idx = _consume_block_scalar(raw_lines, next_idx, base_indent, v)
+                      elif v == "":
+                          ntok = next_token(next_idx)
+                          if ntok and ntok[1] > base_indent:
+                              mapping[k], idx = parse_block(next_idx, ntok[1], k)
+                          elif ntok and ntok[1] == base_indent and (ntok[2] == "-" or ntok[2].startswith("- ")):
+                              mapping[k], idx = parse_seq(next_idx, base_indent, k)
+                          else:
+                              mapping[k] = None
+                              idx = next_idx
+                      else:
+                          mapping[k] = _parse_yaml_scalar_or_flow(v)
+                          idx = next_idx
+                  return mapping, idx
+
+              doc, _ = parse_block(0, 0, "top-level")
+              return doc
+
+          def _extract_workflow_jobs(text: str) -> dict[str, dict[str, object]]:
+              doc = _parse_yaml_doc(text)
+              if not isinstance(doc, dict):
+                  return {}
+              jobs = doc.get("jobs")
+              if not isinstance(jobs, dict):
+                  return {}
+              return {str(k): v for k, v in jobs.items() if isinstance(v, dict)}
+
+          harden_re = re.compile(r"^step-security/harden-runner@[0-9a-f]{40}$")
+
+          def _first_step_has_unconditional_harden_runner(body: dict[str, object]) -> bool:
+              steps = body.get("steps")
+              if not isinstance(steps, list) or not steps:
+                  return False
+              first = steps[0]
+              if not isinstance(first, dict):
+                  return False
+              uses = first.get("uses")
+              if not isinstance(uses, str) or not harden_re.match(uses.strip()):
+                  return False
+              if "if" in first:
+                  return False
+              if "continue-on-error" in first and first.get("continue-on-error") is not False:
+                  return False
+              return True
+
+          def _extract_yaml_uses_from_doc(doc: object) -> list[str]:
+              if not isinstance(doc, dict):
+                  return []
+              jobs = doc.get("jobs")
+              if not isinstance(jobs, dict):
+                  return []
+              targets: list[str] = []
+              for job in jobs.values():
+                  if not isinstance(job, dict):
                       continue
-                  m = re.match(r"^(?:-\s*)?uses:\s*([^#\s]+)", stripped)
-                  if m:
-                      targets.append(m.group(1))
+                  ju = job.get("uses")
+                  if isinstance(ju, str) and ju.strip():
+                      targets.append(ju.strip())
+                  steps = job.get("steps")
+                  if isinstance(steps, list):
+                      for step in steps:
+                          if isinstance(step, dict):
+                              su = step.get("uses")
+                              if isinstance(su, str) and su.strip():
+                                  targets.append(su.strip())
               return targets
 
           sha_pin_re = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@[0-9a-f]{40}$")
           wf_dir = root / ".github" / "workflows"
-          if wf_dir.is_dir():
-              for wf in sorted(p for p in wf_dir.iterdir() if p.is_file() and p.suffix in (".yml", ".yaml")):
+          if wf_dir.is_dir() and not wf_dir.is_symlink():
+              for wf in sorted(
+                  p for p in wf_dir.iterdir()
+                  if not p.is_symlink() and p.is_file() and p.suffix in (".yml", ".yaml")
+              ):
                   txt = wf.read_text(encoding="utf-8")
-                  for u in _extract_yaml_uses(txt):
+                  try:
+                      doc = _parse_yaml_doc(txt)
+                  except ValueError as exc:
+                      errors.append(f"{wf}: YAML parse error ({exc})")
+                      continue
+                  if not isinstance(doc, dict):
+                      errors.append(f"{wf}: workflow top-level must be a YAML mapping")
+                      continue
+                  if doc.get("permissions") != {}:
+                      errors.append(f"{wf}: top-level permissions must be empty mapping '{{}}'")
+                  for u in _extract_yaml_uses_from_doc(doc):
                       if u.startswith("./"):
                           continue
                       if not sha_pin_re.match(u):
@@ -266,9 +517,8 @@ jobs:
                   if not jobs:
                       errors.append(f"{wf}: declares 0 jobs")
                   for job_id, body in jobs.items():
-                      has_runner = bool(re.search(r"^\s+(?:runs-on|steps):", body, re.MULTILINE))
-                      if has_runner and not _first_step_has_unconditional_harden_runner(body):
-                          errors.append(f"{wf}[job:{job_id}]: first step must be unconditional SHA-pinned step-security/harden-runner")
+                      if ("runs-on" in body or "steps" in body) and not _first_step_has_unconditional_harden_runner(body):
+                          errors.append(f"{wf}[job:{job_id}]: first step must be unconditional non-continue-on-error SHA-pinned step-security/harden-runner")
 
           if errors:
               for err in errors:

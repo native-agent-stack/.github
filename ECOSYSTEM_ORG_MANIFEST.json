@@ -1112,10 +1112,10 @@
       {
         "id": "ADR-0046",
         "layer": "L0 Org Control Plane (`L0`), Multi-Runtime Cognitive Memory & Hybrid RAG (`L7`), Quantitative Research Incentives & Arbitrage-Free Options Design (`P3`/`P4`/`P7`), Cross-Host Parity & Supply-Chain Governance (`L8`\u2013`L10`)",
-        "title": "Wave 3\u20137 Multi-Runtime Cognitive Stack (`v3.3.5`), Executable Trading/Options Research (`ADR-0006`\u2013`ADR-0008`), `td-studio` Lead & Hardening, Sibling Labs RO-Sandbox & Dual-Host Org Sync",
+        "title": "Wave 3\u20138 Multi-Runtime Cognitive Stack (`v3.3.6`), Executable Trading/Options Research (`ADR-0006`\u2013`ADR-0008`), `td-studio` Hardening, Sibling Labs CI & Dual-Host Org Sync",
         "status": "Accepted",
         "date": "2026-11-29",
-        "evidenceGrade": "E4 (`seathatflowsinourveins/agy-sota-convergence@db2dbefcd2e46779ed57c9b1edf4c6cc60e59c47` [`PUBLIC`, `v3.3.5`, `93` tracked files, canonical manifest `sha256=ae33e0a6681e0113d52aaa7d721ad5b3cbb789c683e7a435f8d154dab64c5c45` (`123,651` B), `18/18` manifest gates, `bash scripts/check.sh` `15/15` RO-sandbox-safe PASS (`0` skipped; temp-staged Zensical Gate 14 + fail-closed Gate `[2]` zero-skip guard), `53/53` `unittest` (`0` skipped), `git diff --check origin/main...HEAD` `rc=0`, `12/12` bounded ADRs (`ADR-0009` Multi-Runtime Cognitive Stack), Cycle 4 `505f6168` (`1960c854`) `xerj_ecosystem_audit.json` `PASS` + Cycle 2 `46786da8` Run `#4` (`65c3fb3e`, `4.90M` tokens) `adversarial_gate_report.json` `PASS_WITH_FINDINGS` (`0` blockers, `5` non-blocking findings, `15/15` `53/53` Seatbelt RO-sandbox PASS), external Schema v2 SkillSpector baseline `.agents/templates/skillspector.global-baseline.yaml`, `8/8` global skills incl. MIT `obra/superpowers` `v7.0.2`], `seathatflowsinourveins/sota-research-convergence@2fdbaa03fab142ca384ac89befb29d87a2b0c67c` [`archived_private`, sealed manifest `sha256=f6ec844c15ed46e53058c988bbf3a2a2a12358038c04b2fd582929b81dd3e31e`, `8/12` MADR 4.0 ADRs w/ `8/8` `## Considered Options` parity (`ADR-0006` executable `notebooks/trading_research_incentives.py` + `ADR-0007` executable `notebooks/options_volatility_design.py`, `3/3` `marimo check --strict`, `14` invariant tests), `1,197/1,200` `src/` LOC (`+0` LOC delta), `52` `ACTIVE_WINNER`s intact, `223` disjoint Atlas slugs, `bash scripts/check.sh` `13/13` primary & `chmod -R a-w` RO-sandbox PASS (`384 passed, 2 skipped`), XERJ `1,027` docs, CBM `1,450n/3,870e`, live `0e4e7c57` Run `#2` (`1f197629`, `2.71M` tokens, `dirty=0`, `8/8` non-temp gates PASS; sandbox `/tmp` write-deny noted fail-closed)], `td-studio@f3e948d6a45cdfbddd2d78a3311fc540f7797ac6` [`local_private`, `22` project-local TD/studio skills, `main` `352 + 179` offline `pytest` (`25/25` WIP SHA-256 identical), clean worktrees `td-sota-loop` & `td-ecosystem-lead` `319 passed / 0 failed` (`dirty=0`), native Orca structured chat TD Ecosystem Lead `2bd81276` live & ready (`state=done`, `dirty=0`), global CBM `10,335` nodes / `28,631` edges, live `7fedd4da` Run `#2` (`fef52b14`, `12.57M` tokens, `0` P0, `4` deeper P1 + `3` P2 queued for Lead)], sibling RO-sandbox-hardened labs [`ai-systems-lab@454c59b`, `systems-design-lab@12b59f7`, `Personal/studio@20586e5`, `td-studio@f3e948d` \u2014 `3/3` isolated labs `12/12` primary & `chmod -R a-w` `RO_CHECK_RC=0`], dual-host Mac M5 Max + Noesis RTX 4090 runtime/embedder parity, and `native-agent-stack/.github` `profile/README.md` + `README.md` + `ECOSYSTEM_ORG_MANIFEST.json` `46/46` ADR catalog parity)",
+        "evidenceGrade": "E4 (`seathatflowsinourveins/agy-sota-convergence@c61c314e147d6efb803c27fde5449422bf7765a5` [`PUBLIC`, `v3.3.6`, `93` tracked files, canonical manifest `sha256=da5c44b7a827d268ec26f08dc2eeab1c2fc2f157ff4bf0dfec80a0e9d59336f5` (`123,885` B), `18/18` manifest gates, `bash scripts/check.sh` `15/15` primary & `chmod -R a-w` RO-sandbox PASS (`0` skipped), `58/58` `unittest` (`0` skipped locally & in CI), dual local Ollama embedders (`nemotron-3.5-embed:8b-q8_0@0.75` + `embeddinggemma-2:740m-mxfp8@0.88`, `0` warnings), `19/19` Python pins + `13` GitHub SBOM `0` CVEs, `zizmor --persona=pedantic rc=0`, `actionlint rc=0`, `12/12` bounded ADRs (`0` `ADR-0013`), Cycle 4 `505f6168` `xerj_ecosystem_audit.json` `PASS` + live Cycle 2 `46786da8` Run `#5` (`b5104a7b`) Seatbelt RO-sandbox PASS, XERJ `727` docs, CBM `1,864n/3,841e`, dual-host FF-synced on Noesis primary & sentinel `18/18` PASS `HIGH=0/MED=0/LOW=0`], `seathatflowsinourveins/sota-research-convergence@32105fcb269bc65ac35a20e4aa0da7a9983783b0` [`archived_private`, sealed manifest `sha256=bebbdd6a2bb5972d8fca8b8acb5354f6a8a4739098c9c38a9958e3f120586b71`, `8/12` MADR 4.0 ADRs w/ `8/8` exact `adr/madr@4.0.0` headings (`ADR-0006` executable `notebooks/trading_research_incentives.py` + `ADR-0007` executable `notebooks/options_volatility_design.py`, `3/3` `marimo check --strict`, `14` invariant tests), recursive `rglob(\"*.py\")` sealing, zero-CVE SOTA extras `[trading]` `scoringrules==0.12.0` + `[options]` `QuantLib==1.44` & `pyvolr==0.1.7`, Gate 13 fail-closed empty-OSV guard, `DARWIN_USER_TEMP_DIR` probe, `1,197/1,200` `src/` LOC (`+0` LOC delta), `52` `ACTIVE_WINNER`s intact, `223` disjoint Atlas slugs, `bash scripts/check.sh` `13/13` primary & `chmod -R a-w` `env -u TMPDIR` RO-sandbox PASS (`387 passed, 2 skipped`), `zizmor --strict-collection --offline rc=0`, XERJ `696` docs, CBM `1,455n/3,899e`], `td-studio@6f1d61f4b6541672a87a5b25e33269d4fadde960` [`local_private`, `22` project-local TD/studio skills, all Run `#2` P1/P2 + `.toe`-sandbox ordering + CI parity `zizmor --persona=pedantic rc=0` closed, `main` `375 + 179` offline `pytest` (`25/25` WIP SHA-256 identical), clean worktrees `td-sota-loop` & `td-ecosystem-lead` `342/342` (`dirty=0`), native Orca structured chat TD Ecosystem Lead `2bd81276` live & ready (`state=done`, `dirty=0`), global CBM `10,363` nodes / `28,786` edges, live `7fedd4da` Run `#3` (`f6ba90f3`, `9.90M` tokens, `521/521` offline tests PASS in `.toe`-deny sandbox + next `phases/` layer queued for Lead)], sibling SHA-pinned CI & RO-sandbox-hardened labs [`ai-systems-lab@b80a9d1`, `systems-design-lab@ed8d1e0`, `Personal/studio@ff7513f`, `td-studio@6f1d61f` \u2014 `3/3` isolated labs `.github/workflows/ci.yml` + `dependabot.yml`, `zizmor rc=0`, `actionlint rc=0`, `12/12` primary & `chmod -R a-w` `RO_CHECK_RC=0`], dual-host Mac M5 Max + Noesis RTX 4090 runtime/embedder parity, and `native-agent-stack/.github` `profile/README.md` + `README.md` + `ECOSYSTEM_ORG_MANIFEST.json` `46/46` ADR catalog parity)",
         "file": "docs/adr/ADR-0046-wave3-multi-runtime-cognitive-stack-trading-incentives-options-design-and-org-sync.md",
         "githubUrls": [
           "https://github.com/DeusData/codebase-memory-mcp",
@@ -1250,9 +1250,9 @@
     "agy-sota-convergence": {
       "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
       "visibility": "public",
-      "version": "3.3.5",
-      "commitSha": "db2dbefcd2e46779ed57c9b1edf4c6cc60e59c47",
-      "manifestSha256": "ae33e0a6681e0113d52aaa7d721ad5b3cbb789c683e7a435f8d154dab64c5c45",
+      "version": "3.3.6",
+      "commitSha": "c61c314e147d6efb803c27fde5449422bf7765a5",
+      "manifestSha256": "da5c44b7a827d268ec26f08dc2eeab1c2fc2f157ff4bf0dfec80a0e9d59336f5",
       "liveCiRuns": {
         "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/45929156715",
         "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/45929156734"
@@ -1261,10 +1261,10 @@
       "manifestGates": "18/18",
       "checkScriptGates": "15/15",
       "checkScriptReadOnlySandboxSafe": true,
-      "unittestCount": 53,
+      "unittestCount": 58,
       "cycle4XerjEcosystemAuditStatus": "PASS",
       "cycle2AdversarialGateStatus": "PASS_WITH_FINDINGS",
-      "cycle2AdversarialGateRunId": "65c3fb3e-8d9c-478b-9e31-6da662153f35",
+      "cycle2AdversarialGateRunId": "b5104a7b-2626-4409-a591-4b0ef78f5375",
       "upstreamSpdxWinners": "65/65",
       "runtimeMapBijection": "5/5",
       "skillEvaluatorTier1": "4/4 Grade A 100.0/100",
@@ -1277,7 +1277,7 @@
         "idleRulesAgentsMd": false,
         "byteParitySyncedFiles": "8/8"
       },
-      "role": "Public standalone Google Antigravity (AGY 2.0, App 2.36.0 / CLI 1.5.19) SOTA Convergence Architecture v3.3.5, 12 bounded MADR 4.0.0 ADRs (ADR-0009 Multi-Runtime Cognitive Stack), Schema v2 SkillSpector baseline, 53/53 unittest (0 skipped fail-closed Gate [2]), 15/15 read-only-sandbox-safe check.sh (temp-staged Zensical Gate 14), fail-closed Stop hook non-object JSON/empty-stdin & exception guards, Gate [17] orca.yaml 3/3 required lifecycle keys/types & duplicate-key rejection, live Cycle 4 505f6168 (1960c854) xerj_ecosystem_audit.json PASS + live Cycle 2 46786da8 Run #4 (65c3fb3e, 4.90M tokens) adversarial_gate_report.json PASS_WITH_FINDINGS (0 blockers, 15/15 53/53 Seatbelt RO-sandbox PASS), full-landscape meta-harness convergence guide, 22-file zero-wrapper native AGY Plugin Pack (plugins/agy-sota-practice/), CVE-2026-59726 wildcard bind AST gate & reusable GitHub SOTA practice reference"
+      "role": "Public standalone Google Antigravity (AGY 2.0, App 2.36.0 / CLI 1.5.19) SOTA Convergence Architecture v3.3.6 (c61c314), 12 bounded MADR 4.0.0 ADRs (0 ADR-0013), Schema v2 SkillSpector baseline, 58/58 unittest (0 skipped locally & in CI, MIN_UNITTESTS=58), 15/15 primary & chmod -R a-w RO-sandbox PASS check.sh (dual local Ollama embedders nemotron-3.5-embed:8b-q8_0@0.75 + embeddinggemma-2:740m-mxfp8@0.88 0 warnings, 19/19 pyproject.toml Python pins + 13 GitHub SBOM 0 CVEs, structural PyYAML/stdlib sibling-indentation Gate [17] orca.yaml, Makefile fail-closed set -euo pipefail, zizmor --persona=pedantic rc=0, actionlint rc=0), live Cycle 4 505f6168 PASS + live Cycle 2 46786da8 Run #5 (b5104a7b) Seatbelt RO-sandbox PASS, XERJ 727 docs, CBM 1,864n/3,841e, dual-host FF-synced on Noesis primary & sentinel (18/18 PASS, HIGH=0/MED=0/LOW=0), 22-file zero-wrapper native AGY Plugin Pack (plugins/agy-sota-practice/) & reusable GitHub SOTA practice reference"
     },
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
@@ -1287,69 +1287,75 @@
     "sota-research-convergence": {
       "url": "https://github.com/seathatflowsinourveins/sota-research-convergence",
       "visibility": "archived_private",
-      "commitSha": "2fdbaa03fab142ca384ac89befb29d87a2b0c67c",
-      "manifestSha256": "f6ec844c15ed46e53058c988bbf3a2a2a12358038c04b2fd582929b81dd3e31e",
+      "commitSha": "32105fcb269bc65ac35a20e4aa0da7a9983783b0",
+      "manifestSha256": "bebbdd6a2bb5972d8fca8b8acb5354f6a8a4739098c9c38a9958e3f120586b71",
       "adrCount": 8,
       "activeWinners": 52,
       "srcLoc": 1197,
-      "pytestCount": 384,
+      "pytestCount": 387,
       "marimoNotebooksStrict": "3/3",
       "invariantTestsCount": 14,
       "checkScriptReadOnlySandboxSafe": true,
       "codexAuditRunId": "1f197629-a856-45cd-88a7-f63013a6ea9c",
-      "role": "Archived private on GitHub (retained locally for continuity); 7-plane, 3-track SOTA research convergence framework (8/12 MADR 4.0 ADRs w/ 8/8 Considered Options parity incl. ADR-0006 Trading Incentives + executable notebooks/trading_research_incentives.py, ADR-0007 Options Design/Vol Surface/Greeks + executable notebooks/options_volatility_design.py, ADR-0008 Cognitive Memory/RAG; 3/3 marimo check --strict, 14 invariant tests, 13/13 primary & chmod -R a-w RO-sandbox-safe check.sh gates, 384 passed / 2 skipped pytest, 1,197/1,200 prod LOC [+0 src/ LOC], 52 active winners / 223 disjoint Atlas slugs, XERJ 1,027 docs, CBM 1,450n/3,870e, live 0e4e7c57 Run #2 [1f197629, 2.71M tokens, dirty=0, 8/8 non-temp gates PASS; sandbox /tmp write-deny noted fail-closed], Zensical 0.1.4 strict docs, Orca 1.4.280 lifecycle orca.yaml + convergence-lanes.yaml, SHA-pinned CI + harden-runner + zizmor v1.33.1)"
+      "role": "Archived private on GitHub (retained locally for continuity); 7-plane, 3-track SOTA research convergence framework (8/12 MADR 4.0 ADRs w/ 8/8 exact adr/madr@4.0.0 headings incl. ADR-0006 Trading Incentives + executable notebooks/trading_research_incentives.py, ADR-0007 Options Design/Vol Surface/Greeks + executable notebooks/options_volatility_design.py, ADR-0008 Cognitive Memory/RAG; recursive rglob('*.py') sealing, zero-CVE SOTA extras [trading] scoringrules==0.12.0 + [options] QuantLib==1.44 & pyvolr==0.1.7, Gate 13 fail-closed empty-OSV guard, DARWIN_USER_TEMP_DIR probe, 3/3 marimo check --strict, 14 invariant tests, 13/13 primary & chmod -R a-w env -u TMPDIR RO-sandbox-safe check.sh gates, 387 passed / 2 skipped pytest, 1,197/1,200 prod LOC [+0 src/ LOC], 52 active winners / 223 disjoint Atlas slugs, zizmor --strict-collection --offline rc=0, XERJ 696 docs, CBM 1,455n/3,899e, Zensical 0.1.4 strict docs, Orca 1.4.280 lifecycle orca.yaml + convergence-lanes.yaml)"
     },
     "td-studio": {
       "visibility": "local_private",
-      "commitSha": "f3e948d6a45cdfbddd2d78a3311fc540f7797ac6",
+      "commitSha": "6f1d61f4b6541672a87a5b25e33269d4fadde960",
       "skillsCount": 22,
-      "offlineTests": "352 + 179",
-      "cleanWorktreePytestPassed": 319,
+      "offlineTests": "375 + 179",
+      "cleanWorktreePytestPassed": 342,
       "cbmIndexed": true,
-      "cbmNodes": 10335,
-      "cbmEdges": 28631,
+      "cbmNodes": 10363,
+      "cbmEdges": 28786,
       "codexSentinelAutomationId": "7fedd4da-74c4-4bef-b8a6-f4f8bd110ed6",
-      "codexSentinelRunId": "fef52b14-c809-4faa-b054-53c9a235f35c",
+      "codexSentinelRunId": "f6ba90f3-169e-4596-b309-73ea1c5f7f3f",
       "structuredChatLeadSessionId": "2bd81276-eb8b-4245-963e-55195dd47283",
       "staleWorktreesPruned": 14,
-      "role": "Local TouchDesigner 2025.33230 generative studio workspace hardened under Waves 3\u20137 (22 project-local TD/studio skills, main 352 + 179 offline pytest with 25/25 WIP SHA-256 identical, clean worktrees td-sota-loop & td-ecosystem-lead 319 passed / 0 failed dirty=0, native Orca structured chat TD Ecosystem Lead 2bd81276 live & ready [state=done, dirty=0], global codebase-memory-mcp 10,335n/28,631e, live Codex read-only sentinel 7fedd4da Run #2 [fef52b14, 12.57M tokens, 0 P0, 4 deeper P1 + 3 P2 queued for Lead], 14 stale merged Orca worktrees pruned)"
+      "role": "Local TouchDesigner 2025.33230 generative studio workspace hardened under Waves 3\u20138 (22 project-local TD/studio skills, all Run #2 P1/P2 + .toe-sandbox ordering + CI parity zizmor --persona=pedantic rc=0 closed, main 375 + 179 offline pytest with 25/25 WIP SHA-256 identical, clean worktrees td-sota-loop & td-ecosystem-lead 342/342 dirty=0, native Orca structured chat TD Ecosystem Lead 2bd81276 live & ready [state=done, dirty=0], global codebase-memory-mcp 10,363n/28,786e, live Codex read-only sentinel 7fedd4da Run #3 [f6ba90f3, 9.90M tokens, 521/521 offline tests PASS in .toe-deny sandbox + next phases/ layer queued for Lead], 14 stale merged Orca worktrees pruned)"
     },
     "siblingHardenedLabs": {
-      "ai-systems-lab": "454c59b",
-      "systems-design-lab": "12b59f7",
-      "Personal/studio": "20586e5",
-      "td-studio": "f3e948d"
+      "ai-systems-lab": "b80a9d1",
+      "systems-design-lab": "ed8d1e0",
+      "Personal/studio": "ff7513f",
+      "td-studio": "6f1d61f"
     },
     "siblingHardenedLabsRoProof": {
       "ai-systems-lab": {
-        "commitSha": "454c59b3138837907d0332dd04f45b66fcebb169",
+        "commitSha": "b80a9d1605fd2cb2ba6d723d0c015b96f1640601",
         "checkGates": "12/12",
         "roCheckRc": 0,
+        "zizmorRc": 0,
+        "actionlintRc": 0,
         "pytestPassed": 9,
-        "cbmNodes": 629,
-        "cbmEdges": 1056,
+        "cbmNodes": 646,
+        "cbmEdges": 1073,
         "xerjPort": 9600,
         "xerjDocs": 340,
         "codexSentinelAutomationId": "82a6fc3d-2806-47de-8bed-77aa807f748c"
       },
       "systems-design-lab": {
-        "commitSha": "12b59f7a164a5a1b224254bfd9e89abfabf8ec84",
+        "commitSha": "ed8d1e0c3dc485e629527ec801e1a5ee63111f8f",
         "checkGates": "12/12",
         "roCheckRc": 0,
+        "zizmorRc": 0,
+        "actionlintRc": 0,
         "pytestPassed": 9,
-        "cbmNodes": 629,
-        "cbmEdges": 1056,
+        "cbmNodes": 646,
+        "cbmEdges": 1073,
         "xerjPort": 9700,
         "xerjDocs": 340,
         "codexSentinelAutomationId": "e3803885-8352-429b-845e-7da1c43c3333"
       },
       "Personal/studio": {
-        "commitSha": "20586e50f55ba85e92d1fa1cb1eee1b1eef9de08",
+        "commitSha": "ff7513fa1cb4b778f4278b5d9e669ed597ccd52c",
         "checkGates": "12/12",
         "roCheckRc": 0,
+        "zizmorRc": 0,
+        "actionlintRc": 0,
         "pytestPassed": 16,
-        "cbmNodes": 1076,
-        "cbmEdges": 1952,
+        "cbmNodes": 1093,
+        "cbmEdges": 1969,
         "xerjPort": 9900,
         "xerjDocs": 446,
         "codexSentinelAutomationId": "d78df5e7-ac42-411f-91eb-70cb8f8021c5"

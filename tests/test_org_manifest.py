@@ -72,6 +72,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("gitleaks git --redact", ci_txt)
         self.assertNotIn("gitleaks detect --no-git", ci_txt)
         self.assertIn("--strict-collection --offline", ci_txt)
+        self.assertIn("merge_gate.py --agy-policy", ci_txt)
 
         sota_gate_txt = (ROOT / ".github" / "workflows" / "reusable-sota-gate.yml").read_text(
             encoding="utf-8"
@@ -161,7 +162,7 @@ class TestOrgControlPlane(unittest.TestCase):
         profile_txt = (ROOT / "profile" / "README.md").read_text(encoding="utf-8")
         self.assertIn("`46` MADR 4.0 ADRs", profile_txt)
         self.assertIn("workspacePracticeEcosystem", profile_txt)
-        self.assertIn("v3.3.12", profile_txt)
+        self.assertIn("v3.3.13", profile_txt)
         self.assertIn("td-studio", profile_txt)
         self.assertIn("ADR-0006", profile_txt)
 
@@ -170,11 +171,11 @@ class TestOrgControlPlane(unittest.TestCase):
         agy = wpe["agy-sota-convergence"]
         self.assertEqual(agy["url"], "https://github.com/seathatflowsinourveins/agy-sota-convergence")
         self.assertEqual(agy["visibility"], "public")
-        self.assertEqual(agy["version"], "3.3.12")
-        self.assertEqual(agy["commitSha"], "3b292d867b77a37b84065770f220ed780be1b180")
+        self.assertEqual(agy["version"], "3.3.13")
+        self.assertEqual(agy["commitSha"], "70d79e4af2b95b5e554b4336f161760ea2cecd29")
         self.assertEqual(
             agy["manifestSha256"],
-            "15bbf149f525e204360d5a73fd06c1d5c3ed6ac19b56b4789387ca12d9f38585",
+            "8b2abc6d474e3c3f5eb5bf7d42b79df92aec151c06a07e1d3c10d1dc76cf0fdc",
         )
         self.assertIn("sotaConvergenceGates", agy["liveCiRuns"])
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])
@@ -182,7 +183,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(agy["manifestGates"], "18/18")
         self.assertEqual(agy["checkScriptGates"], "15/15")
         self.assertTrue(agy["checkScriptReadOnlySandboxSafe"])
-        self.assertEqual(agy["unittestCount"], 78)
+        self.assertEqual(agy["unittestCount"], 80)
         self.assertEqual(agy["cycle4XerjEcosystemAuditStatus"], "PASS")
         self.assertEqual(agy["cycle2AdversarialGateStatus"], "PASS_WITH_FINDINGS")
         self.assertEqual(agy["cycle2AdversarialGateRunId"], "4bb08e4e-bba4-4cc4-b2eb-5c13223e35a6")
@@ -279,6 +280,10 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("gemini[-_ ]pro[-_ ]orchestrator[-_ ]argon", wf_txt)
         self.assertIn('root / "plugins"', wf_txt)
         self.assertIn("_extract_workflow_jobs", wf_txt)
+        self.assertIn("_first_step_has_unconditional_harden_runner", wf_txt)
+        self.assertNotIn("check-retiring-models", wf_txt)
+        self.assertNotIn("require-harden-runner", wf_txt)
+        self.assertNotIn('target.name == "reusable-agy-sota-practice.yml"', wf_txt)
         self.assertNotIn("native-agent-stack/.github/", wf_txt)
         self.assertIn("--strict-collection --offline", wf_txt)
 
@@ -417,6 +422,79 @@ class TestOrgControlPlane(unittest.TestCase):
                 [f"| `pkg{i}` | `{sha}` | MIT | https://example.invalid | 2026-11-29 | pin | upstream |" for i, sha in enumerate(valid_shas, start=1)]
             )
             self.assertEqual(merge_gate._verify_adr0023_hard_upstream_rule(tmp), [])
+
+    def test_broker_port_firewall_and_orca_and_agy_policy_invariants(self) -> None:
+        # Construct forbidden ports dynamically so this test file never triggers literal port scans.
+        for port in ("4001", "7496", "8796", "8798"):
+            self.assertTrue(
+                merge_gate._check_forbidden_broker_ports("src/client.py", f"url = '127.0.0.1:{port}'\n")
+            )
+            self.assertTrue(
+                merge_gate._check_forbidden_broker_ports("compose.yml", f'ports:\n  - "{port}:{port}"\n')
+            )
+            self.assertTrue(
+                merge_gate._check_forbidden_broker_ports(".github/workflows/ci.yml", f"run: app --port {port}\n")
+            )
+            self.assertEqual(
+                merge_gate._check_forbidden_broker_ports(
+                    "README.md", f"- Live broker endpoints (:{port}) are hard-refused.\n"
+                ),
+                [],
+            )
+            self.assertEqual(
+                merge_gate._check_forbidden_broker_ports(
+                    "docs/adr/ADR-0005-paper.md", f"1. Live IBKR ports (`{port}`) are hard-refused.\n"
+                ),
+                [],
+            )
+            self.assertTrue(
+                merge_gate._check_forbidden_broker_ports("README.md", f"curl http://127.0.0.1:{port}/health\n")
+            )
+
+        # P3: Orca YAML parser must reject duplicate keys and non-string script entries.
+        dup_top = (
+            "setupAgentStartupPolicy: wait-for-setup\n"
+            "setupAgentStartupPolicy: start-immediately\n"
+            "scripts:\n  setup: echo ok\n  archive: echo clean\n"
+        )
+        self.assertTrue(any("duplicate top-level key" in e for e in merge_gate._validate_orca_yaml_text(dup_top)))
+
+        dup_script = (
+            "setupAgentStartupPolicy: wait-for-setup\n"
+            "scripts:\n  setup: echo 1\n  setup: echo 2\n  archive: echo clean\n"
+        )
+        self.assertTrue(any("duplicate scripts key" in e for e in merge_gate._validate_orca_yaml_text(dup_script)))
+
+        nested_script = (
+            "setupAgentStartupPolicy: wait-for-setup\n"
+            "scripts:\n  setup:\n    nested: true\n  archive: echo clean\n"
+        )
+        self.assertTrue(any("must be a YAML string" in e for e in merge_gate._validate_orca_yaml_text(nested_script)))
+
+        block_script = (
+            "setupAgentStartupPolicy: wait-for-setup\n"
+            "scripts:\n  setup: |\n    python3 -V\n  archive: echo clean\n"
+        )
+        self.assertEqual(merge_gate._validate_orca_yaml_text(block_script), [])
+
+        # P2: First step must be unconditional SHA-pinned step-security/harden-runner.
+        cond_job = (
+            "  runs-on: ubuntu-24.04\n"
+            "  steps:\n"
+            "    - name: Harden\n"
+            "      if: always()\n"
+            "      uses: step-security/harden-runner@" + "a" * 40 + "\n"
+        )
+        self.assertFalse(merge_gate._first_step_has_unconditional_harden_runner(cond_job))
+
+        late_job = (
+            "  runs-on: ubuntu-24.04\n"
+            "  steps:\n"
+            "    - uses: actions/checkout@" + "b" * 40 + "\n"
+            "    - uses: step-security/harden-runner@" + "a" * 40 + "\n"
+        )
+        self.assertFalse(merge_gate._first_step_has_unconditional_harden_runner(late_job))
+        self.assertEqual(merge_gate._verify_agy_policy(ROOT), [])
 
 
 if __name__ == "__main__":

@@ -3,10 +3,6 @@ name: Reusable AGY SOTA Practice & Supply-Chain Gate
 on:
   workflow_call:
     inputs:
-      check-retiring-models:
-        required: false
-        type: boolean
-        default: true
       max-agents-md-lines:
         required: false
         type: number
@@ -15,10 +11,6 @@ on:
         required: false
         type: number
         default: 1600
-      require-harden-runner:
-        required: false
-        type: boolean
-        default: true
 
 permissions: {}
 
@@ -40,10 +32,8 @@ jobs:
           fetch-depth: 0
       - name: Verify AGY Practice, Customizations, Plugin Packs & 40-Char SHA-Pinned Workflows
         env:
-          CHECK_RETIRING_MODELS: ${{ inputs.check-retiring-models }}
           MAX_AGENTS_MD_LINES: ${{ inputs.max-agents-md-lines }}
           MAX_AGENTS_MD_CHARS: ${{ inputs.max-agents-md-chars }}
-          REQUIRE_HARDEN_RUNNER: ${{ inputs.require-harden-runner }}
         run: |
           python3 - <<'PY'
           import json
@@ -55,10 +45,8 @@ jobs:
           root = pathlib.Path(".")
           errors: list[str] = []
 
-          max_lines = int(float(os.environ.get("MAX_AGENTS_MD_LINES", "45")))
-          max_chars = int(float(os.environ.get("MAX_AGENTS_MD_CHARS", "1600")))
-          check_retiring = os.environ.get("CHECK_RETIRING_MODELS", "true").lower() == "true"
-          require_harden = os.environ.get("REQUIRE_HARDEN_RUNNER", "true").lower() == "true"
+          max_lines = min(45, max(1, int(float(os.environ.get("MAX_AGENTS_MD_LINES", "45")))))
+          max_chars = min(1600, max(1, int(float(os.environ.get("MAX_AGENTS_MD_CHARS", "1600")))))
 
           agents_md = root / "AGENTS.md"
           if agents_md.is_file():
@@ -168,21 +156,18 @@ jobs:
                           if not dm or len(dm.group(1).strip().strip("'\"")) > 1024:
                               errors.append(f"{sk}: missing or >1,024c description frontmatter")
 
-          if check_retiring:
-              retiring_re = re.compile(
-                  r"(?i)(gemini[-_ ]pro[-_ ]orchestrator[-_ ]argon|gemini[-_ ]4[-_ ]argon|gemini[-_ ]3[._-]8([-_ ]flash)?|gpt[-_ ]oss[-_ ]120b|claude[-_ ](?:(?:sonnet|opus)[-_ ])?4[._-]6)"
-              )
-              scan_targets = [p for p in (root / "AGENTS.md", root / "orca.yaml") if p.is_file()]
-              for base in (root / ".agents", root / "plugins", root / ".github" / "workflows"):
-                  if base.is_dir():
-                      scan_targets.extend(sorted(p for p in base.rglob("*") if p.is_file()))
-              for target in scan_targets:
-                  if target.name == "reusable-agy-sota-practice.yml":
-                      continue
-                  txt = target.read_text(encoding="utf-8", errors="replace")
-                  hit = retiring_re.search(txt)
-                  if hit:
-                      errors.append(f"{target}: retiring Nov-30 model slug '{hit.group(0)}'")
+          retiring_re = re.compile(
+              r"(?i)(gemini[-_ ]pro[-_ ]orchestrator[-_ ]argon|gemini[-_ ]4[-_ ]argon|gemini[-_ ]3[._-]8([-_ ]flash)?|gpt[-_ ]oss[-_ ]120b|(?:claude[-_ ](?:(?:sonnet|opus)[-_ ])?|(?:sonnet|opus)[-_ ]?)4[._-]6)"
+          )
+          scan_targets = [p for p in (root / "AGENTS.md", root / "orca.yaml") if p.is_file()]
+          for base in (root / ".agents", root / "plugins", root / ".github" / "workflows"):
+              if base.is_dir():
+                  scan_targets.extend(sorted(p for p in base.rglob("*") if p.is_file()))
+          for target in scan_targets:
+              txt = target.read_text(encoding="utf-8", errors="replace")
+              hit = retiring_re.search(txt)
+              if hit:
+                  errors.append(f"{target}: retiring Nov-30 model slug '{hit.group(0)}'")
 
           def _extract_workflow_jobs(text: str) -> dict[str, str]:
               jobs: dict[str, list[str]] = {}
@@ -212,26 +197,78 @@ jobs:
                       jobs[current_job].append(line)
               return {k: "\n".join(v) for k, v in jobs.items()}
 
-          uses_re = re.compile(r"^\s*-?\s*uses:\s*([^#\s]+)", re.MULTILINE)
+          def _first_step_has_unconditional_harden_runner(body: str) -> bool:
+              lines = body.splitlines()
+              steps_indent: int | None = None
+              first_dash_indent: int | None = None
+              first_step_lines: list[str] = []
+              for line in lines:
+                  stripped = line.strip()
+                  if not stripped or stripped.startswith("#"):
+                      continue
+                  indent = len(line) - len(line.lstrip(" "))
+                  if steps_indent is None:
+                      if stripped == "steps:":
+                          steps_indent = indent
+                      continue
+                  if indent <= steps_indent and not stripped.startswith("-"):
+                      break
+                  if first_dash_indent is None:
+                      if not stripped.startswith("-"):
+                          return False
+                      first_dash_indent = indent
+                      first_step_lines.append(stripped[1:].strip())
+                      continue
+                  if indent == first_dash_indent and stripped.startswith("-"):
+                      break
+                  if indent > first_dash_indent:
+                      first_step_lines.append(stripped)
+              if not first_step_lines:
+                  return False
+              has_harden = any(
+                  re.match(r"^uses:\s*step-security/harden-runner@[0-9a-f]{40}\b", ln)
+                  for ln in first_step_lines
+              )
+              has_if = any(re.match(r"^if\s*:", ln) for ln in first_step_lines)
+              return has_harden and not has_if
+
+          def _extract_yaml_uses(text: str) -> list[str]:
+              targets: list[str] = []
+              block_indent: int | None = None
+              for line in text.splitlines():
+                  stripped = line.strip()
+                  if not stripped or stripped.startswith("#"):
+                      continue
+                  indent = len(line) - len(line.lstrip(" "))
+                  if block_indent is not None:
+                      if indent > block_indent:
+                          continue
+                      block_indent = None
+                  if re.match(r"^(?:-\s*)?run:\s*[|>][+-]?\s*(?:#.*)?$", stripped):
+                      block_indent = indent
+                      continue
+                  m = re.match(r"^(?:-\s*)?uses:\s*([^#\s]+)", stripped)
+                  if m:
+                      targets.append(m.group(1))
+              return targets
+
           sha_pin_re = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@[0-9a-f]{40}$")
-          harden_re = re.compile(r"^\s*-\s*uses:\s*step-security/harden-runner@[0-9a-f]{40}\b|^\s+uses:\s*step-security/harden-runner@[0-9a-f]{40}\b", re.MULTILINE)
           wf_dir = root / ".github" / "workflows"
           if wf_dir.is_dir():
               for wf in sorted(p for p in wf_dir.iterdir() if p.is_file() and p.suffix in (".yml", ".yaml")):
                   txt = wf.read_text(encoding="utf-8")
-                  for u in uses_re.findall(txt):
+                  for u in _extract_yaml_uses(txt):
                       if u.startswith("./"):
                           continue
                       if not sha_pin_re.match(u):
                           errors.append(f"{wf}: unpinned GitHub Action '{u}' (40-char SHA required)")
-                  if require_harden:
-                      jobs = _extract_workflow_jobs(txt)
-                      if not jobs:
-                          errors.append(f"{wf}: declares 0 jobs")
-                      for job_id, body in jobs.items():
-                          has_runner = bool(re.search(r"^\s+(?:runs-on|steps):", body, re.MULTILINE))
-                          if has_runner and not harden_re.search(body):
-                              errors.append(f"{wf}[job:{job_id}]: missing SHA-pinned step-security/harden-runner")
+                  jobs = _extract_workflow_jobs(txt)
+                  if not jobs:
+                      errors.append(f"{wf}: declares 0 jobs")
+                  for job_id, body in jobs.items():
+                      has_runner = bool(re.search(r"^\s+(?:runs-on|steps):", body, re.MULTILINE))
+                      if has_runner and not _first_step_has_unconditional_harden_runner(body):
+                          errors.append(f"{wf}[job:{job_id}]: first step must be unconditional SHA-pinned step-security/harden-runner")
 
           if errors:
               for err in errors:

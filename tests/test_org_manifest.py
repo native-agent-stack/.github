@@ -218,13 +218,14 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(src["codexAuditRunId"], "14e272f7-27e0-4ce9-9f71-a1b4d37de079")
         td = wpe["td-studio"]
         self.assertEqual(td["visibility"], "local_private")
-        self.assertEqual(td["commitSha"], "b14465bfb2ee3f23f005c4e14a3ca870f38ebaf9")
+        self.assertEqual(td["commitSha"], "99c9243fe7bf353880edafcbf81507405881540e")
+        self.assertEqual(td["wipCheckpointSha"], "81221cd8a9a09f2472e75a35297bc9955a139738")
         self.assertEqual(td["skillsCount"], 22)
-        self.assertEqual(td["offlineTests"], "406 + 179")
-        self.assertEqual(td["cleanWorktreePytestPassed"], 384)
+        self.assertEqual(td["offlineTests"], "409 + 179")
+        self.assertEqual(td["cleanWorktreePytestPassed"], 387)
         self.assertTrue(td["cbmIndexed"])
-        self.assertEqual(td["cbmNodes"], 8867)
-        self.assertEqual(td["cbmEdges"], 25384)
+        self.assertEqual(td["cbmNodes"], 8878)
+        self.assertEqual(td["cbmEdges"], 25481)
         self.assertEqual(td["codexSentinelAutomationId"], "7fedd4da-74c4-4bef-b8a6-f4f8bd110ed6")
         self.assertEqual(td["codexSentinelRunId"], "ff323b01-7640-4846-9449-9b14e9e8cdfb")
         self.assertEqual(
@@ -237,12 +238,16 @@ class TestOrgControlPlane(unittest.TestCase):
                 "ai-systems-lab": "ac68bbc",
                 "systems-design-lab": "6d902d8",
                 "Personal/studio": "e7602ff",
-                "td-studio": "b14465b",
+                "td-studio": "99c9243",
             },
         )
         ro_proof = wpe["siblingHardenedLabsRoProof"]
         self.assertEqual(
             ro_proof["ai-systems-lab"]["commitSha"], "ac68bbcf9f0f9866b6b705aaf7cd53e1e5716a9d"
+        )
+        self.assertEqual(
+            ro_proof["ai-systems-lab"]["codexSentinelRun2Id"],
+            "83472691-e988-49bc-a417-fd14a60fda54",
         )
         self.assertEqual(ro_proof["ai-systems-lab"]["roCheckRc"], 0)
         self.assertEqual(ro_proof["ai-systems-lab"]["zizmorRc"], 0)
@@ -250,11 +255,19 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(
             ro_proof["systems-design-lab"]["commitSha"], "6d902d812c098c35f76bfc07d65622578d0a65c5"
         )
+        self.assertEqual(
+            ro_proof["systems-design-lab"]["codexSentinelRun2Id"],
+            "01230c45-445a-44ba-a5b3-36b2efcf224e",
+        )
         self.assertEqual(ro_proof["systems-design-lab"]["roCheckRc"], 0)
         self.assertEqual(ro_proof["systems-design-lab"]["zizmorRc"], 0)
         self.assertEqual(ro_proof["systems-design-lab"]["actionlintRc"], 0)
         self.assertEqual(
             ro_proof["Personal/studio"]["commitSha"], "e7602ffe877e747feb5c48041bdb769ef9afb3fb"
+        )
+        self.assertEqual(
+            ro_proof["Personal/studio"]["codexSentinelRun2Id"],
+            "4a7189fd-a575-4709-86bf-c6f32dde44e7",
         )
         self.assertEqual(ro_proof["Personal/studio"]["roCheckRc"], 0)
         self.assertEqual(ro_proof["Personal/studio"]["zizmorRc"], 0)

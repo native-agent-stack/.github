@@ -312,7 +312,7 @@
     "catalogPath": "docs/adr/CATALOG.md",
     "generatorScript": "scripts/architecture_catalog.py",
     "revisitThresholdDays": 45,
-    "adrCount": 45,
+    "adrCount": 46,
     "records": [
       {
         "id": "ADR-0001",
@@ -1108,6 +1108,32 @@
           "https://github.com/zensical/zensical",
           "https://github.com/zizmorcore/zizmor"
         ]
+      },
+      {
+        "id": "ADR-0046",
+        "layer": "L0 Org Control Plane (`L0`), Multi-Runtime Cognitive Memory & Hybrid RAG (`L7`), Quantitative Research Incentives & Arbitrage-Free Options Design (`P3`/`P4`/`P7`), Cross-Host Parity & Supply-Chain Governance (`L8`\u2013`L10`)",
+        "title": "Wave 3 Multi-Runtime Cognitive Stack (`v3.3.3`), Trading Research Incentives & Arbitrage-Free Options Design ADRs (`ADR-0006`\u2013`ADR-0008`), Sibling Hardened Labs & Dual-Host Org Sync",
+        "status": "Accepted",
+        "date": "2026-11-28",
+        "evidenceGrade": "E4 (`seathatflowsinourveins/agy-sota-convergence@f17c33e29e0c6da90ba079739c1df4bec8776eac` [`PUBLIC`, `v3.3.3`, `93` tracked files, canonical manifest `sha256=8067ac52fde5d73298fde78ae30bdda6ef094a7624a3c8fe0cdcd691529e4c7a` (`122,978` B), `18/18` manifest gates, `bash scripts/check.sh` `15/15` PASS (`0` skipped), `49/49` `unittest`, `12/12` bounded ADRs (`ADR-0009` Multi-Runtime Cognitive Stack), fail-closed `HOOKS_JSON_UNREADABLE` fix, external Schema v2 SkillSpector baseline `.agents/templates/skillspector.global-baseline.yaml`, `8/8` global skills incl. MIT `obra/superpowers` `v7.0.2` `requesting-code-review`/`receiving-code-review` passing Ollama Tier-2 `similarity-check` `rc=0` & `gitleaks` `0`], `seathatflowsinourveins/sota-research-convergence@737c23e8bedbf8a9119273bed5a7daa7bae32f12` [`archived_private`, sealed manifest `sha256=961c079ea50f49633e35caf2a9d35f805a23b5171382ab0df474fd2d49973fdb`, `8/12` MADR 4.0 ADRs (`ADR-0006` Trading Research Incentives & Proper Scoring, `ADR-0007` Arbitrage-Free Options Design/Vol Surface/Greeks, `ADR-0008` Cognitive Memory/Hybrid RAG/Code-Graph), `1,197/1,200` `src/` LOC (`+0` LOC delta), `52` `ACTIVE_WINNER`s intact, `223` disjoint Atlas slugs, `bash scripts/check.sh` `13/13` PASS, `363` `pytest` passed / `11/11` Inspect AI probes], sibling hardened labs [`ai-systems-lab@f5cd0b5`, `systems-design-lab@6dbdf0e`, `Personal/studio@bb10c75`], dual-host Mac M5 Max + Noesis RTX 4090 runtime/embedder parity, and `native-agent-stack/.github` `profile/README.md` + `README.md` + `ECOSYSTEM_ORG_MANIFEST.json` `46/46` ADR catalog parity)",
+        "file": "docs/adr/ADR-0046-wave3-multi-runtime-cognitive-stack-trading-incentives-options-design-and-org-sync.md",
+        "githubUrls": [
+          "https://github.com/DeusData/codebase-memory-mcp",
+          "https://github.com/NVIDIA/SkillEvaluator",
+          "https://github.com/databento/databento-python",
+          "https://github.com/frazane/scoringrules",
+          "https://github.com/lballabio/QuantLib",
+          "https://github.com/marwinsteiner/pysvi",
+          "https://github.com/native-agent-stack/.github",
+          "https://github.com/obra/superpowers",
+          "https://github.com/qdrant/qdrant-client",
+          "https://github.com/seathatflowsinourveins/agy-sota-convergence",
+          "https://github.com/seathatflowsinourveins/noesis",
+          "https://github.com/seathatflowsinourveins/sota-research-convergence",
+          "https://github.com/seathatflowsinourveins/tier0-quant",
+          "https://github.com/xerj-org/xerj",
+          "https://github.com/yipjunkai/pyvolr"
+        ]
       }
     ]
   },
@@ -1224,14 +1250,14 @@
     "agy-sota-convergence": {
       "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
       "visibility": "public",
-      "version": "3.3.2",
-      "commitSha": "260942d13e53cdc94b0269ace74a6f74c9a563cc",
-      "manifestSha256": "4bc78d3f56176a47ef601c06909f34763638d7204458468e16417dfd0be2c4b5",
+      "version": "3.3.3",
+      "commitSha": "f17c33e29e0c6da90ba079739c1df4bec8776eac",
+      "manifestSha256": "8067ac52fde5d73298fde78ae30bdda6ef094a7624a3c8fe0cdcd691529e4c7a",
       "liveCiRuns": {
         "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/45929156715",
         "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/45929156734"
       },
-      "trackedFiles": 92,
+      "trackedFiles": 93,
       "manifestGates": "18/18",
       "checkScriptGates": "15/15",
       "upstreamSpdxWinners": "65/65",
@@ -1246,7 +1272,7 @@
         "idleRulesAgentsMd": false,
         "byteParitySyncedFiles": "8/8"
       },
-      "role": "Public standalone Google Antigravity (AGY 2.0, App 2.36.0 / CLI 1.5.19) SOTA Convergence Architecture v3.3.2, 12 MADR 4.0.0 ADRs, full-landscape meta-harness convergence guide, 22-file zero-wrapper native AGY Plugin Pack (plugins/agy-sota-practice/), CVE-2026-59726 wildcard bind AST gate & reusable GitHub SOTA practice reference"
+      "role": "Public standalone Google Antigravity (AGY 2.0, App 2.36.0 / CLI 1.5.19) SOTA Convergence Architecture v3.3.3, 12 bounded MADR 4.0.0 ADRs (ADR-0009 Multi-Runtime Cognitive Stack), Schema v2 SkillSpector baseline, 49/49 unittest, full-landscape meta-harness convergence guide, 22-file zero-wrapper native AGY Plugin Pack (plugins/agy-sota-practice/), CVE-2026-59726 wildcard bind AST gate & reusable GitHub SOTA practice reference"
     },
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
@@ -1256,8 +1282,17 @@
     "sota-research-convergence": {
       "url": "https://github.com/seathatflowsinourveins/sota-research-convergence",
       "visibility": "archived_private",
-      "commitSha": "b1e194d30f76574e20c1a09cc3b217f87c9ed000",
-      "role": "Archived private on GitHub (retained locally for continuity); 7-plane, 3-track SOTA research convergence framework (13/13 native check.sh gates, <=1,200 prod LOC, Zensical 0.1.4 strict docs, Orca 1.4.280 lifecycle orca.yaml + convergence-lanes.yaml, SHA-pinned CI + harden-runner + zizmor v1.33.1)"
+      "commitSha": "737c23e8bedbf8a9119273bed5a7daa7bae32f12",
+      "manifestSha256": "961c079ea50f49633e35caf2a9d35f805a23b5171382ab0df474fd2d49973fdb",
+      "adrCount": 8,
+      "activeWinners": 52,
+      "srcLoc": 1197,
+      "role": "Archived private on GitHub (retained locally for continuity); 7-plane, 3-track SOTA research convergence framework (8/12 MADR 4.0 ADRs incl. ADR-0006 Trading Incentives, ADR-0007 Options Design/Vol Surface/Greeks, ADR-0008 Cognitive Memory/RAG; 13/13 native check.sh gates, 363 pytest, 1,197/1,200 prod LOC, 52 active winners / 223 disjoint Atlas slugs, Zensical 0.1.4 strict docs, Orca 1.4.280 lifecycle orca.yaml + convergence-lanes.yaml, SHA-pinned CI + harden-runner + zizmor v1.33.1)"
+    },
+    "siblingHardenedLabs": {
+      "ai-systems-lab": "f5cd0b5",
+      "systems-design-lab": "6dbdf0e",
+      "Personal/studio": "bb10c75"
     },
     "tier0-quant": {
       "url": "https://github.com/seathatflowsinourveins/tier0-quant",

@@ -137,7 +137,7 @@ class TestOrgControlPlane(unittest.TestCase):
 
     def test_workspace_practice_ecosystem_and_adr0045_parity(self) -> None:
         m = json.loads((ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(int(m["adrGovernance"]["adrCount"]), 45)
+        self.assertGreaterEqual(int(m["adrGovernance"]["adrCount"]), 46)
         adr45 = (
             ROOT
             / "docs"
@@ -145,18 +145,34 @@ class TestOrgControlPlane(unittest.TestCase):
             / "ADR-0045-sota-agy-practice-ecosystem-and-github-workflow-convergence.md"
         )
         self.assertTrue(adr45.is_file(), msg="ADR-0045 must exist")
+        adr46 = (
+            ROOT
+            / "docs"
+            / "adr"
+            / "ADR-0046-wave3-multi-runtime-cognitive-stack-trading-incentives-options-design-and-org-sync.md"
+        )
+        self.assertTrue(adr46.is_file(), msg="ADR-0046 must exist")
+
+        profile_txt = (ROOT / "profile" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("`46` MADR 4.0 ADRs", profile_txt)
+        self.assertIn("workspacePracticeEcosystem", profile_txt)
+        self.assertIn("v3.3.3", profile_txt)
+        self.assertIn("ADR-0006", profile_txt)
 
         wpe = m.get("workspacePracticeEcosystem")
         self.assertIsInstance(wpe, dict)
         agy = wpe["agy-sota-convergence"]
         self.assertEqual(agy["url"], "https://github.com/seathatflowsinourveins/agy-sota-convergence")
         self.assertEqual(agy["visibility"], "public")
-        self.assertEqual(agy["version"], "3.3.2")
-        self.assertEqual(agy["commitSha"], "260942d13e53cdc94b0269ace74a6f74c9a563cc")
-        self.assertRegex(str(agy["manifestSha256"]), r"^[0-9a-f]{64}$")
+        self.assertEqual(agy["version"], "3.3.3")
+        self.assertEqual(agy["commitSha"], "f17c33e29e0c6da90ba079739c1df4bec8776eac")
+        self.assertEqual(
+            agy["manifestSha256"],
+            "8067ac52fde5d73298fde78ae30bdda6ef094a7624a3c8fe0cdcd691529e4c7a",
+        )
         self.assertIn("sotaConvergenceGates", agy["liveCiRuns"])
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])
-        self.assertEqual(agy["trackedFiles"], 92)
+        self.assertEqual(agy["trackedFiles"], 93)
         self.assertEqual(agy["manifestGates"], "18/18")
         self.assertEqual(agy["checkScriptGates"], "15/15")
         self.assertEqual(agy["upstreamSpdxWinners"], "65/65")
@@ -170,10 +186,23 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(plugin_pack["byteParitySyncedFiles"], "8/8")
 
         self.assertEqual(wpe["noesis"]["visibility"], "public")
-        self.assertEqual(wpe["sota-research-convergence"]["visibility"], "archived_private")
+        src = wpe["sota-research-convergence"]
+        self.assertEqual(src["visibility"], "archived_private")
+        self.assertEqual(src["commitSha"], "737c23e8bedbf8a9119273bed5a7daa7bae32f12")
         self.assertEqual(
-            wpe["sota-research-convergence"]["commitSha"],
-            "b1e194d30f76574e20c1a09cc3b217f87c9ed000",
+            src["manifestSha256"],
+            "961c079ea50f49633e35caf2a9d35f805a23b5171382ab0df474fd2d49973fdb",
+        )
+        self.assertEqual(src["adrCount"], 8)
+        self.assertEqual(src["activeWinners"], 52)
+        self.assertEqual(src["srcLoc"], 1197)
+        self.assertEqual(
+            wpe["siblingHardenedLabs"],
+            {
+                "ai-systems-lab": "f5cd0b5",
+                "systems-design-lab": "6dbdf0e",
+                "Personal/studio": "bb10c75",
+            },
         )
         self.assertEqual(wpe["tier0-quant"]["visibility"], "archived_private")
         std = wpe["githubSotaWorkflowStandard"]

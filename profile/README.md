@@ -1,8 +1,8 @@
 # Native Agent Stack (`github.com/native-agent-stack` — `v4.0.0` Next-Era)
 
-**Next-Era Two-Repository Architecture: Single Active Clean-Room Quant Monorepo (`tier0-quant`) + Organization Control Plane (`.github`).**
+**Next-Era Two-Repository Organization: Control Plane (`.github`) + Clean-Room Baseline (`tier0-quant`), Federated With the Live `workspacePracticeEcosystem`.**
 
-All `17` superseded multi-repo harnesses, rankers, labs, and vaults are archived read-only on GitHub alongside the `4` historical archives (`21` archived repos total), leaving **`tier0-quant`** as the sole active clean-room monorepo (`Noesis-SOTA`, `Z:/tier0-quant` mirror, and `Mac M5 Max`) enforcing Upstream-First & Zero Paper Self-Invention (`<= 3,500` custom production LOC, MADR 4.0 ADRs, SHA-pinned Actions, and fail-closed `<= 2026-10-15` pre-wall + paper-only firewalls).
+Following `ADR-0040`, `ADR-0044`, `ADR-0045`, and `ADR-0046`, all `17` superseded multi-repo repositories are sealed and archived read-only on GitHub alongside the `4` historical archives (`21` archived repos total), preserving `.github` (`public`) and `tier0-quant` (`archived_private` local Next-Era baseline) in `nextEraActiveTier` while registering the active `workspacePracticeEcosystem` (`agy-sota-convergence` `v3.3.3`, `noesis`, `sota-research-convergence` `ADR-0006`–`ADR-0008`, and hardened sibling labs) across portable `Mac M5 Max` and stationary `Noesis` RTX 4090.
 
 ---
 
@@ -10,15 +10,23 @@ All `17` superseded multi-repo harnesses, rankers, labs, and vaults are archived
 
 | Role | Repository | Visibility | Scope & Verification |
 | :--- | :--- | :--- | :--- |
-| **Control Plane** | [`.github`](https://github.com/native-agent-stack/.github) | Public | Org manifest (`schemaVersion: "4.0.0"`), `44` MADR 4.0 ADRs, standalone `scripts/merge_gate.py`, and SHA-pinned reusable CI |
-| **Sole Clean Monorepo** | `tier0-quant` | Private | `64` disjoint `L0`–`L10` upstream winners (`63` unique live-starred repos, `643+48` Atlas), `NautilusTrader v2` + `hftbacktest 2.4.4`, `Qlib v0.9.8`, `16` Noesis Docker research/FINOS/sandbox services, `46` SHA-locked skills across `6` Orca lanes, `ADR-0001`..`ADR-0012` (`Zensical :8010`), `18` immutable `PINS.md` shelf SHAs |
+| **Control Plane** | [`.github`](https://github.com/native-agent-stack/.github) | Public | Org manifest (`schemaVersion: "4.0.0"`), `46` MADR 4.0 ADRs (`docs/adr/CATALOG.md`), standalone `scripts/merge_gate.py`, and 40-char SHA-pinned reusable CI (`harden-runner v2.23.0`, `gitleaks v8.30.1`, `zizmor v1.33.1`) |
+| **Clean-Room Baseline** | `tier0-quant` | Archived Private | Local Next-Era baseline (`1e91633e`, `<= 3,500` prod LOC, `64` disjoint `L0`–`L10` winners, `NautilusTrader v2` + `hftbacktest 2.4.4`, `46` SHA-locked skills, `ADR-0001`..`ADR-0012`, `18` immutable `PINS.md` shelf SHAs; superseded on GitHub by public `seathatflowsinourveins/noesis`) |
 
-## 2. Archived Legacy Tier (`21` Read-Only Repositories, `actions_enabled=false`)
+## 2. Live Workspace Practice Ecosystem (`workspacePracticeEcosystem`, `ADR-0045` & `ADR-0046`)
+
+| Role | Repository | Visibility | Sealed State (`2026-11-28`) |
+| :--- | :--- | :--- | :--- |
+| **AGY SOTA Foundation** | [`seathatflowsinourveins/agy-sota-convergence`](https://github.com/seathatflowsinourveins/agy-sota-convergence) | Public | `v3.3.3` (`f17c33e`, `93` tracked files, `12/12` bounded MADR 4.0.0 ADRs incl. `ADR-0009` Multi-Runtime Cognitive Stack, `18/18` manifest gates, `15/15` `scripts/check.sh`, `49/49` `unittest`, zero-wrapper `plugins/agy-sota-practice/`, Schema v2 SkillSpector baseline) |
+| **Active Quant Successor** | [`seathatflowsinourveins/noesis`](https://github.com/seathatflowsinourveins/noesis) | Public | Active public Tier-0 quantitative trading & research successor on GitHub |
+| **Research Convergence** | [`seathatflowsinourveins/sota-research-convergence`](https://github.com/seathatflowsinourveins/sota-research-convergence) | Archived Private | Local research framework (`737c23e`, `7` planes / `52` active winners / `223` disjoint Atlas slugs, `1,197/1,200` `src/` LOC, `8/12` ADRs incl. `ADR-0006` Trading Incentives, `ADR-0007` Arbitrage-Free Options Design, `ADR-0008` Cognitive Memory/RAG, `13/13` checks, `363` `pytest`) |
+
+## 3. Archived Legacy Tier (`21` Read-Only Repositories, `actions_enabled=false`)
 
 - **Next-Era Archived (`17`):** `agy-sota-harness`, `astrolabe`, `canon`, `cc-sota-harness`, `dsh-plugin-landscape`, `dsh-sota-harness`, `meridian`, `native-agent-stack`, `sota-compounding-lab`, `sota-dynamic-trail-c`, `sota-harness-foundation`, `sota-mover-ranker`, `sota-multi-model-workflows`, `sota-private-vault`, `sota-upstream-shelf-lock`, `trading-sota`, `tsl`.
 - **Historical Archived (`4`):** `ecosystem-records`, `legacy-agent-stack-202610`, `legacy-edge-202611`, `legacy-movers-202611`.
 
-## 3. Hard Firewalls (`ADR-0040`)
+## 4. Hard Firewalls (`ADR-0040` & `ADR-0046`)
 
 - **Causal Pre-Wall:** Research discovery reads strictly historical data `<= 2026-10-15` (`pit_wall_cutoff`).
-- **Paper-Only & Risk Invariants:** Live real-money broker endpoints (`:4001`, `:7496`, live Alpaca) remain `100%` refused until statistical falsification passes (`CPCV`, `DSR`/`PBO`, `Hansen SPA`, `HAC`, `2x` costs); atomic stop cap `<= 2.00%` (`ADR-0022`).
+- **Paper-Only & Risk Invariants:** Live real-money broker endpoints (`:4001`, `:7496`, live Alpaca) remain `100%` refused until statistical falsification passes (`CPCV`, `DSR`/`PBO`, `Hansen SPA`, `HAC`, proper scoring rules, `2x` costs); atomic stop cap `<= 2.00%` (`ADR-0022`) and `MAC_BROKER_PORTS=0`.

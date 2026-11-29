@@ -83,6 +83,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("python-version: ${{ inputs.python-version }}", sota_gate_txt)
         self.assertIn('if [ "$CHECKS_RUN" -lt 4 ]', sota_gate_txt)
         self.assertIn("Ran [1-9][0-9]* tests? in ", sota_gate_txt)
+        self.assertIn("grep -Eq '^OK$'", sota_gate_txt)
         self.assertIn("missing architecture_catalog.py", sota_gate_txt)
         self.assertIn("missing scripts/merge_gate.py", sota_gate_txt)
 
@@ -92,6 +93,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertNotIn('echo "Maintaining SOTA lane-kind=${{ inputs.', maint_txt)
         self.assertIn('if [ "$CHECKS_RUN" -lt 4 ]', maint_txt)
         self.assertIn("Ran [1-9][0-9]* tests? in ", maint_txt)
+        self.assertIn("grep -Eq '^OK$'", maint_txt)
         self.assertIn("missing architecture_catalog.py", maint_txt)
         self.assertIn("missing scripts/merge_gate.py", maint_txt)
         self.assertIn("gitleaks git --redact", maint_txt)
@@ -435,6 +437,13 @@ class TestOrgControlPlane(unittest.TestCase):
             self.assertEqual(shelf_errs, [])
             self.assertTrue(full_shelf)
 
+            # 0-byte UPSTREAM.md must fail closed (never report parity).
+            files[tmp / "UPSTREAM.md"] = ""
+            empty_up_errs, empty_shelf = merge_gate._verify_adr0023_with_shelf_status(tmp)
+            self.assertFalse(empty_shelf)
+            self.assertTrue(any("empty" in e for e in empty_up_errs))
+            self.assertTrue(any("missing from UPSTREAM.md" in e for e in empty_up_errs))
+
     def test_broker_port_firewall_and_orca_and_agy_policy_invariants(self) -> None:
         # Construct forbidden ports dynamically so this test file never triggers literal port scans.
         for port in ("4001", "7496", "8796", "8798"):
@@ -527,6 +536,41 @@ class TestOrgControlPlane(unittest.TestCase):
         )
         self.assertTrue(merge_gate._first_step_has_unconditional_harden_runner(flow_good_job))
 
+        # Quoted first key in a step must be parsed as a step mapping, and trailing unparsed tokens rejected.
+        quoted_key_wf = (
+            "name: qk\n"
+            "on: push\n"
+            "permissions: {}\n"
+            "jobs:\n"
+            "  t:\n"
+            "    runs-on: ubuntu-24.04\n"
+            "    steps:\n"
+            "      - uses: step-security/harden-runner@" + "a" * 40 + "\n"
+            "      - \"uses\": actions/checkout@v4\n"
+        )
+        self.assertTrue(
+            any("unpinned GitHub Action" in e for e in merge_gate._validate_workflow_uses("q.yml", quoted_key_wf))
+        )
+        bad_trailing = "name: t\n  stray_indented: 1\n"
+        with self.assertRaises(ValueError):
+            merge_gate._parse_yaml_doc(bad_trailing)
+
+        # Unreadable subtree during os.walk must be recorded fail-closed.
+        walk_errs: list[str] = []
+
+        def fake_err_walk(p: Path, followlinks: bool = False, onerror: object = None):
+            if callable(onerror):
+                onerror(PermissionError(13, "Permission denied", str(Path(p) / "secret-dir")))
+            return iter([])
+
+        with (
+            mock.patch.object(Path, "is_dir", return_value=True),
+            mock.patch.object(Path, "is_symlink", return_value=False),
+            mock.patch.object(os, "walk", fake_err_walk),
+        ):
+            merge_gate._iter_regular_files(Path("/virtual-unreadable"), walk_errs)
+        self.assertTrue(any("unreadable directory" in e for e in walk_errs))
+
         # Top-level permissions: {} and symlink-skipping in retiring-model scan (in-memory Seatbelt safe).
         wf_root = Path("/virtual-wf-test")
         bad_wf = wf_root / ".github" / "workflows" / "bad.yml"
@@ -580,7 +624,7 @@ class TestOrgControlPlane(unittest.TestCase):
             mock.patch.object(
                 os,
                 "walk",
-                lambda p, followlinks=False: [(str(p), [], ["symlinked-outside.md"])]
+                lambda p, followlinks=False, onerror=None: [(str(p), [], ["symlinked-outside.md"])]
                 if Path(p) == wf_root / ".agents"
                 else [],
             ),

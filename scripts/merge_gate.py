@@ -311,7 +311,7 @@ def _parse_yaml_doc(text: str) -> object:
                 items.append(sub)
                 continue
             pair = _split_yaml_mapping_pair(rest)
-            if pair is not None and not rest.startswith(("{", "[", "'", '"')):
+            if pair is not None and not rest.startswith(("{", "[")):
                 first_k, first_v = pair
                 after_dash = raw_lines[cur_idx][base_indent + 1 :]
                 item_indent = base_indent + 1 + (len(after_dash) - len(after_dash.lstrip(" ")))
@@ -368,7 +368,10 @@ def _parse_yaml_doc(text: str) -> object:
                 idx = next_idx
         return mapping, idx
 
-    doc, _ = parse_block(0, 0, "top-level")
+    doc, end_idx = parse_block(0, 0, "top-level")
+    rem = next_token(end_idx)
+    if rem is not None:
+        raise ValueError(f"unexpected unparsed YAML content at line {rem[0] + 1}: {rem[2]!r}")
     return doc
 
 
@@ -503,6 +506,8 @@ def _verify_adr0023_with_shelf_status(
         errors.append("ADR-0023: missing UPSTREAM.md")
     else:
         upstream_text = upstream_md.read_text(encoding="utf-8")
+        if not upstream_text.strip():
+            errors.append("ADR-0023: UPSTREAM.md is empty")
 
     umap = root / "upstream-map.toml"
     pins: dict[str, str] = {}
@@ -545,7 +550,7 @@ def _verify_adr0023_with_shelf_status(
         except (OSError, tomllib.TOMLDecodeError) as exc:
             errors.append(f"ADR-0023: upstream-map.toml parse error: {exc}")
 
-    if pins and upstream_text:
+    if pins:
         for name, sha in pins.items():
             row_re = re.compile(rf"^\|\s*`{re.escape(name)}`\s*\|\s*`([^`]+)`", re.MULTILINE)
             m = row_re.search(upstream_text)
@@ -627,12 +632,17 @@ def _first_step_has_unconditional_harden_runner(body: dict[str, object] | str) -
     return not ("continue-on-error" in first and first.get("continue-on-error") is not False)
 
 
-def _iter_regular_files(base: Path) -> list[Path]:
-    """Walk base strictly without following directory or file symlinks."""
+def _iter_regular_files(base: Path, errors: list[str] | None = None) -> list[Path]:
+    """Walk base strictly without following symlinks, recording directory walk errors fail-closed."""
     files: list[Path] = []
     if not base.is_dir() or base.is_symlink():
         return files
-    for dirpath, dirnames, filenames in os.walk(base, followlinks=False):
+
+    def _on_walk_error(exc: OSError) -> None:
+        if errors is not None:
+            errors.append(f"{exc.filename or base}: unreadable directory during scan ({exc.strerror or exc})")
+
+    for dirpath, dirnames, filenames in os.walk(base, followlinks=False, onerror=_on_walk_error):
         dp = Path(dirpath)
         dirnames[:] = sorted(d for d in dirnames if not (dp / d).is_symlink())
         for fname in sorted(filenames):
@@ -669,7 +679,7 @@ def _verify_agy_policy(root: Path = ROOT) -> list[str]:
                 errors.append(f"{md.relative_to(root)}: invalid or missing trigger frontmatter")
 
     tilde_deny_re = re.compile(r"(?:read_file|write_file|edit_file|command)\s*\(\s*~/")
-    for jf in _iter_regular_files(root / ".agents"):
+    for jf in _iter_regular_files(root / ".agents", errors):
         if jf.suffix == ".json" and tilde_deny_re.search(jf.read_text(encoding="utf-8", errors="replace")):
             errors.append(f"{jf.relative_to(root)}: unexpanded ~/ deny rule found")
 
@@ -679,7 +689,7 @@ def _verify_agy_policy(root: Path = ROOT) -> list[str]:
         if p.is_file() and not p.is_symlink()
     ]
     for base in (root / ".agents", root / "plugins", root / ".github" / "workflows"):
-        scan_targets.extend(_iter_regular_files(base))
+        scan_targets.extend(_iter_regular_files(base, errors))
     for target in scan_targets:
         hit = RETIRING_MODEL_RE.search(target.read_text(encoding="utf-8", errors="replace"))
         if hit:
@@ -747,12 +757,19 @@ def main(argv: list[str] | None = None) -> int:
     sub_kw: dict[str, object] = {"capture_output": True, "text": True}
     if sys.platform == "win32":
         sub_kw["creationflags"] = CREATE_NO_WINDOW
-    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files"], check=True, **sub_kw)
-    for rel in (ln.strip() for ln in tracked.stdout.splitlines() if ln.strip()):
+    root_resolved = ROOT.resolve()
+    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], check=True, **sub_kw)
+    for rel in (p for p in tracked.stdout.split("\0") if p):
         if rel == "scripts/merge_gate.py":
             continue
         fp = ROOT / rel
-        if not fp.is_file() or fp.is_symlink():
+        if fp.is_symlink():
+            continue
+        if not fp.is_file():
+            errors.append(f"{rel}: tracked file missing or unreadable on disk")
+            continue
+        if not fp.resolve().is_relative_to(root_resolved):
+            errors.append(f"{rel}: tracked file resolves outside repository root")
             continue
         try:
             txt = fp.read_text(encoding="utf-8")

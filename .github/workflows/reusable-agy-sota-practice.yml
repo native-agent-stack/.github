@@ -48,8 +48,26 @@ jobs:
           max_lines = min(45, max(1, int(float(os.environ.get("MAX_AGENTS_MD_LINES", "45")))))
           max_chars = min(1600, max(1, int(float(os.environ.get("MAX_AGENTS_MD_CHARS", "1600")))))
 
+          def _iter_regular_files(base: pathlib.Path, out_errors: list[str] | None = None) -> list[pathlib.Path]:
+              out: list[pathlib.Path] = []
+              if not base.is_dir() or base.is_symlink():
+                  return out
+
+              def _on_err(exc: OSError) -> None:
+                  if out_errors is not None:
+                      out_errors.append(f"{exc.filename or base}: unreadable directory ({exc.strerror or exc})")
+
+              for dp_str, dirnames, filenames in os.walk(base, followlinks=False, onerror=_on_err):
+                  dp = pathlib.Path(dp_str)
+                  dirnames[:] = sorted(d for d in dirnames if not (dp / d).is_symlink())
+                  for fn in sorted(filenames):
+                      fp = dp / fn
+                      if not fp.is_symlink() and fp.is_file():
+                          out.append(fp)
+              return out
+
           agents_md = root / "AGENTS.md"
-          if agents_md.is_file():
+          if agents_md.is_file() and not agents_md.is_symlink():
               txt = agents_md.read_text(encoding="utf-8")
               lines = len(txt.splitlines())
               chars = len(txt)
@@ -62,8 +80,8 @@ jobs:
           valid_triggers = {"always_on", "glob", "model_decision", "manual"}
 
           rules_dir = root / ".agents" / "rules"
-          if rules_dir.is_dir():
-              for md in sorted(rules_dir.glob("*.md")):
+          if rules_dir.is_dir() and not rules_dir.is_symlink():
+              for md in sorted(p for p in rules_dir.glob("*.md") if not p.is_symlink() and p.is_file()):
                   raw_bytes = md.read_bytes()
                   if len(raw_bytes) > 24_000:
                       errors.append(f"{md}: {len(raw_bytes)} B exceeds 24,000 B cap")
@@ -77,10 +95,10 @@ jobs:
                       errors.append(f"{md}: invalid or non-snake_case trigger frontmatter")
 
           skills_dir = root / ".agents" / "skills"
-          if skills_dir.is_dir():
-              for sdir in sorted(d for d in skills_dir.iterdir() if d.is_dir()):
+          if skills_dir.is_dir() and not skills_dir.is_symlink():
+              for sdir in sorted(d for d in skills_dir.iterdir() if not d.is_symlink() and d.is_dir()):
                   sk = sdir / "SKILL.md"
-                  if not sk.is_file():
+                  if sk.is_symlink() or not sk.is_file():
                       continue
                   txt = sk.read_text(encoding="utf-8")
                   m = fm_re.match(txt)
@@ -99,18 +117,16 @@ jobs:
                           errors.append(f"{sk}: description {len(desc)}c exceeds 1,024c cap")
 
           tilde_deny_re = re.compile(r"(?:read_file|write_file|edit_file|command)\s*\(\s*~/")
-          agents_root = root / ".agents"
-          if agents_root.is_dir():
-              for jf in sorted(agents_root.rglob("*.json")):
-                  if tilde_deny_re.search(jf.read_text(encoding="utf-8", errors="replace")):
-                      errors.append(f"{jf}: unexpanded ~/ deny rule found")
+          for jf in _iter_regular_files(root / ".agents", errors):
+              if jf.suffix == ".json" and tilde_deny_re.search(jf.read_text(encoding="utf-8", errors="replace")):
+                  errors.append(f"{jf}: unexpanded ~/ deny rule found")
 
           plugins_dir = root / "plugins"
           kebab_re = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-          if plugins_dir.is_dir():
-              for pdir in sorted(d for d in plugins_dir.iterdir() if d.is_dir()):
+          if plugins_dir.is_dir() and not plugins_dir.is_symlink():
+              for pdir in sorted(d for d in plugins_dir.iterdir() if not d.is_symlink() and d.is_dir()):
                   pj = pdir / "plugin.json"
-                  if not pj.is_file():
+                  if pj.is_symlink() or not pj.is_file():
                       continue
                   try:
                       pdata = json.loads(pj.read_text(encoding="utf-8"))
@@ -122,16 +138,16 @@ jobs:
                   if "repository" in pdata and not isinstance(pdata["repository"], str):
                       errors.append(f"{pj}: 'repository' must be a plain HTTPS string")
                   for shadow in (pdir / "hooks" / "hooks.json", pdir / "commands", pdir / "rules" / "AGENTS.md"):
-                      if shadow.exists():
+                      if not shadow.is_symlink() and shadow.exists():
                           errors.append(f"{shadow}: forbidden AGY plugin shadow path")
                   phooks = pdir / "hooks.json"
-                  if phooks.is_file():
+                  if not phooks.is_symlink() and phooks.is_file():
                       htxt = phooks.read_text(encoding="utf-8")
                       if ("$" + "{PLUGIN_ROOT}") in htxt:
                           errors.append(f"{phooks}: use relative ./ paths instead of PLUGIN_ROOT expansion")
                   prules = pdir / "rules"
-                  if prules.is_dir():
-                      for md in sorted(prules.glob("*.md")):
+                  if prules.is_dir() and not prules.is_symlink():
+                      for md in sorted(p for p in prules.glob("*.md") if not p.is_symlink() and p.is_file()):
                           raw_bytes = md.read_bytes()
                           if len(raw_bytes) > 24_000:
                               errors.append(f"{md}: {len(raw_bytes)} B exceeds 24,000 B cap")
@@ -140,10 +156,10 @@ jobs:
                           if not trig or trig.group(1).strip().strip("'\"") not in valid_triggers:
                               errors.append(f"{md}: invalid or non-snake_case trigger frontmatter")
                   pskills = pdir / "skills"
-                  if pskills.is_dir():
-                      for sdir in sorted(d for d in pskills.iterdir() if d.is_dir()):
+                  if pskills.is_dir() and not pskills.is_symlink():
+                      for sdir in sorted(d for d in pskills.iterdir() if not d.is_symlink() and d.is_dir()):
                           sk = sdir / "SKILL.md"
-                          if not sk.is_file():
+                          if sk.is_symlink() or not sk.is_file():
                               continue
                           m = fm_re.match(sk.read_text(encoding="utf-8"))
                           if not m:
@@ -156,19 +172,6 @@ jobs:
                           if not dm or len(dm.group(1).strip().strip("'\"")) > 1024:
                               errors.append(f"{sk}: missing or >1,024c description frontmatter")
 
-          def _iter_regular_files(base: pathlib.Path) -> list[pathlib.Path]:
-              out: list[pathlib.Path] = []
-              if not base.is_dir() or base.is_symlink():
-                  return out
-              for dp_str, dirnames, filenames in os.walk(base, followlinks=False):
-                  dp = pathlib.Path(dp_str)
-                  dirnames[:] = sorted(d for d in dirnames if not (dp / d).is_symlink())
-                  for fn in sorted(filenames):
-                      fp = dp / fn
-                      if not fp.is_symlink() and fp.is_file():
-                          out.append(fp)
-              return out
-
           retiring_re = re.compile(
               r"(?i)(gemini[-_ ]pro[-_ ]orchestrator[-_ ]argon|gemini[-_ ]4[-_ ]argon|gemini[-_ ]3[._-]8([-_ ]flash)?|gpt[-_ ]oss[-_ ]120b|(?:claude[-_ ](?:(?:sonnet|opus)[-_ ])?|(?:sonnet|opus)[-_ ]?)4[._-]6)"
           )
@@ -178,7 +181,7 @@ jobs:
               if p.is_file() and not p.is_symlink()
           ]
           for base in (root / ".agents", root / "plugins", root / ".github" / "workflows"):
-              scan_targets.extend(_iter_regular_files(base))
+              scan_targets.extend(_iter_regular_files(base, errors))
           for target in scan_targets:
               txt = target.read_text(encoding="utf-8", errors="replace")
               hit = retiring_re.search(txt)
@@ -381,7 +384,7 @@ jobs:
                           items.append(sub)
                           continue
                       pair = _split_yaml_mapping_pair(rest)
-                      if pair is not None and not rest.startswith(("{", "[", "'", '"')):
+                      if pair is not None and not rest.startswith(("{", "[")):
                           first_k, first_v = pair
                           after_dash = raw_lines[cur_idx][base_indent + 1 :]
                           item_indent = base_indent + 1 + (len(after_dash) - len(after_dash.lstrip(" ")))
@@ -438,7 +441,10 @@ jobs:
                           idx = next_idx
                   return mapping, idx
 
-              doc, _ = parse_block(0, 0, "top-level")
+              doc, end_idx = parse_block(0, 0, "top-level")
+              rem = next_token(end_idx)
+              if rem is not None:
+                  raise ValueError(f"unexpected unparsed YAML content at line {rem[0] + 1}: {rem[2]!r}")
               return doc
 
           def _extract_workflow_jobs(text: str) -> dict[str, dict[str, object]]:

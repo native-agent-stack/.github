@@ -73,6 +73,10 @@ jobs:
             echo "FAIL: unittest discovered 0 tests in tests/ (fail-closed)." >&2
             exit 1
           fi
+          if ! printf '%s\n' "$TEST_OUT" | grep -Eq '^OK$'; then
+            echo "FAIL: unittest did not complete with clean zero-skip OK (fail-closed)." >&2
+            exit 1
+          fi
           CHECKS_RUN=$((CHECKS_RUN + 1))
           if [ "$CHECKS_RUN" -lt 4 ]; then
             echo "FAIL: reusable-sota-gate executed ${CHECKS_RUN}/4 required checks (fail-closed)." >&2

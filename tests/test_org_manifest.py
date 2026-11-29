@@ -156,7 +156,7 @@ class TestOrgControlPlane(unittest.TestCase):
         profile_txt = (ROOT / "profile" / "README.md").read_text(encoding="utf-8")
         self.assertIn("`46` MADR 4.0 ADRs", profile_txt)
         self.assertIn("workspacePracticeEcosystem", profile_txt)
-        self.assertIn("v3.3.4", profile_txt)
+        self.assertIn("v3.3.5", profile_txt)
         self.assertIn("td-studio", profile_txt)
         self.assertIn("ADR-0006", profile_txt)
 
@@ -165,11 +165,11 @@ class TestOrgControlPlane(unittest.TestCase):
         agy = wpe["agy-sota-convergence"]
         self.assertEqual(agy["url"], "https://github.com/seathatflowsinourveins/agy-sota-convergence")
         self.assertEqual(agy["visibility"], "public")
-        self.assertEqual(agy["version"], "3.3.4")
-        self.assertEqual(agy["commitSha"], "41c522ad00ea799d1b904ce4d842651cbd1f2476")
+        self.assertEqual(agy["version"], "3.3.5")
+        self.assertEqual(agy["commitSha"], "db2dbefcd2e46779ed57c9b1edf4c6cc60e59c47")
         self.assertEqual(
             agy["manifestSha256"],
-            "dae3fbdc5dcbc20b39f201df4e58407095a3192d187b2792f984a9d0081efbc9",
+            "ae33e0a6681e0113d52aaa7d721ad5b3cbb789c683e7a435f8d154dab64c5c45",
         )
         self.assertIn("sotaConvergenceGates", agy["liveCiRuns"])
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])
@@ -177,7 +177,8 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(agy["manifestGates"], "18/18")
         self.assertEqual(agy["checkScriptGates"], "15/15")
         self.assertTrue(agy["checkScriptReadOnlySandboxSafe"])
-        self.assertEqual(agy["unittestCount"], 51)
+        self.assertEqual(agy["unittestCount"], 53)
+        self.assertEqual(agy["cycle4XerjEcosystemAuditStatus"], "PASS")
         self.assertEqual(agy["upstreamSpdxWinners"], "65/65")
         self.assertEqual(agy["skillEvaluatorTier1"], "4/4 Grade A 100.0/100")
         self.assertEqual(agy["zensicalPortalPages"], 26)
@@ -191,20 +192,24 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(wpe["noesis"]["visibility"], "public")
         src = wpe["sota-research-convergence"]
         self.assertEqual(src["visibility"], "archived_private")
-        self.assertEqual(src["commitSha"], "737c23e8bedbf8a9119273bed5a7daa7bae32f12")
+        self.assertEqual(src["commitSha"], "a9763cfdea7054f18a551467357bcdf4c455aec8")
         self.assertEqual(
             src["manifestSha256"],
-            "961c079ea50f49633e35caf2a9d35f805a23b5171382ab0df474fd2d49973fdb",
+            "bb03d9b8d10622a9a29d1892871f6a985cdf14109bbaeee6e75b385ab35fbaeb",
         )
         self.assertEqual(src["adrCount"], 8)
         self.assertEqual(src["activeWinners"], 52)
         self.assertEqual(src["srcLoc"], 1197)
+        self.assertEqual(src["pytestCount"], 370)
+        self.assertTrue(src["checkScriptReadOnlySandboxSafe"])
         td = wpe["td-studio"]
         self.assertEqual(td["visibility"], "local_private")
-        self.assertEqual(td["commitSha"], "b7d705b9e244c0b144b6b75605ac02434862e0ec")
+        self.assertEqual(td["commitSha"], "44ff79ede8ed4aafe2d2515a03824a683e2764f8")
         self.assertEqual(td["skillsCount"], 22)
-        self.assertEqual(td["offlineTests"], "328 + 179")
+        self.assertEqual(td["offlineTests"], "352 + 179")
         self.assertTrue(td["cbmIndexed"])
+        self.assertEqual(td["cbmNodes"], 10332)
+        self.assertEqual(td["cbmEdges"], 28605)
         self.assertEqual(td["codexSentinelAutomationId"], "7fedd4da-74c4-4bef-b8a6-f4f8bd110ed6")
         self.assertEqual(td["staleWorktreesPruned"], 14)
         self.assertEqual(
@@ -213,7 +218,7 @@ class TestOrgControlPlane(unittest.TestCase):
                 "ai-systems-lab": "f5cd0b5",
                 "systems-design-lab": "6dbdf0e",
                 "Personal/studio": "bb10c75",
-                "td-studio": "b7d705b",
+                "td-studio": "44ff79e",
             },
         )
         self.assertEqual(wpe["tier0-quant"]["visibility"], "archived_private")

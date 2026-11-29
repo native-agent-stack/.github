@@ -58,7 +58,7 @@
     }
   },
   "peerHarnesses": {
-    "P0_antigravity": "Google Antigravity (App 2.36.0 / CLI 1.5.19 / IDE 2.8.0 / Python SDK 0.1.24) + run_workflow + native swarm + direct upstream codebase-memory-mcp 0.12.1, xerj v1.0.0-rc.105, zizmor 1.33.1 & skillevaluator 1.2.1",
+    "P0_antigravity": "Google Antigravity (App 2.36.0 / CLI 1.5.20 / IDE 2.8.0 / Python SDK 0.1.24) + run_workflow + native swarm + direct upstream codebase-memory-mcp 0.12.1, xerj v1.0.0-rc.105, zizmor 1.33.1 & skillevaluator 1.2.1",
     "P1_claude_code": "Claude Code (Tier-0 Charter + direct upstream codebase-memory-mcp 0.12.1 & xerj v1.0.0-rc.105)",
     "P2_openai_codex": "OpenAI Codex CLI + direct upstream codebase-memory-mcp 0.12.1 & xerj v1.0.0-rc.105",
     "P3_deepseek_harness": "DeepSeek Harness + 3-OS privacy gate + direct upstream codebase-memory-mcp 0.12.1 & xerj v1.0.0-rc.105",
@@ -129,16 +129,28 @@
         "url": "https://github.com/native-agent-stack/.github",
         "visibility": "public",
         "actionsEnabled": true,
-        "role": "Org control plane, Next-Era schemaVersion 4.0.0 ECOSYSTEM_ORG_MANIFEST.json, active main-gate ruleset #27960306 (deletion, non_fast_forward, pull_request, required verify-org-manifest-and-adrs), 46 MADR 4.0 ADRs, reusable AGY SOTA practice & lane workflows, standalone merge_gate.py & weekday scheduled CI"
+        "role": "Org control plane, Next-Era schemaVersion 4.0.0 ECOSYSTEM_ORG_MANIFEST.json, active main-gate ruleset #27960306 (deletion, non_fast_forward, pull_request, required verify-org-manifest-and-adrs), 47 MADR 4.0 ADRs, reusable AGY SOTA practice & lane workflows, standalone merge_gate.py & weekday scheduled CI"
       },
-      "tier0-quant": {
-        "url": "https://github.com/seathatflowsinourveins/tier0-quant",
-        "visibility": "archived_private",
-        "actionsEnabled": false,
-        "localContinuity": true,
-        "supersededOnGithubBy": "https://github.com/seathatflowsinourveins/noesis",
-        "baselineSha": "1e91633e182410ec24af352501e2159bd62c75df",
-        "role": "Historical Next-Era clean-room quant & research baseline (archived private on GitHub and superseded on GitHub by public seathatflowsinourveins/noesis; retained locally on Noesis-SOTA ~/tier0-quant + Z:/tier0-quant + Mac M5 Max ~/Documents/tier0-quant for continuity; ADR-0001..ADR-0012 12/12 bounded, lean Native-First & Sim/Paper NEVER_GATED -> Live Gated Charter e799878af92b842e, v5 manifest 1ed93ba1a84522b5, lock 299369e925921f92): 64 disjoint L0-L10 active winners across 63 unique 100%-live-starred GitHub slugs, 643+48 Starred/Beyond Atlas (0 overlap) + Chronos-2 PIT caution, 46/46 SHA-locked upstream skills (18 tradermonty whole upstream folders with git tree-id identity @4080042a, 0 orphans), 8 path-scoped rules, 14 slash commands (incl. /lane-sim, /lane-paper, /lane-live, /self-land), 7 Claude native agents, native deny rules & pinned pre-commit guards + 4-server cross-OS direct stdio MCP stack (codebase-memory + xerj + nautilus-engine FastMCP + edgartools-mcp), 24/5 native NautilusTrader v2 backbone & 3 Dagster schedules (incl. hourly 15 * * * * tier0_discovery_crucible_job with 30m hang cap & L1/Optuna dedup hygiene), untouched Z3 UNSAT pure-integer Rule-612 risk.py (361 <= 400 LOC, ad8071dc...), 3,498 <= 3,500 prod LOC, PR #40/#42-#59 landed through main-gate with 0 open PRs (PR #45-#56 ff633750, PR #58 c6e8e38b out-of-checkout skill README, PR #59 7b7c1488 Claude/OpenCode engine-distro stop guard, PR #57 1e91633e ADR-0012 R14 stops/closes without reduce-only & single-stop-per-position pre-ack guard; CI 3/3 green, Promptfoo 20/20, Inspect 19/19, Zensical --strict PASS, gitleaks 0 across all public refs, PR #41 breaking mcp 2.3.0 closed), Dual-Workstation Noesis + Mac M5 Max synced at 1e91633e (6/6 Mac portals HTTP 200, MAC_BROKER_PORTS=0, broker_ports_open=0, paper_live_deployed=false, live_execution_enabled=false)"
+      "noesis": {
+        "url": "https://github.com/seathatflowsinourveins/noesis",
+        "visibility": "public",
+        "actionsEnabled": true,
+        "commitSha": "fffa10b2a87b4d18cac06f4c434167f50096646a",
+        "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
+      },
+      "mac-sota-ecosystem": {
+        "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
+        "visibility": "public",
+        "actionsEnabled": true,
+        "commitSha": "451aab26770f634bfca5e580bfe1667fa8ccab40",
+        "role": "Apple Silicon workstation for general and creative AGY work, local Metal research, and optional Noesis federation."
+      },
+      "agy-sota-convergence": {
+        "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
+        "visibility": "public",
+        "actionsEnabled": true,
+        "commitSha": "a0ffd461bb4636601e7f12537b162111823683f7",
+        "role": "Google Antigravity practice, plugin pack, and convergence manifest."
       }
     },
     "archivedLegacyTier": {
@@ -288,6 +300,16 @@
         "archived": true,
         "actionsEnabled": false,
         "role": "Superseded Oct 2026 continuity snapshot replaced by sota-private-vault (cold-archived PRIVATE)"
+      },
+      "tier0-quant": {
+        "url": "https://github.com/seathatflowsinourveins/tier0-quant",
+        "visibility": "archived_private",
+        "actionsEnabled": false,
+        "localContinuity": true,
+        "supersededOnGithubBy": "https://github.com/seathatflowsinourveins/noesis",
+        "baselineSha": "1e91633e182410ec24af352501e2159bd62c75df",
+        "role": "Historical Next-Era clean-room quant & research baseline (archived private on GitHub and superseded on GitHub by public seathatflowsinourveins/noesis; retained locally on Noesis-SOTA ~/tier0-quant + Z:/tier0-quant + Mac M5 Max ~/Documents/tier0-quant for continuity; ADR-0001..ADR-0012 12/12 bounded, lean Native-First & Sim/Paper NEVER_GATED -> Live Gated Charter e799878af92b842e, v5 manifest 1ed93ba1a84522b5, lock 299369e925921f92): 64 disjoint L0-L10 active winners across 63 unique 100%-live-starred GitHub slugs, 643+48 Starred/Beyond Atlas (0 overlap) + Chronos-2 PIT caution, 46/46 SHA-locked upstream skills (18 tradermonty whole upstream folders with git tree-id identity @4080042a, 0 orphans), 8 path-scoped rules, 14 slash commands (incl. /lane-sim, /lane-paper, /lane-live, /self-land), 7 Claude native agents, native deny rules & pinned pre-commit guards + 4-server cross-OS direct stdio MCP stack (codebase-memory + xerj + nautilus-engine FastMCP + edgartools-mcp), 24/5 native NautilusTrader v2 backbone & 3 Dagster schedules (incl. hourly 15 * * * * tier0_discovery_crucible_job with 30m hang cap & L1/Optuna dedup hygiene), untouched Z3 UNSAT pure-integer Rule-612 risk.py (361 <= 400 LOC, ad8071dc...), 3,498 <= 3,500 prod LOC, PR #40/#42-#59 landed through main-gate with 0 open PRs (PR #45-#56 ff633750, PR #58 c6e8e38b out-of-checkout skill README, PR #59 7b7c1488 Claude/OpenCode engine-distro stop guard, PR #57 1e91633e ADR-0012 R14 stops/closes without reduce-only & single-stop-per-position pre-ack guard; CI 3/3 green, Promptfoo 20/20, Inspect 19/19, Zensical --strict PASS, gitleaks 0 across all public refs, PR #41 breaking mcp 2.3.0 closed), Dual-Workstation Noesis + Mac M5 Max synced at 1e91633e (6/6 Mac portals HTTP 200, MAC_BROKER_PORTS=0, broker_ports_open=0, paper_live_deployed=false, live_execution_enabled=false)",
+        "archived": true
       }
     }
   },
@@ -312,7 +334,7 @@
     "catalogPath": "docs/adr/CATALOG.md",
     "generatorScript": "scripts/architecture_catalog.py",
     "revisitThresholdDays": 45,
-    "adrCount": 46,
+    "adrCount": 47,
     "records": [
       {
         "id": "ADR-0001",
@@ -1134,6 +1156,20 @@
           "https://github.com/xerj-org/xerj",
           "https://github.com/yipjunkai/pyvolr"
         ]
+      },
+      {
+        "id": "ADR-0047",
+        "layer": "Organization governance",
+        "title": "Promote Noesis, the Mac ecosystem, and AGY convergence",
+        "status": "Accepted",
+        "date": "2026-11-29",
+        "evidenceGrade": "GitHub default-branch commits and upstream releases",
+        "file": "docs/adr/ADR-0047-promote-active-peer-repositories.md",
+        "githubUrls": [
+          "https://github.com/seathatflowsinourveins/agy-sota-convergence",
+          "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
+          "https://github.com/seathatflowsinourveins/noesis"
+        ]
       }
     ]
   },
@@ -1251,7 +1287,7 @@
       "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
       "visibility": "public",
       "version": "3.3.13",
-      "commitSha": "70d79e4af2b95b5e554b4336f161760ea2cecd29",
+      "commitSha": "a0ffd461bb4636601e7f12537b162111823683f7",
       "manifestSha256": "8b2abc6d474e3c3f5eb5bf7d42b79df92aec151c06a07e1d3c10d1dc76cf0fdc",
       "liveCiRuns": {
         "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/45929156715",
@@ -1277,13 +1313,15 @@
         "idleRulesAgentsMd": false,
         "byteParitySyncedFiles": "8/8"
       },
-      "role": "Public standalone Google Antigravity (AGY 2.0, App 2.36.0 / CLI 1.5.19, upstream 1.5.20) SOTA Convergence Architecture v3.3.13 (70d79e4, pushed 0/0 to origin/main), 12 bounded MADR 4.0.0 ADRs (0 ADR-0013), 5/5 SLOC caps, Schema v2.2.0 SkillSpector baseline, 80/80 (100%, 0 skipped) unittest PASS (MIN_UNITTESTS=80, 0 @unittest.skip*), 18/18 manifest gates (126,571 B), audit_ecosystem_hygiene.py --json --strict PASS (0 findings), closed Run #12 P2s (os.walk fail-closed rules discovery & bare sonnet/opus retiring-model alias coverage), actionlint rc=0, zizmor --strict-collection --offline rc=0, gitleaks 0 leaks (19 commits), live Cycle 2 46786da8 Run #13 (537fb7c3, 5.64M tokens, 15/15 PASS, 80/80 unittest, 0 P0 / 0 P1, 1 P2 audit_ecosystem_hygiene.py:235), 22-file zero-wrapper native AGY Plugin Pack (plugins/agy-sota-practice/) & reusable GitHub SOTA practice reference"
+      "role": "Practice evidence at 70d79e4 for Google Antigravity SOTA Convergence Architecture v3.3.13, 12 bounded MADR 4.0.0 ADRs (0 ADR-0013), 5/5 SLOC caps, Schema v2.2.0 SkillSpector baseline, 80/80 (100%, 0 skipped) unittest PASS (MIN_UNITTESTS=80, 0 @unittest.skip*), 18/18 manifest gates (126,571 B), audit_ecosystem_hygiene.py --json --strict PASS (0 findings), closed Run #12 P2s (os.walk fail-closed rules discovery & bare sonnet/opus retiring-model alias coverage), actionlint rc=0, zizmor --strict-collection --offline rc=0, gitleaks 0 leaks (19 commits), live Cycle 2 46786da8 Run #13 (537fb7c3, 5.64M tokens, 15/15 PASS, 80/80 unittest, 0 P0 / 0 P1, 1 P2 audit_ecosystem_hygiene.py:235), 22-file zero-wrapper native AGY Plugin Pack (plugins/agy-sota-practice/) & reusable GitHub SOTA practice reference",
+      "evidenceCommitSha": "70d79e4af2b95b5e554b4336f161760ea2cecd29"
     },
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "29147cefcacf5cbf99792fe8f2cf794b981ea50a",
-      "role": "Active public Tier-0 quantitative trading & research successor on GitHub (Mac & Noesis exact parity at 29147cef, dirty=0, 06106453 charter 8/8 + preflight_resume.sh 15/15 + UTF-8 base64 wsl_systemd_reconcile/docker_compose_up/wsl_systemd_timers 14/14 + run_live_paper_farm.ps1 PREFLIGHT_OK, immutable risk.py SHA-256 ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847 unchanged, 32/32 MADR 4.0 ADRs, 7/7 workflows, MAC_BROKER_PORTS=0, 0 :9200 indices; 3 archived tier0-quant Mac automations 1b065e5a/4fadc91a/22e5acfd cleanly disabled)"
+      "commitSha": "fffa10b2a87b4d18cac06f4c434167f50096646a",
+      "role": "Practice evidence at 29147cef (Mac & Noesis exact parity, dirty=0, 06106453 charter 8/8 + preflight_resume.sh 15/15 + UTF-8 base64 wsl_systemd_reconcile/docker_compose_up/wsl_systemd_timers 14/14 + run_live_paper_farm.ps1 PREFLIGHT_OK, immutable risk.py SHA-256 ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847 unchanged, 32/32 MADR 4.0 ADRs, 7/7 workflows, MAC_BROKER_PORTS=0, 0 :9200 indices; 3 archived tier0-quant Mac automations 1b065e5a/4fadc91a/22e5acfd cleanly disabled)",
+      "evidenceCommitSha": "29147cefcacf5cbf99792fe8f2cf794b981ea50a"
     },
     "sota-research-convergence": {
       "url": "https://github.com/seathatflowsinourveins/sota-research-convergence",
@@ -1389,8 +1427,15 @@
       "zizmorLinuxX64Sha256": "3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43",
       "skillEvaluatorPin": "1.2.1",
       "zensicalPin": "0.1.4",
-      "orcaPin": "v1.4.280",
-      "orcaLicense": "MIT"
+      "orcaPin": "v1.4.282",
+      "orcaLicense": "MIT",
+      "agyCliPin": "1.5.20"
+    },
+    "mac-sota-ecosystem": {
+      "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
+      "visibility": "public",
+      "commitSha": "451aab26770f634bfca5e580bfe1667fa8ccab40",
+      "role": "Apple Silicon workstation for general and creative AGY work, local Metal research, and optional Noesis federation."
     }
   }
 }

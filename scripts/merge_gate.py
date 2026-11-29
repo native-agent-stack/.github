@@ -425,7 +425,7 @@ def _validate_workflow_uses(rel: str, txt: str) -> list[str]:
 
 
 def _validate_orca_yaml_text(orca_text: str) -> list[str]:
-    """Strictly validate Orca 1.4.280 3-key orca.yaml rejecting duplicate keys and non-string scripts."""
+    """Strictly validate Orca 1.4.282 3-key orca.yaml rejecting duplicate keys and non-string scripts."""
     try:
         doc = _parse_yaml_doc(orca_text)
     except ValueError as exc:
@@ -472,7 +472,7 @@ def _validate_orca_yaml_text(orca_text: str) -> list[str]:
 
 
 def _verify_orca_and_gemini(root: Path = ROOT) -> list[str]:
-    """Verify GEMINI.md symlink and strict Orca 1.4.280 3-key orca.yaml using Python stdlib."""
+    """Verify GEMINI.md symlink and strict Orca 1.4.282 3-key orca.yaml using Python stdlib."""
     errors: list[str] = []
     gemini = root / "GEMINI.md"
     agents = root / "AGENTS.md"
@@ -497,7 +497,7 @@ def _has_paired_pin_entry(text: str, name: str, sha: str) -> bool:
 def _verify_adr0023_with_shelf_status(
     root: Path = ROOT, pins_file: Path | None = None
 ) -> tuple[list[str], bool]:
-    """Enforce ADR-0023 upstream-map, >=18 strict 40-hex shelf pins & return (errors, pins_shelf_verified)."""
+    """Enforce ADR-0023 upstream-map, >=13 strict 40-hex shelf pins & return (errors, pins_shelf_verified)."""
     errors: list[str] = []
     pins_shelf_verified = False
     upstream_md = root / "UPSTREAM.md"
@@ -526,9 +526,9 @@ def _verify_adr0023_with_shelf_status(
                             f"ADR-0023: upstream-map.toml [areas] entry missing on disk: {rel_area}"
                         )
             raw_pins = parsed.get("shelf_pins")
-            if not isinstance(raw_pins, dict) or len(raw_pins) < 18:
+            if not isinstance(raw_pins, dict) or len(raw_pins) < 13:
                 errors.append(
-                    "ADR-0023: upstream-map.toml [shelf_pins] must contain at least 18 core pins"
+                    "ADR-0023: upstream-map.toml [shelf_pins] must contain at least 13 core pins"
                 )
             else:
                 seen_shas: set[str] = set()
@@ -593,7 +593,7 @@ def _verify_adr0023_with_shelf_status(
 def _verify_adr0023_hard_upstream_rule(
     root: Path = ROOT, pins_file: Path | None = None
 ) -> list[str]:
-    """Enforce ADR-0023 upstream-map, >=18 strict 40-hex shelf pins & UPSTREAM.md/PINS.md parity."""
+    """Enforce ADR-0023 upstream-map, >=13 strict 40-hex shelf pins & UPSTREAM.md/PINS.md parity."""
     errors, _ = _verify_adr0023_with_shelf_status(root, pins_file=pins_file)
     return errors
 
@@ -754,11 +754,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     errors: list[str] = []
-    sub_kw: dict[str, object] = {"capture_output": True, "text": True}
-    if sys.platform == "win32":
-        sub_kw["creationflags"] = CREATE_NO_WINDOW
     root_resolved = ROOT.resolve()
-    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], check=True, **sub_kw)
+    tracked = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "-z"],
+        check=True,
+        capture_output=True,
+        text=True,
+        creationflags=CREATE_NO_WINDOW,
+    )
     for rel in (p for p in tracked.stdout.split("\0") if p):
         if rel == "scripts/merge_gate.py":
             continue
@@ -785,7 +788,9 @@ def main(argv: list[str] | None = None) -> int:
     cat = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "architecture_catalog.py"), "--check"],
         check=False,
-        **sub_kw,
+        capture_output=True,
+        text=True,
+        creationflags=CREATE_NO_WINDOW,
     )
     if cat.returncode != 0:
         errors.append(f"ADR catalog gate failed: {cat.stderr or cat.stdout}")
@@ -806,7 +811,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(
         "PASS: merge_gate.py verified 0 leaks, broker-port firewall, 40-char SHA-pinned Actions, "
-        f"AGY policy, Orca 1.4.280, MADR 4.0 & {shelf_note}."
+        f"AGY CLI 1.5.20 policy, Orca 1.4.282 lifecycle schema, MADR 4.0 & {shelf_note}."
     )
     return 0
 

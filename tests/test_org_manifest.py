@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+import tomllib
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -16,7 +17,7 @@ from scripts import merge_gate
 
 
 class TestOrgControlPlane(unittest.TestCase):
-    def test_next_era_manifest_invariants_and_two_repo_boundary(self) -> None:
+    def test_next_era_manifest_invariants_and_active_repo_boundary(self) -> None:
         m = json.loads((ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(encoding="utf-8"))
         self.assertEqual(m["schemaVersion"], "4.0.0")
         self.assertEqual(m["organization"], "native-agent-stack")
@@ -29,13 +30,22 @@ class TestOrgControlPlane(unittest.TestCase):
         archived = repos["archivedLegacyTier"]
         wpe = m["workspacePracticeEcosystem"]
 
-        self.assertEqual(set(active.keys()), {".github", "tier0-quant"})
-        self.assertEqual(active[".github"]["visibility"], "public")
-        self.assertEqual(active["tier0-quant"]["visibility"], "archived_private")
-        self.assertFalse(active["tier0-quant"]["actionsEnabled"])
-        self.assertEqual(active["tier0-quant"]["visibility"], wpe["tier0-quant"]["visibility"])
-        self.assertEqual(active["tier0-quant"]["baselineSha"], wpe["tier0-quant"]["baselineSha"])
-        self.assertEqual(len(archived), 21)
+        promoted = {"noesis", "mac-sota-ecosystem", "agy-sota-convergence"}
+        self.assertEqual(set(active), {".github", *promoted})
+        self.assertTrue(set(active).isdisjoint(archived))
+        for name, repo in active.items():
+            owner = "native-agent-stack" if name == ".github" else "seathatflowsinourveins"
+            self.assertEqual(repo["url"], f"https://github.com/{owner}/{name}")
+            self.assertEqual(repo["visibility"], "public")
+            self.assertIs(repo["actionsEnabled"], True)
+            if name in promoted:
+                self.assertRegex(repo["commitSha"], r"^[0-9a-f]{40}$")
+                self.assertEqual(repo["commitSha"], wpe[name]["commitSha"])
+        baseline = archived["tier0-quant"]
+        self.assertEqual(baseline["visibility"], "archived_private")
+        self.assertEqual(baseline["supersededOnGithubBy"], active["noesis"]["url"])
+        self.assertEqual(baseline["baselineSha"], wpe["tier0-quant"]["baselineSha"])
+        self.assertEqual(len(archived), 22)
         for name, meta in archived.items():
             self.assertTrue(meta.get("archived"), msg=f"{name} must have archived=true")
             self.assertFalse(meta.get("actionsEnabled", True), msg=f"{name} must disable actions")
@@ -54,7 +64,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertTrue(tlg["publicCiOnlyApiSecretFirewall"])
 
         self.assertIn("2.36.0", m["peerHarnesses"]["P0_antigravity"])
-        self.assertIn("1.5.19", m["peerHarnesses"]["P0_antigravity"])
+        self.assertIn("CLI 1.5.20", m["peerHarnesses"]["P0_antigravity"])
 
     def test_adr_catalog_and_merge_gate_pass(self) -> None:
         r = subprocess.run(
@@ -100,10 +110,6 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("gitleaks dir --redact", maint_txt)
 
     def test_upstream_md_free_of_retired_wrappers_and_updated_pins(self) -> None:
-        m = json.loads((ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(encoding="utf-8"))
-        baseline_sha = str(m["repositories"]["nextEraActiveTier"]["tier0-quant"]["baselineSha"])
-        self.assertRegex(baseline_sha, r"^[0-9a-f]{40}$")
-
         upstream_txt = (ROOT / "UPSTREAM.md").read_text(encoding="utf-8")
         for retired in (
             "oh-my-claudecode",
@@ -117,7 +123,14 @@ class TestOrgControlPlane(unittest.TestCase):
             "RD-Agent",
         ):
             self.assertNotIn(retired, upstream_txt)
-        self.assertIn("| `orca` | `v1.4.280` | MIT |", upstream_txt)
+        with (ROOT / "upstream-map.toml").open("rb") as source:
+            shelf = tomllib.load(source)["shelf_pins"]
+        for retired in ("quantstats", "vectorbt", "nautilus-alpaca", "ib_async", "perspective"):
+            self.assertNotIn(retired, shelf)
+            self.assertNotIn(f"| `{retired}` |", upstream_txt)
+        self.assertNotIn("| `openbb-workspace-backend` |", upstream_txt)
+        self.assertIn("| `orca` | `v1.4.282` | MIT |", upstream_txt)
+        self.assertIn("| `agy` | `1.5.20` | Proprietary |", upstream_txt)
         self.assertIn("| `zensical` | `v0.1.4` | MIT |", upstream_txt)
         self.assertIn(
             "| `actions/setup-python` | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` | MIT |",
@@ -129,17 +142,13 @@ class TestOrgControlPlane(unittest.TestCase):
 
     def test_archived_repos_retain_distinct_immutable_shas(self) -> None:
         m = json.loads((ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(encoding="utf-8"))
-        active_sha = str(m["repositories"]["nextEraActiveTier"]["tier0-quant"]["baselineSha"])
+        baseline_sha = m["workspacePracticeEcosystem"]["tier0-quant"]["baselineSha"]
+        self.assertEqual(baseline_sha, "1e91633e182410ec24af352501e2159bd62c75df")
         archived = m["repositories"]["archivedLegacyTier"]
         shas: list[str] = []
         for name, meta in archived.items():
             sha = str(meta.get("baselineSha", ""))
             self.assertRegex(sha, r"^[0-9a-f]{40}$", msg=f"{name} missing 40-char baselineSha")
-            self.assertNotEqual(
-                sha,
-                active_sha,
-                msg=f"Archived repo {name} must retain its own immutable SHA, not tier0-quant's",
-            )
             shas.append(sha)
         self.assertEqual(len(set(shas)), len(shas), msg="Archived repos must have distinct final SHAs")
 
@@ -162,7 +171,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertTrue(adr46.is_file(), msg="ADR-0046 must exist")
 
         profile_txt = (ROOT / "profile" / "README.md").read_text(encoding="utf-8")
-        self.assertIn("`46` MADR 4.0 ADRs", profile_txt)
+        self.assertIn("`47` MADR 4.0 ADRs", profile_txt)
         self.assertIn("workspacePracticeEcosystem", profile_txt)
         self.assertIn("v3.3.13", profile_txt)
         self.assertIn("td-studio", profile_txt)
@@ -174,7 +183,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(agy["url"], "https://github.com/seathatflowsinourveins/agy-sota-convergence")
         self.assertEqual(agy["visibility"], "public")
         self.assertEqual(agy["version"], "3.3.13")
-        self.assertEqual(agy["commitSha"], "70d79e4af2b95b5e554b4336f161760ea2cecd29")
+        self.assertEqual(agy["evidenceCommitSha"], "70d79e4af2b95b5e554b4336f161760ea2cecd29")
         self.assertEqual(
             agy["manifestSha256"],
             "8b2abc6d474e3c3f5eb5bf7d42b79df92aec151c06a07e1d3c10d1dc76cf0fdc",
@@ -200,7 +209,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(plugin_pack["byteParitySyncedFiles"], "8/8")
 
         self.assertEqual(wpe["noesis"]["visibility"], "public")
-        self.assertEqual(wpe["noesis"]["commitSha"], "29147cefcacf5cbf99792fe8f2cf794b981ea50a")
+        self.assertEqual(wpe["noesis"]["evidenceCommitSha"], "29147cefcacf5cbf99792fe8f2cf794b981ea50a")
         src = wpe["sota-research-convergence"]
         self.assertEqual(src["visibility"], "archived_private")
         self.assertEqual(src["commitSha"], "569bd88d38d1f4032c9a7439143f3f4b9a018fc6")
@@ -279,7 +288,8 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(std["gitleaksPin"], "v8.30.1")
         self.assertEqual(std["zizmorPin"], "v1.33.1")
         self.assertEqual(std["zensicalPin"], "0.1.4")
-        self.assertEqual(std["orcaPin"], "v1.4.280")
+        self.assertEqual(std["orcaPin"], "v1.4.282")
+        self.assertEqual(std["agyCliPin"], "1.5.20")
         self.assertEqual(std["orcaLicense"], "MIT")
         self.assertRegex(str(std["zizmorLinuxX64Sha256"]), r"^[0-9a-f]{64}$")
 
@@ -374,10 +384,12 @@ class TestOrgControlPlane(unittest.TestCase):
                 return False
             return orig_is_file(self_p)
 
-        def fake_read_text(self_p: Path, *args: object, **kwargs: object) -> str:
+        def fake_read_text(
+            self_p: Path, encoding: str | None = None, errors: str | None = None
+        ) -> str:
             if self_p in files:
                 return files[self_p]
-            return orig_read_text(self_p, *args, **kwargs)  # type: ignore[arg-type]
+            return orig_read_text(self_p, encoding=encoding, errors=errors)
 
         with (
             mock.patch.object(Path, "is_file", fake_is_file),
@@ -389,7 +401,7 @@ class TestOrgControlPlane(unittest.TestCase):
                     "[areas]",
                     '"scripts/dummy.py" = { upstream = "x" }',
                     "[shelf_pins]",
-                    *[f'"pkg{i}" = "{"a" * 39}{i % 10}"' for i in range(17)],
+                    *[f'"pkg{i}" = "{"a" * 39}{i % 10}"' for i in range(12)],
                     '"badpkg" = "v1.2.3"',
                 ]
             )
@@ -398,7 +410,7 @@ class TestOrgControlPlane(unittest.TestCase):
             self.assertTrue(any("non-40-hex SHA" in e for e in pin_errs))
 
             # Missing UPSTREAM.md parity & unavailable PINS.md must fail closed even without REQUIRE_UPSTREAM_PINS=1.
-            valid_shas = [f"{i:040x}" for i in range(1, 19)]
+            valid_shas = [f"{i:040x}" for i in range(1, 14)]
             good_pins = "\n".join(
                 [
                     "[areas]",
@@ -407,30 +419,33 @@ class TestOrgControlPlane(unittest.TestCase):
                     *[f'"pkg{i}" = "{sha}"' for i, sha in enumerate(valid_shas, start=1)],
                 ]
             )
+            files[tmp / "upstream-map.toml"] = good_pins.rsplit("\n", 1)[0]
+            too_few = merge_gate._verify_adr0023_hard_upstream_rule(tmp)
+            self.assertTrue(any("at least 13 core pins" in error for error in too_few))
             files[tmp / "upstream-map.toml"] = good_pins
             unverified_errs = merge_gate._verify_adr0023_hard_upstream_rule(tmp)
-            self.assertEqual(len(unverified_errs), 18)
+            self.assertEqual(len(unverified_errs), 13)
             self.assertTrue(all("missing from UPSTREAM.md" in e for e in unverified_errs))
 
             # Swapped/unpaired name and SHA in PINS.md must fail closed even if both strings appear separately.
             unpaired_pins_md = tmp / "PINS_UNPAIRED.md"
             files[unpaired_pins_md] = "\n".join(
                 [
-                    *[f"pkg{i}" for i in range(1, 19)],
+                    *[f"pkg{i}" for i in range(1, 14)],
                     *valid_shas,
                 ]
             )
             unpaired_errs = merge_gate._verify_adr0023_hard_upstream_rule(
                 tmp, pins_file=unpaired_pins_md
             )
-            self.assertEqual(len(unpaired_errs), 18)
+            self.assertEqual(len(unpaired_errs), 13)
 
-            # Valid 18 hex pins must still check PINS.md even when GITHUB_ACTIONS=true!
+            # Valid 13 hex pins must still check PINS.md even when GITHUB_ACTIONS=true!
             empty_pins_md = tmp / "PINS.md"
             files[empty_pins_md] = "# empty\n"
             with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
                 ci_errs = merge_gate._verify_adr0023_hard_upstream_rule(tmp, pins_file=empty_pins_md)
-            self.assertEqual(len(ci_errs), 18)
+            self.assertEqual(len(ci_errs), 13)
 
             # Matching UPSTREAM.md rows verify local parity (shelf_verified=False without PINS.md, True with PINS.md).
             files[tmp / "UPSTREAM.md"] = "\n".join(

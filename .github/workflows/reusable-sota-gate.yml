@@ -26,10 +26,36 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ inputs.python-version }}
       - name: Run Upstream-First, Merge Gate, ADR Catalog & Unit Suite
         run: |
-          if [ -f UPSTREAM.md ]; then grep -q "https://github.com/" UPSTREAM.md; fi
-          if [ -f scripts/architecture_catalog.py ]; then python3 scripts/architecture_catalog.py --check; fi
-          if [ -f tools/architecture_catalog.py ]; then python3 tools/architecture_catalog.py --check; fi
-          if [ -f scripts/merge_gate.py ]; then python3 scripts/merge_gate.py; fi
-          if [ -d tests ]; then python3 -m unittest discover -s tests -v; fi
+          set -euo pipefail
+          CHECKS_RUN=0
+          if [ -f UPSTREAM.md ]; then
+            grep -q "https://github.com/" UPSTREAM.md
+            CHECKS_RUN=$((CHECKS_RUN + 1))
+          fi
+          if [ -f scripts/architecture_catalog.py ]; then
+            python3 scripts/architecture_catalog.py --check
+            CHECKS_RUN=$((CHECKS_RUN + 1))
+          fi
+          if [ -f tools/architecture_catalog.py ]; then
+            python3 tools/architecture_catalog.py --check
+            CHECKS_RUN=$((CHECKS_RUN + 1))
+          fi
+          if [ -f scripts/merge_gate.py ]; then
+            python3 scripts/merge_gate.py
+            CHECKS_RUN=$((CHECKS_RUN + 1))
+          fi
+          if [ -d tests ]; then
+            python3 -m unittest discover -s tests -v
+            CHECKS_RUN=$((CHECKS_RUN + 1))
+          fi
+          if [ "$CHECKS_RUN" -eq 0 ]; then
+            echo "FAIL: reusable-sota-gate executed 0 checks (fail-closed)." >&2
+            exit 1
+          fi
+          echo "PASS: reusable-sota-gate executed ${CHECKS_RUN} check(s) on $(python3 --version)."

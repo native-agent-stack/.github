@@ -170,10 +170,10 @@ jobs:
 
           if check_retiring:
               retiring_re = re.compile(
-                  r"(?i)(gemini[-_ ]4[-_ ]argon|gemini[-_ ]3[._-]8([-_ ]flash)?|gpt[-_ ]oss[-_ ]120b|claude[-_ ](?:(?:sonnet|opus)[-_ ])?4[._-]6)"
+                  r"(?i)(gemini[-_ ]pro[-_ ]orchestrator[-_ ]argon|gemini[-_ ]4[-_ ]argon|gemini[-_ ]3[._-]8([-_ ]flash)?|gpt[-_ ]oss[-_ ]120b|claude[-_ ](?:(?:sonnet|opus)[-_ ])?4[._-]6)"
               )
               scan_targets = [p for p in (root / "AGENTS.md", root / "orca.yaml") if p.is_file()]
-              for base in (root / ".agents", root / ".github" / "workflows"):
+              for base in (root / ".agents", root / "plugins", root / ".github" / "workflows"):
                   if base.is_dir():
                       scan_targets.extend(sorted(p for p in base.rglob("*") if p.is_file()))
               for target in scan_targets:
@@ -184,25 +184,60 @@ jobs:
                   if hit:
                       errors.append(f"{target}: retiring Nov-30 model slug '{hit.group(0)}'")
 
+          def _extract_workflow_jobs(text: str) -> dict[str, str]:
+              jobs: dict[str, list[str]] = {}
+              in_jobs = False
+              job_indent: int | None = None
+              current_job: str | None = None
+              for line in text.splitlines():
+                  stripped = line.strip()
+                  if not stripped or stripped.startswith("#"):
+                      if current_job is not None:
+                          jobs[current_job].append(line)
+                      continue
+                  indent = len(line) - len(line.lstrip(" "))
+                  if not in_jobs:
+                      if indent == 0 and stripped == "jobs:":
+                          in_jobs = True
+                      continue
+                  if indent == 0:
+                      break
+                  if job_indent is None:
+                      job_indent = indent
+                  if indent == job_indent and ":" in stripped:
+                      key = stripped.split(":", 1)[0].strip()
+                      current_job = key
+                      jobs[current_job] = []
+                  elif current_job is not None:
+                      jobs[current_job].append(line)
+              return {k: "\n".join(v) for k, v in jobs.items()}
+
           uses_re = re.compile(r"^\s*-?\s*uses:\s*([^#\s]+)", re.MULTILINE)
           sha_pin_re = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@[0-9a-f]{40}$")
+          harden_re = re.compile(r"^\s*-\s*uses:\s*step-security/harden-runner@[0-9a-f]{40}\b|^\s+uses:\s*step-security/harden-runner@[0-9a-f]{40}\b", re.MULTILINE)
           wf_dir = root / ".github" / "workflows"
           if wf_dir.is_dir():
               for wf in sorted(p for p in wf_dir.iterdir() if p.is_file() and p.suffix in (".yml", ".yaml")):
                   txt = wf.read_text(encoding="utf-8")
                   for u in uses_re.findall(txt):
-                      if u.startswith(("./", "native-agent-stack/.github/")):
+                      if u.startswith("./"):
                           continue
                       if not sha_pin_re.match(u):
                           errors.append(f"{wf}: unpinned GitHub Action '{u}' (40-char SHA required)")
-                  if require_harden and "step-security/harden-runner@" not in txt:
-                      errors.append(f"{wf}: missing step-security/harden-runner")
+                  if require_harden:
+                      jobs = _extract_workflow_jobs(txt)
+                      if not jobs:
+                          errors.append(f"{wf}: declares 0 jobs")
+                      for job_id, body in jobs.items():
+                          has_runner = bool(re.search(r"^\s+(?:runs-on|steps):", body, re.MULTILINE))
+                          if has_runner and not harden_re.search(body):
+                              errors.append(f"{wf}[job:{job_id}]: missing SHA-pinned step-security/harden-runner")
 
           if errors:
               for err in errors:
                   print(f"FAIL: {err}", file=sys.stderr)
               raise SystemExit(1)
-          print("PASS: AGY SOTA practice, customizations, sunset & 40-char SHA workflow checks clean.")
+          print("PASS: AGY SOTA practice, customizations, sunset & 40-char SHA per-job workflow checks clean.")
           PY
       - name: Run MIT Gitleaks Secret & Privacy Scan (SHA-256 pinned v8.30.1)
         run: |
@@ -212,8 +247,8 @@ jobs:
           echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz" | sha256sum -c -
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
           chmod +x /tmp/gitleaks
-          /tmp/gitleaks git --no-banner
-          /tmp/gitleaks detect --no-git --source . --no-banner
+          /tmp/gitleaks git --redact --no-banner .
+          /tmp/gitleaks dir --redact --no-banner .
       - name: Run Zizmor GitHub Actions Security Audit (SHA-256 pinned v1.33.1)
         run: |
           set -euo pipefail
@@ -224,4 +259,4 @@ jobs:
           tar -xzf /tmp/zizmor.tar.gz -C /tmp/zizmor-bin
           ZIZMOR_BIN="$(find /tmp/zizmor-bin -type f -name zizmor | head -n 1)"
           chmod +x "$ZIZMOR_BIN"
-          "$ZIZMOR_BIN" --offline .github/workflows
+          "$ZIZMOR_BIN" --strict-collection --offline .github/workflows

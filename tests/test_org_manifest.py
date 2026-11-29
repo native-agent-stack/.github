@@ -1,13 +1,19 @@
 from __future__ import annotations
 
 import json
-import re
+import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts import merge_gate
 
 
 class TestOrgControlPlane(unittest.TestCase):
@@ -22,10 +28,14 @@ class TestOrgControlPlane(unittest.TestCase):
         repos = m["repositories"]
         active = repos["nextEraActiveTier"]
         archived = repos["archivedLegacyTier"]
+        wpe = m["workspacePracticeEcosystem"]
 
         self.assertEqual(set(active.keys()), {".github", "tier0-quant"})
         self.assertEqual(active[".github"]["visibility"], "public")
-        self.assertEqual(active["tier0-quant"]["visibility"], "public")
+        self.assertEqual(active["tier0-quant"]["visibility"], "archived_private")
+        self.assertFalse(active["tier0-quant"]["actionsEnabled"])
+        self.assertEqual(active["tier0-quant"]["visibility"], wpe["tier0-quant"]["visibility"])
+        self.assertEqual(active["tier0-quant"]["baselineSha"], wpe["tier0-quant"]["baselineSha"])
         self.assertEqual(len(archived), 21)
         for name, meta in archived.items():
             self.assertTrue(meta.get("archived"), msg=f"{name} must have archived=true")
@@ -39,8 +49,13 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertTrue(frp["rtx4090CudaRequired"])
 
         tlg = m["terminalLandscapeGovernance"]
-        self.assertTrue(set(tlg["paperOnlySanctionedPorts"]).isdisjoint(set(tlg["liveProtectedRefusedPorts"])))
+        self.assertTrue(
+            set(tlg["paperOnlySanctionedPorts"]).isdisjoint(set(tlg["liveProtectedRefusedPorts"]))
+        )
         self.assertTrue(tlg["publicCiOnlyApiSecretFirewall"])
+
+        self.assertIn("2.36.0", m["peerHarnesses"]["P0_antigravity"])
+        self.assertIn("1.5.19", m["peerHarnesses"]["P0_antigravity"])
 
     def test_adr_catalog_and_merge_gate_pass(self) -> None:
         r = subprocess.run(
@@ -51,19 +66,32 @@ class TestOrgControlPlane(unittest.TestCase):
         )
         self.assertEqual(r.returncode, 0, msg=r.stderr or r.stdout)
 
-    def test_scheduled_ci_and_reusable_gate_present(self) -> None:
-        self.assertTrue((ROOT / ".github" / "workflows" / "reusable-sota-lane-maintenance.yml").is_file())
+    def test_scheduled_ci_and_reusable_gates_fail_closed(self) -> None:
         ci_txt = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
         self.assertIn("schedule:", ci_txt)
-        self.assertIn("gitleaks", ci_txt)
-        self.assertIn("zizmor", ci_txt)
+        self.assertIn("gitleaks dir --redact", ci_txt)
+        self.assertIn("gitleaks git --redact", ci_txt)
+        self.assertNotIn("gitleaks detect --no-git", ci_txt)
+        self.assertIn("--strict-collection --offline", ci_txt)
 
-        reusable_txt = (ROOT / ".github" / "workflows" / "reusable-sota-lane-maintenance.yml").read_text(
+        sota_gate_txt = (ROOT / ".github" / "workflows" / "reusable-sota-gate.yml").read_text(
             encoding="utf-8"
         )
-        self.assertNotIn('echo "Maintaining SOTA lane-kind=${{ inputs.', reusable_txt)
+        self.assertIn(
+            "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0", sota_gate_txt
+        )
+        self.assertIn("python-version: ${{ inputs.python-version }}", sota_gate_txt)
+        self.assertIn('if [ "$CHECKS_RUN" -eq 0 ]', sota_gate_txt)
 
-    def test_upstream_md_free_of_retired_wrappers_and_valid_baseline_sha(self) -> None:
+        maint_txt = (
+            ROOT / ".github" / "workflows" / "reusable-sota-lane-maintenance.yml"
+        ).read_text(encoding="utf-8")
+        self.assertNotIn('echo "Maintaining SOTA lane-kind=${{ inputs.', maint_txt)
+        self.assertIn('if [ "$CHECKS_RUN" -eq 0 ]', maint_txt)
+        self.assertIn("gitleaks git --redact", maint_txt)
+        self.assertIn("gitleaks dir --redact", maint_txt)
+
+    def test_upstream_md_free_of_retired_wrappers_and_updated_pins(self) -> None:
         m = json.loads((ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(encoding="utf-8"))
         baseline_sha = str(m["repositories"]["nextEraActiveTier"]["tier0-quant"]["baselineSha"])
         self.assertRegex(baseline_sha, r"^[0-9a-f]{40}$")
@@ -81,10 +109,15 @@ class TestOrgControlPlane(unittest.TestCase):
             "RD-Agent",
         ):
             self.assertNotIn(retired, upstream_txt)
+        self.assertIn("| `orca` | `v1.4.280` | MIT |", upstream_txt)
+        self.assertIn("| `zensical` | `v0.1.4` | MIT |", upstream_txt)
+        self.assertIn(
+            "| `actions/setup-python` | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` | MIT |",
+            upstream_txt,
+        )
 
         catalog_bytes = (ROOT / "docs" / "adr" / "CATALOG.md").read_bytes()
         self.assertNotIn(b"\r", catalog_bytes, msg="docs/adr/CATALOG.md must use LF line endings")
-
 
     def test_archived_repos_retain_distinct_immutable_shas(self) -> None:
         m = json.loads((ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(encoding="utf-8"))
@@ -105,7 +138,12 @@ class TestOrgControlPlane(unittest.TestCase):
     def test_workspace_practice_ecosystem_and_adr0045_parity(self) -> None:
         m = json.loads((ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(encoding="utf-8"))
         self.assertGreaterEqual(int(m["adrGovernance"]["adrCount"]), 45)
-        adr45 = ROOT / "docs" / "adr" / "ADR-0045-sota-agy-practice-ecosystem-and-github-workflow-convergence.md"
+        adr45 = (
+            ROOT
+            / "docs"
+            / "adr"
+            / "ADR-0045-sota-agy-practice-ecosystem-and-github-workflow-convergence.md"
+        )
         self.assertTrue(adr45.is_file(), msg="ADR-0045 must exist")
 
         wpe = m.get("workspacePracticeEcosystem")
@@ -113,32 +151,39 @@ class TestOrgControlPlane(unittest.TestCase):
         agy = wpe["agy-sota-convergence"]
         self.assertEqual(agy["url"], "https://github.com/seathatflowsinourveins/agy-sota-convergence")
         self.assertEqual(agy["visibility"], "public")
-        self.assertEqual(agy["version"], "3.2.0")
-        self.assertRegex(str(agy["commitSha"]), r"^[0-9a-f]{40}$")
+        self.assertEqual(agy["version"], "3.3.2")
+        self.assertEqual(agy["commitSha"], "260942d13e53cdc94b0269ace74a6f74c9a563cc")
         self.assertRegex(str(agy["manifestSha256"]), r"^[0-9a-f]{64}$")
         self.assertIn("sotaConvergenceGates", agy["liveCiRuns"])
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])
-        self.assertEqual(agy["trackedFiles"], 89)
+        self.assertEqual(agy["trackedFiles"], 92)
         self.assertEqual(agy["manifestGates"], "18/18")
-        self.assertEqual(agy["checkScriptGates"], "13/13")
-        self.assertEqual(agy["upstreamSpdxWinners"], "63/63")
+        self.assertEqual(agy["checkScriptGates"], "15/15")
+        self.assertEqual(agy["upstreamSpdxWinners"], "65/65")
         self.assertEqual(agy["skillEvaluatorTier1"], "4/4 Grade A 100.0/100")
         self.assertEqual(agy["zensicalPortalPages"], 26)
         plugin_pack = agy["agyPluginPack"]
         self.assertEqual(plugin_pack["path"], "plugins/agy-sota-practice")
-        self.assertEqual(plugin_pack["files"], 19)
+        self.assertEqual(plugin_pack["files"], 22)
         self.assertFalse(plugin_pack["optInHooksEnabled"])
         self.assertFalse(plugin_pack["idleRulesAgentsMd"])
         self.assertEqual(plugin_pack["byteParitySyncedFiles"], "8/8")
 
         self.assertEqual(wpe["noesis"]["visibility"], "public")
         self.assertEqual(wpe["sota-research-convergence"]["visibility"], "archived_private")
+        self.assertEqual(
+            wpe["sota-research-convergence"]["commitSha"],
+            "b1e194d30f76574e20c1a09cc3b217f87c9ed000",
+        )
         self.assertEqual(wpe["tier0-quant"]["visibility"], "archived_private")
         std = wpe["githubSotaWorkflowStandard"]
         self.assertIn("reusable-agy-sota-practice.yml", std["reusableWorkflows"])
         self.assertIn("aebdcf6156ab6691adf63218240e476564a1ed4c", std["runnerHardening"])
         self.assertEqual(std["gitleaksPin"], "v8.30.1")
         self.assertEqual(std["zizmorPin"], "v1.33.1")
+        self.assertEqual(std["zensicalPin"], "0.1.4")
+        self.assertEqual(std["orcaPin"], "v1.4.280")
+        self.assertEqual(std["orcaLicense"], "MIT")
         self.assertRegex(str(std["zizmorLinuxX64Sha256"]), r"^[0-9a-f]{64}$")
 
     def test_reusable_agy_sota_practice_and_org_hygiene(self) -> None:
@@ -150,6 +195,11 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c", wf_txt)
         self.assertIn("3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43", wf_txt)
         self.assertIn("551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb", wf_txt)
+        self.assertIn("gemini[-_ ]pro[-_ ]orchestrator[-_ ]argon", wf_txt)
+        self.assertIn('root / "plugins"', wf_txt)
+        self.assertIn("_extract_workflow_jobs", wf_txt)
+        self.assertNotIn("native-agent-stack/.github/", wf_txt)
+        self.assertIn("--strict-collection --offline", wf_txt)
 
         for wf_file in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
             self.assertIn(
@@ -170,6 +220,10 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertLessEqual(len(agents_md), 1600)
         self.assertNotRegex(agents_md, r"<!--.*?-->")
 
+        gemini_md = ROOT / "GEMINI.md"
+        self.assertTrue(gemini_md.is_symlink())
+        self.assertEqual(gemini_md.resolve(), (ROOT / "AGENTS.md").resolve())
+
         rule_path = ROOT / ".agents" / "rules" / "org-control-plane.md"
         self.assertTrue(rule_path.is_file())
         rule_bytes = rule_path.read_bytes()
@@ -180,7 +234,64 @@ class TestOrgControlPlane(unittest.TestCase):
 
         orca_txt = (ROOT / "orca.yaml").read_text(encoding="utf-8")
         self.assertIn("setupAgentStartupPolicy: wait-for-setup", orca_txt)
+        self.assertIn("setup:", orca_txt)
+        self.assertIn("archive:", orca_txt)
         self.assertNotIn("defaultTabs", orca_txt)
+        self.assertNotIn("|| true", orca_txt)
+        self.assertEqual(merge_gate._verify_orca_and_gemini(ROOT), [])
+
+    def test_merge_gate_hardening_invariants(self) -> None:
+        # 1. Remote native-agent-stack/.github/ workflow uses must require 40-char SHA pinning.
+        bad_uses = "jobs:\n  call:\n    uses: native-agent-stack/.github/.github/workflows/ci.yml@main\n"
+        errs = merge_gate._validate_workflow_uses(".github/workflows/test.yml", bad_uses)
+        self.assertEqual(len(errs), 1)
+        self.assertIn("unpinned GitHub Action", errs[0])
+
+        good_uses = (
+            "jobs:\n  call:\n    uses: native-agent-stack/.github/.github/workflows/ci.yml@"
+            + "a" * 40
+            + "\n"
+        )
+        self.assertEqual(merge_gate._validate_workflow_uses(".github/workflows/test.yml", good_uses), [])
+        self.assertEqual(
+            merge_gate._validate_workflow_uses(".github/workflows/test.yml", "uses: ./local\n"), []
+        )
+
+        # 2. Non-40-hex shelf_pins must fail AND PINS.md is checked even under GITHUB_ACTIONS=true.
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            (tmp / "UPSTREAM.md").write_text("# upstream\n", encoding="utf-8")
+            (tmp / "scripts").mkdir()
+            (tmp / "scripts" / "dummy.py").write_text("", encoding="utf-8")
+            bad_pins = "\n".join(
+                [
+                    "[areas]",
+                    '"scripts/dummy.py" = { upstream = "x" }',
+                    "[shelf_pins]",
+                    *[f'"pkg{i}" = "{"a" * 39}{i % 10}"' for i in range(17)],
+                    '"badpkg" = "v1.2.3"',
+                ]
+            )
+            (tmp / "upstream-map.toml").write_text(bad_pins, encoding="utf-8")
+            pin_errs = merge_gate._verify_adr0023_hard_upstream_rule(tmp)
+            self.assertTrue(any("non-40-hex SHA" in e for e in pin_errs))
+
+            # Valid 18 hex pins must still check PINS.md even when GITHUB_ACTIONS=true!
+            valid_shas = [f"{i:040x}" for i in range(1, 19)]
+            good_pins = "\n".join(
+                [
+                    "[areas]",
+                    '"scripts/dummy.py" = { upstream = "x" }',
+                    "[shelf_pins]",
+                    *[f'"pkg{i}" = "{sha}"' for i, sha in enumerate(valid_shas, start=1)],
+                ]
+            )
+            (tmp / "upstream-map.toml").write_text(good_pins, encoding="utf-8")
+            empty_pins_md = tmp / "PINS.md"
+            empty_pins_md.write_text("# empty\n", encoding="utf-8")
+            with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+                ci_errs = merge_gate._verify_adr0023_hard_upstream_rule(tmp, pins_file=empty_pins_md)
+            self.assertEqual(len(ci_errs), 18)
 
 
 if __name__ == "__main__":

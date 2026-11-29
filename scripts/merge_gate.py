@@ -26,39 +26,171 @@ SECRET_PATTERNS = (
 )
 USES_RE = re.compile(r"^\s*-?\s*uses:\s*([^#\s]+)", re.MULTILINE)
 SHA_PIN_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@[0-9a-f]{40}$")
+HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
+ORCA_ALLOWED_TOP_KEYS = {"setupAgentStartupPolicy", "scripts"}
+ORCA_ALLOWED_SCRIPT_KEYS = {"setup", "archive"}
+ORCA_ALLOWED_POLICIES = {"wait-for-setup", "start-immediately"}
 
 
-def _verify_adr0023_hard_upstream_rule() -> list[str]:
-    """Enforce ADR-0023 upstream-map, 18 shelf pins & ADR evidence locally; validate TOML schema in hosted CI."""
+def _validate_workflow_uses(rel: str, txt: str) -> list[str]:
+    """Require 40-char lowercase hex commit SHA pinning on every remote workflow/action uses:."""
     errors: list[str] = []
-    if not (ROOT / "UPSTREAM.md").is_file():
+    for target in USES_RE.findall(txt):
+        if target.startswith("./"):
+            continue
+        if not SHA_PIN_RE.match(target):
+            errors.append(f"{rel}: unpinned GitHub Action '{target}' (must use 40-char SHA)")
+    return errors
+
+
+def _verify_orca_and_gemini(root: Path = ROOT) -> list[str]:
+    """Verify GEMINI.md symlink and strict Orca 1.4.280 3-key orca.yaml using Python stdlib."""
+    errors: list[str] = []
+    gemini = root / "GEMINI.md"
+    agents = root / "AGENTS.md"
+    if not gemini.is_symlink() or gemini.resolve() != agents.resolve():
+        errors.append("GEMINI.md must be a symlink resolving to AGENTS.md")
+
+    orca_path = root / "orca.yaml"
+    if not orca_path.is_file():
+        return [*errors, "Missing orca.yaml"]
+
+    top_keys: dict[str, str] = {}
+    script_keys: dict[str, str] = {}
+    in_scripts = False
+    for raw_line in orca_path.read_text(encoding="utf-8").splitlines():
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(raw_line) - len(raw_line.lstrip(" "))
+        if indent == 0:
+            in_scripts = False
+            key, sep, val = stripped.partition(":")
+            if not sep:
+                errors.append(f"orca.yaml: malformed top-level line {stripped!r}")
+                continue
+            key = key.strip()
+            top_keys[key] = val.strip()
+            if key == "scripts":
+                in_scripts = True
+        elif in_scripts and indent == 2:
+            key, sep, val = stripped.partition(":")
+            if not sep:
+                errors.append(f"orca.yaml: malformed scripts entry {stripped!r}")
+                continue
+            script_keys[key.strip()] = val.strip()
+        elif in_scripts and indent > 2:
+            if script_keys:
+                last = next(reversed(script_keys))
+                script_keys[last] = f"{script_keys[last]} {stripped}".strip()
+        else:
+            errors.append(f"orca.yaml: unexpected indented entry {stripped!r}")
+
+    if set(top_keys) != ORCA_ALLOWED_TOP_KEYS:
+        errors.append(
+            f"orca.yaml: top-level keys must be exactly {sorted(ORCA_ALLOWED_TOP_KEYS)} "
+            f"(got {sorted(top_keys)})"
+        )
+    policy = top_keys.get("setupAgentStartupPolicy", "").strip("'\"")
+    if policy not in ORCA_ALLOWED_POLICIES:
+        errors.append(
+            f"orca.yaml: setupAgentStartupPolicy must be one of {sorted(ORCA_ALLOWED_POLICIES)}"
+        )
+    if set(script_keys) != ORCA_ALLOWED_SCRIPT_KEYS:
+        errors.append(
+            f"orca.yaml: scripts must define exactly {sorted(ORCA_ALLOWED_SCRIPT_KEYS)} "
+            f"(got {sorted(script_keys)})"
+        )
+    for skey in sorted(ORCA_ALLOWED_SCRIPT_KEYS & set(script_keys)):
+        sval = script_keys[skey].lstrip("|>").strip()
+        if not sval:
+            errors.append(f"orca.yaml: scripts.{skey} must be non-empty")
+        elif "|| true" in sval:
+            errors.append(f"orca.yaml: scripts.{skey} must not mask failures with '|| true'")
+    return errors
+
+
+def _verify_adr0023_hard_upstream_rule(
+    root: Path = ROOT, pins_file: Path | None = None
+) -> list[str]:
+    """Enforce ADR-0023 upstream-map, >=18 strict 40-hex shelf pins & PINS.md parity (never skipped in CI)."""
+    errors: list[str] = []
+    upstream_md = root / "UPSTREAM.md"
+    upstream_text = ""
+    if not upstream_md.is_file():
         errors.append("ADR-0023: missing UPSTREAM.md")
-    umap = ROOT / "upstream-map.toml"
+    else:
+        upstream_text = upstream_md.read_text(encoding="utf-8")
+
+    umap = root / "upstream-map.toml"
     pins: dict[str, str] = {}
     if not umap.is_file():
         errors.append("ADR-0023: missing upstream-map.toml")
     else:
         try:
             parsed = tomllib.loads(umap.read_text(encoding="utf-8"))
-            if not isinstance(parsed.get("areas"), dict) or not parsed["areas"]:
+            areas = parsed.get("areas")
+            if not isinstance(areas, dict) or not areas:
                 errors.append("ADR-0023: upstream-map.toml [areas] must be non-empty")
+            else:
+                for rel_area in areas:
+                    if not (root / str(rel_area)).is_file():
+                        errors.append(
+                            f"ADR-0023: upstream-map.toml [areas] entry missing on disk: {rel_area}"
+                        )
             raw_pins = parsed.get("shelf_pins")
             if not isinstance(raw_pins, dict) or len(raw_pins) < 18:
                 errors.append(
-                    "ADR-0023: upstream-map.toml [shelf_pins] must contain all 18 core pins"
+                    "ADR-0023: upstream-map.toml [shelf_pins] must contain at least 18 core pins"
                 )
             else:
-                pins = {str(k): str(v) for k, v in raw_pins.items()}
+                seen_shas: set[str] = set()
+                for raw_key, raw_val in raw_pins.items():
+                    key = str(raw_key).strip()
+                    sha = str(raw_val).strip()
+                    if not key:
+                        errors.append("ADR-0023: empty key in [shelf_pins]")
+                        continue
+                    if not HEX40_RE.fullmatch(sha):
+                        errors.append(
+                            f"ADR-0023: shelf pin {key!r} has non-40-hex SHA {sha!r}"
+                        )
+                        continue
+                    if sha in seen_shas:
+                        errors.append(f"ADR-0023: duplicate shelf pin SHA {sha} on {key!r}")
+                    seen_shas.add(sha)
+                    pins[key] = sha
         except (OSError, tomllib.TOMLDecodeError) as exc:
             errors.append(f"ADR-0023: upstream-map.toml parse error: {exc}")
 
-    if os.environ.get("GITHUB_ACTIONS", "").lower() != "true" and pins:
-        pins_md = Path.home() / "Documents" / "upstream" / "PINS.md"
+    if pins and upstream_text:
+        for name, sha in pins.items():
+            row_re = re.compile(rf"^\|\s*`{re.escape(name)}`\s*\|\s*`([^`]+)`", re.MULTILINE)
+            m = row_re.search(upstream_text)
+            if m and HEX40_RE.fullmatch(m.group(1).strip()) and m.group(1).strip() != sha:
+                errors.append(
+                    f"ADR-0023: UPSTREAM.md pin for {name} ({m.group(1)}) != upstream-map.toml ({sha})"
+                )
+
+    if pins:
+        env_pins = os.environ.get("UPSTREAM_PINS_FILE", "").strip()
+        if pins_file is not None:
+            pins_md = pins_file
+            explicit = True
+        elif env_pins:
+            pins_md = Path(env_pins)
+            explicit = True
+        else:
+            pins_md = Path.home() / "Documents" / "upstream" / "PINS.md"
+            explicit = os.environ.get("REQUIRE_UPSTREAM_PINS", "").strip() == "1"
+
         if pins_md.is_file():
             pins_text = pins_md.read_text(encoding="utf-8")
             for name, sha in pins.items():
-                if sha not in pins_text:
+                if name not in pins_text or sha not in pins_text:
                     errors.append(f"ADR-0023: shelf pin {name}@{sha[:12]} missing from PINS.md")
+        elif explicit:
+            errors.append(f"ADR-0023: required PINS.md file not found: {pins_md}")
     return errors
 
 
@@ -72,7 +204,7 @@ def main() -> int:
         if rel == "scripts/merge_gate.py":
             continue
         fp = ROOT / rel
-        if not fp.is_file():
+        if not fp.is_file() or fp.is_symlink():
             continue
         try:
             txt = fp.read_text(encoding="utf-8")
@@ -82,13 +214,7 @@ def main() -> int:
             if rx.search(txt):
                 errors.append(f"{rel}: triggered {label}")
         if rel.startswith(".github/workflows/") and rel.endswith((".yml", ".yaml")):
-            for target in USES_RE.findall(txt):
-                if target.startswith(("./", "native-agent-stack/.github/")):
-                    continue
-                if not SHA_PIN_RE.match(target):
-                    errors.append(
-                        f"{rel}: unpinned GitHub Action '{target}' (must use 40-char SHA)"
-                    )
+            errors.extend(_validate_workflow_uses(rel, txt))
 
     cat = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "architecture_catalog.py"), "--check"],
@@ -98,14 +224,15 @@ def main() -> int:
     if cat.returncode != 0:
         errors.append(f"ADR catalog gate failed: {cat.stderr or cat.stdout}")
 
-    errors.extend(_verify_adr0023_hard_upstream_rule())
+    errors.extend(_verify_orca_and_gemini(ROOT))
+    errors.extend(_verify_adr0023_hard_upstream_rule(ROOT))
 
     if errors:
         for e in errors:
             print(f"FAIL: {e}", file=sys.stderr)
         return 1
     print(
-        "PASS: merge_gate.py verified 0 leaks, 40-char SHA-pinned Actions, MADR 4.0 & ADR-0023 parity."
+        "PASS: merge_gate.py verified 0 leaks, 40-char SHA-pinned Actions, Orca 1.4.280, MADR 4.0 & ADR-0023 parity."
     )
     return 0
 

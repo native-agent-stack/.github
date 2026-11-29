@@ -231,14 +231,14 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(src["codexAuditRunId"], "14e272f7-27e0-4ce9-9f71-a1b4d37de079")
         td = wpe["td-studio"]
         self.assertEqual(td["visibility"], "local_private")
-        self.assertEqual(td["commitSha"], "99c9243fe7bf353880edafcbf81507405881540e")
+        self.assertEqual(td["commitSha"], "128c6080246896fd7083a0c281cf6d72631028cb")
         self.assertEqual(td["wipCheckpointSha"], "81221cd8a9a09f2472e75a35297bc9955a139738")
         self.assertEqual(td["skillsCount"], 22)
         self.assertEqual(td["offlineTests"], "409 + 179")
-        self.assertEqual(td["cleanWorktreePytestPassed"], 387)
+        self.assertEqual(td["cleanWorktreePytestPassed"], 389)
         self.assertTrue(td["cbmIndexed"])
-        self.assertEqual(td["cbmNodes"], 8878)
-        self.assertEqual(td["cbmEdges"], 25481)
+        self.assertEqual(td["cbmNodes"], 8883)
+        self.assertEqual(td["cbmEdges"], 25489)
         self.assertEqual(td["codexSentinelAutomationId"], "7fedd4da-74c4-4bef-b8a6-f4f8bd110ed6")
         self.assertEqual(td["codexSentinelRunId"], "ff323b01-7640-4846-9449-9b14e9e8cdfb")
         self.assertEqual(
@@ -251,7 +251,7 @@ class TestOrgControlPlane(unittest.TestCase):
                 "ai-systems-lab": "a668a0f",
                 "systems-design-lab": "2b558b5",
                 "Personal/studio": "ecd0fc3",
-                "td-studio": "99c9243",
+                "td-studio": "128c608",
             },
         )
         ro_proof = wpe["siblingHardenedLabsRoProof"]

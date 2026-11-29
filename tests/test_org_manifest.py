@@ -179,6 +179,8 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertTrue(agy["checkScriptReadOnlySandboxSafe"])
         self.assertEqual(agy["unittestCount"], 53)
         self.assertEqual(agy["cycle4XerjEcosystemAuditStatus"], "PASS")
+        self.assertEqual(agy["cycle2AdversarialGateStatus"], "PASS_WITH_FINDINGS")
+        self.assertEqual(agy["cycle2AdversarialGateRunId"], "65c3fb3e-8d9c-478b-9e31-6da662153f35")
         self.assertEqual(agy["upstreamSpdxWinners"], "65/65")
         self.assertEqual(agy["skillEvaluatorTier1"], "4/4 Grade A 100.0/100")
         self.assertEqual(agy["zensicalPortalPages"], 26)
@@ -192,35 +194,56 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(wpe["noesis"]["visibility"], "public")
         src = wpe["sota-research-convergence"]
         self.assertEqual(src["visibility"], "archived_private")
-        self.assertEqual(src["commitSha"], "a9763cfdea7054f18a551467357bcdf4c455aec8")
+        self.assertEqual(src["commitSha"], "2fdbaa03fab142ca384ac89befb29d87a2b0c67c")
         self.assertEqual(
             src["manifestSha256"],
-            "bb03d9b8d10622a9a29d1892871f6a985cdf14109bbaeee6e75b385ab35fbaeb",
+            "f6ec844c15ed46e53058c988bbf3a2a2a12358038c04b2fd582929b81dd3e31e",
         )
         self.assertEqual(src["adrCount"], 8)
         self.assertEqual(src["activeWinners"], 52)
         self.assertEqual(src["srcLoc"], 1197)
-        self.assertEqual(src["pytestCount"], 370)
+        self.assertEqual(src["pytestCount"], 384)
+        self.assertEqual(src["marimoNotebooksStrict"], "3/3")
+        self.assertEqual(src["invariantTestsCount"], 14)
         self.assertTrue(src["checkScriptReadOnlySandboxSafe"])
+        self.assertEqual(src["codexAuditRunId"], "1f197629-a856-45cd-88a7-f63013a6ea9c")
         td = wpe["td-studio"]
         self.assertEqual(td["visibility"], "local_private")
-        self.assertEqual(td["commitSha"], "44ff79ede8ed4aafe2d2515a03824a683e2764f8")
+        self.assertEqual(td["commitSha"], "f3e948d6a45cdfbddd2d78a3311fc540f7797ac6")
         self.assertEqual(td["skillsCount"], 22)
         self.assertEqual(td["offlineTests"], "352 + 179")
+        self.assertEqual(td["cleanWorktreePytestPassed"], 319)
         self.assertTrue(td["cbmIndexed"])
-        self.assertEqual(td["cbmNodes"], 10332)
-        self.assertEqual(td["cbmEdges"], 28605)
+        self.assertEqual(td["cbmNodes"], 10335)
+        self.assertEqual(td["cbmEdges"], 28631)
         self.assertEqual(td["codexSentinelAutomationId"], "7fedd4da-74c4-4bef-b8a6-f4f8bd110ed6")
+        self.assertEqual(td["codexSentinelRunId"], "fef52b14-c809-4faa-b054-53c9a235f35c")
+        self.assertEqual(
+            td["structuredChatLeadSessionId"], "2bd81276-eb8b-4245-963e-55195dd47283"
+        )
         self.assertEqual(td["staleWorktreesPruned"], 14)
         self.assertEqual(
             wpe["siblingHardenedLabs"],
             {
-                "ai-systems-lab": "f5cd0b5",
-                "systems-design-lab": "6dbdf0e",
-                "Personal/studio": "bb10c75",
-                "td-studio": "44ff79e",
+                "ai-systems-lab": "454c59b",
+                "systems-design-lab": "12b59f7",
+                "Personal/studio": "20586e5",
+                "td-studio": "f3e948d",
             },
         )
+        ro_proof = wpe["siblingHardenedLabsRoProof"]
+        self.assertEqual(
+            ro_proof["ai-systems-lab"]["commitSha"], "454c59b3138837907d0332dd04f45b66fcebb169"
+        )
+        self.assertEqual(ro_proof["ai-systems-lab"]["roCheckRc"], 0)
+        self.assertEqual(
+            ro_proof["systems-design-lab"]["commitSha"], "12b59f7a164a5a1b224254bfd9e89abfabf8ec84"
+        )
+        self.assertEqual(ro_proof["systems-design-lab"]["roCheckRc"], 0)
+        self.assertEqual(
+            ro_proof["Personal/studio"]["commitSha"], "20586e50f55ba85e92d1fa1cb1eee1b1eef9de08"
+        )
+        self.assertEqual(ro_proof["Personal/studio"]["roCheckRc"], 0)
         self.assertEqual(wpe["tier0-quant"]["visibility"], "archived_private")
         std = wpe["githubSotaWorkflowStandard"]
         self.assertIn("reusable-agy-sota-practice.yml", std["reusableWorkflows"])

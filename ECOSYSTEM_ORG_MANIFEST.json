@@ -135,7 +135,7 @@
         "url": "https://github.com/seathatflowsinourveins/noesis",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "ab00e16c82e7d80186517328212ef087ffe5f20a",
+        "commitSha": "8cae638f4a9064bccde572fa436411bc9f4f04f2",
         "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
       },
       "mac-sota-ecosystem": {
@@ -149,7 +149,7 @@
         "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "957be1c4b59e28cf1737bb2d7ff86fa34e0e3ad9",
+        "commitSha": "7afd1a52741eb3bf243b6286c4ac825eb6103dba",
         "role": "Google Antigravity practice, plugin pack, and convergence manifest."
       }
     },
@@ -1137,7 +1137,7 @@
         "title": "Wave 3\u201316 Multi-Runtime Cognitive Stack (`v3.3.13`), Executable Trading/Options Research (`ADR-0006`\u2013`ADR-0008`), `td-studio` (`99c9243fe`), Seatbelt Sibling Labs, Tier-0 `noesis` Parity & Dual-Host Org Sync",
         "status": "Accepted",
         "date": "2026-11-29",
-        "evidenceGrade": "E4 (`seathatflowsinourveins/agy-sota-convergence@957be1c4b59e28cf1737bb2d7ff86fa34e0e3ad9` [`PUBLIC`, `v3.3.13`, pushed `0/0` to `origin/main`, `93` tracked files, canonical manifest `sha256=d5dabefcfd091d64de01dcf05b5c26890eca231a87fc72faf4de9c195972dde8` (`126,571` B), `18/18` manifest gates, `compounding_flywheel.multi_hour_cadence` 6/6 sealed, `5/5` SLOC caps `<=220/220/300/800/2500`, `82/82` `unittest` (`100%`, `0` skipped, `0` failures, `0` errors; `MIN_UNITTESTS=82`), `audit_ecosystem_hygiene.py --json --strict` PASS (`0` findings), closed Run #12 P2s (`os.walk` fail-closed rules discovery & bare retiring-model alias coverage), `actionlint rc=0`, `zizmor --strict-collection --offline rc=0`, `gitleaks` `0` leaks (`19` commits), XERJ `782` docs, CBM `1,915n/4,139e`, `15/15` primary & `chmod -R a-w` RO-sandbox PASS (`0` skipped)], `seathatflowsinourveins/sota-research-convergence@3f4f7fb3ef8e40eb654991a1269d9a17c85e6e5f` [`archived_private`, sealed manifest `sha256=844bf8f2d33954387f2fb35994dee6061d534a3806a1d077577cae6eb912c3a0`, `8/12` MADR 4.0 ADRs w/ `8/8` exact `adr/madr@4.0.0` headings (`ADR-0006` executable `notebooks/trading_research_incentives.py` + `ADR-0007` executable `notebooks/options_volatility_design.py`, `3/3` `marimo check --strict`, `14` invariant tests), fail-closed `de != 0` pytest guard at `scripts/check.sh:162` + `0` bash heredocs + Seatbelt-isolated git/pytest/skillevaluator achieving `[ALL 13 GATES PASSED]` (`395 passed, 2 skipped, 0 deselected`) across primary, `chmod -RP a-w` RO-clone & real macOS `/usr/bin/sandbox-exec`, `uv.lock=328 == sbom=328` (`0` blocking CVEs), `+0` `src/` LOC (`1,197/1,200`), `52` `ACTIVE_WINNER`s intact, `223` disjoint Atlas slugs, `zizmor --strict-collection --offline rc=0`, `gitleaks` `0` leaks, XERJ `708` docs, CBM `1,473n/3,984e`, `0e4e7c57` precheck `rc=0` & prior `346a1fc` Run `#6` `14e272f7` PASS], `td-studio@99c9243fe7bf353880edafcbf81507405881540e` [`local_private`, `22` project-local TD/studio skills, `222` WIP files SHA-256 checkpointed onto `wip/phases-studio-checkpoint-20261129` @ `81221cd8`, Run #10 `2` P1s closed on `99c9243fe` (`loop_runner.py`/`interactive_rig.py` frame-recheck & `mcp_profiles.py` journal/swap invariants), clean worktrees `td-sota-loop`, `td-ecosystem-lead` & `main` `dirty=0`, `387 + 179 = 566/566` PASS inside `/usr/bin/sandbox-exec` Seatbelt, Run `#10` `ff323b01` (`10.23M` tokens, `0` P0), native Orca structured chat TD Ecosystem Lead `2bd81276` live & ready (`state=done`), global CBM `8,878n/25,481e`, `7fedd4da` precheck `rc=0`], sibling SHA-pinned CI & Seatbelt-hardened labs [`ai-systems-lab@a668a0f` Run #2 `83472691`, `systems-design-lab@2b558b5` Run #2 `01230c45`, `Personal/studio@ecd0fc3` Run #2 `4a7189fd`, `td-studio@99c9243` \u2014 `3/3` isolated labs `.github/workflows/ci.yml` + `dependabot.yml`, `0` P0, `0` bash heredocs, `DARWIN_USER_TEMP_DIR` + `/usr/bin/sandbox-exec` `12/12` `RO_CHECK_RC=0`, `zizmor rc=0`, `dirty=0`, XERJ `340/340/447`, CBM `651/651/1113`], Tier-0 Mac/Noesis active `noesis` parity [`3` archived `tier0-quant` Mac automations `1b065e5a`/`4fadc91a`/`22e5acfd` cleanly disabled; `seathatflowsinourveins/noesis@ab00e16c82e7d80186517328212ef087ffe5f20a` Mac & Noesis exact parity (`dirty=0`, `06106453` charter `8/8` + `preflight_resume.sh` `15/15` + UTF-8 base64 `wsl_systemd_reconcile`/`docker_compose_up`/`wsl_systemd_timers` `14/14` + `run_live_paper_farm.ps1` `PREFLIGHT_OK`, immutable `risk.py` SHA-256 unchanged, `32/32` MADR 4.0 ADRs, `7/7` workflows, `MAC_BROKER_PORTS=0`, `0` `:9200` indices)], dual-host Mac M5 Max + Noesis RTX 4090 runtime/embedder parity, and `native-agent-stack/.github` `profile/README.md` + `README.md` + `ECOSYSTEM_ORG_MANIFEST.json` `46/46` ADR catalog parity)",
+        "evidenceGrade": "E4 (`seathatflowsinourveins/agy-sota-convergence@7afd1a52741eb3bf243b6286c4ac825eb6103dba` [`PUBLIC`, `v3.3.13`, pushed `0/0` to `origin/main`, `93` tracked files, canonical manifest `sha256=d5dabefcfd091d64de01dcf05b5c26890eca231a87fc72faf4de9c195972dde8` (`126,571` B), `18/18` manifest gates, `compounding_flywheel.multi_hour_cadence` 6/6 sealed, `5/5` SLOC caps `<=220/220/300/800/2500`, `83/83` `unittest` (`100%`, `0` skipped, `0` failures, `0` errors; `MIN_UNITTESTS=82`), `audit_ecosystem_hygiene.py --json --strict` PASS (`0` findings), closed Run #12 P2s (`os.walk` fail-closed rules discovery & bare retiring-model alias coverage), `actionlint rc=0`, `zizmor --strict-collection --offline rc=0`, `gitleaks` `0` leaks (`19` commits), XERJ `782` docs, CBM `1,915n/4,139e`, `15/15` primary & `chmod -R a-w` RO-sandbox PASS (`0` skipped)], `seathatflowsinourveins/sota-research-convergence@3f4f7fb3ef8e40eb654991a1269d9a17c85e6e5f` [`archived_private`, sealed manifest `sha256=844bf8f2d33954387f2fb35994dee6061d534a3806a1d077577cae6eb912c3a0`, `8/12` MADR 4.0 ADRs w/ `8/8` exact `adr/madr@4.0.0` headings (`ADR-0006` executable `notebooks/trading_research_incentives.py` + `ADR-0007` executable `notebooks/options_volatility_design.py`, `3/3` `marimo check --strict`, `14` invariant tests), fail-closed `de != 0` pytest guard at `scripts/check.sh:162` + `0` bash heredocs + Seatbelt-isolated git/pytest/skillevaluator achieving `[ALL 13 GATES PASSED]` (`395 passed, 2 skipped, 0 deselected`) across primary, `chmod -RP a-w` RO-clone & real macOS `/usr/bin/sandbox-exec`, `uv.lock=328 == sbom=328` (`0` blocking CVEs), `+0` `src/` LOC (`1,197/1,200`), `52` `ACTIVE_WINNER`s intact, `223` disjoint Atlas slugs, `zizmor --strict-collection --offline rc=0`, `gitleaks` `0` leaks, XERJ `708` docs, CBM `1,473n/3,984e`, `0e4e7c57` precheck `rc=0` & prior `346a1fc` Run `#6` `14e272f7` PASS], `td-studio@99c9243fe7bf353880edafcbf81507405881540e` [`local_private`, `22` project-local TD/studio skills, `222` WIP files SHA-256 checkpointed onto `wip/phases-studio-checkpoint-20261129` @ `81221cd8`, Run #10 `2` P1s closed on `99c9243fe` (`loop_runner.py`/`interactive_rig.py` frame-recheck & `mcp_profiles.py` journal/swap invariants), clean worktrees `td-sota-loop`, `td-ecosystem-lead` & `main` `dirty=0`, `387 + 179 = 566/566` PASS inside `/usr/bin/sandbox-exec` Seatbelt, Run `#10` `ff323b01` (`10.23M` tokens, `0` P0), native Orca structured chat TD Ecosystem Lead `2bd81276` live & ready (`state=done`), global CBM `8,878n/25,481e`, `7fedd4da` precheck `rc=0`], sibling SHA-pinned CI & Seatbelt-hardened labs [`ai-systems-lab@a668a0f` Run #2 `83472691`, `systems-design-lab@2b558b5` Run #2 `01230c45`, `Personal/studio@ecd0fc3` Run #2 `4a7189fd`, `td-studio@99c9243` \u2014 `3/3` isolated labs `.github/workflows/ci.yml` + `dependabot.yml`, `0` P0, `0` bash heredocs, `DARWIN_USER_TEMP_DIR` + `/usr/bin/sandbox-exec` `12/12` `RO_CHECK_RC=0`, `zizmor rc=0`, `dirty=0`, XERJ `340/340/447`, CBM `651/651/1113`], Tier-0 Mac/Noesis active `noesis` parity [`3` archived `tier0-quant` Mac automations `1b065e5a`/`4fadc91a`/`22e5acfd` cleanly disabled; `seathatflowsinourveins/noesis@8cae638f4a9064bccde572fa436411bc9f4f04f2` Mac & Noesis exact parity (`dirty=0`, `06106453` charter `8/8` + `preflight_resume.sh` `15/15` + UTF-8 base64 `wsl_systemd_reconcile`/`docker_compose_up`/`wsl_systemd_timers` `14/14` + `run_live_paper_farm.ps1` `PREFLIGHT_OK`, immutable `risk.py` SHA-256 unchanged, `32/32` MADR 4.0 ADRs, `7/7` workflows, `MAC_BROKER_PORTS=0`, `0` `:9200` indices)], dual-host Mac M5 Max + Noesis RTX 4090 runtime/embedder parity, and `native-agent-stack/.github` `profile/README.md` + `README.md` + `ECOSYSTEM_ORG_MANIFEST.json` `46/46` ADR catalog parity)",
         "file": "docs/adr/ADR-0046-wave3-multi-runtime-cognitive-stack-trading-incentives-options-design-and-org-sync.md",
         "githubUrls": [
           "https://github.com/DeusData/codebase-memory-mcp",
@@ -1288,17 +1288,17 @@
       "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
       "visibility": "public",
       "version": "3.3.13",
-      "commitSha": "957be1c4b59e28cf1737bb2d7ff86fa34e0e3ad9",
+      "commitSha": "7afd1a52741eb3bf243b6286c4ac825eb6103dba",
       "manifestSha256": "d5dabefcfd091d64de01dcf05b5c26890eca231a87fc72faf4de9c195972dde8",
       "liveCiRuns": {
-        "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/46314940757",
+        "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/46316963084",
         "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/46314940776"
       },
       "trackedFiles": 93,
       "manifestGates": "18/18",
       "checkScriptGates": "15/15",
       "checkScriptReadOnlySandboxSafe": true,
-      "unittestCount": 82,
+      "unittestCount": 83,
       "cycle4XerjEcosystemAuditStatus": "PASS",
       "cycle2AdversarialGateStatus": "PASS_WITH_FINDINGS",
       "cycle2AdversarialGateRunId": "537fb7c3-edbc-4f67-8dd4-3333143517bf",
@@ -1314,13 +1314,13 @@
         "idleRulesAgentsMd": false,
         "byteParitySyncedFiles": "8/8"
       },
-      "role": "Public standalone Google Antigravity (AGY 2.0, App 2.36.0 / CLI 1.5.20, ty 0.0.113) SOTA Convergence Architecture v3.3.13 (957be1c4, PR #2 merged, 12 bounded MADR 4.0.0 ADRs, 5/5 SLOC caps, 82/82 unittest PASS, 18/18 manifest gates, retiring-model AST parity closed, audit_ecosystem_hygiene.py --json --strict PASS, actionlint & zizmor --persona=pedantic rc=0, gitleaks 0 leaks, main-gate ruleset #28351549, sha_pinning_required=true, secret_scanning + push_protection + dependabot_security_updates enabled, 22-file zero-wrapper native AGY Plugin Pack plugins/agy-sota-practice/)"
+      "role": "Public standalone Google Antigravity (AGY 2.0, App 2.36.0 / CLI 1.5.20, ty 0.0.113) SOTA Convergence Architecture v3.3.13 (7afd1a52, PR #2-#4 merged, 12 bounded MADR 4.0.0 ADRs, 5/5 SLOC caps, 83/83 unittest PASS on Mac & Win32, 18/18 manifest gates, retiring-model AST parity closed, audit_ecosystem_hygiene.py --json --strict PASS on Mac & Win32, actionlint & zizmor --persona=pedantic rc=0, gitleaks 0 leaks, main-gate ruleset #28351549, sha_pinning_required=true, secret_scanning + push_protection + dependabot_security_updates enabled, 22-file zero-wrapper native AGY Plugin Pack plugins/agy-sota-practice/)"
     },
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "ab00e16c82e7d80186517328212ef087ffe5f20a",
-      "role": "Active public Tier-0 quantitative trading & research successor on GitHub (ab00e16c, PR #103 merged & fast-forwarded locally dirty=0; all 7/7 workflows / 16 jobs hardened with step-security/harden-runner v2.23.0 + top-level permissions: {} + environment: sota-automation, sha_pinning_required=true, protect-main ruleset #28138316, secret_scanning + push_protection + dependabot_security_updates enabled, zero yfinance imports, zizmor default/pedantic/auditor rc=0, actionlint rc=0, MAC_BROKER_PORTS=0)",
+      "commitSha": "8cae638f4a9064bccde572fa436411bc9f4f04f2",
+      "role": "Active public Tier-0 quantitative trading & research successor on GitHub (8cae638f, PR #105 merged & fast-forwarded Mac/Noesis dirty=0, 7/7 just checks rc=0; all 7/7 workflows / 16 jobs hardened with step-security/harden-runner v2.23.0 + top-level permissions: {} + environment: sota-automation, sha_pinning_required=true, protect-main ruleset #28138316, secret_scanning + push_protection + dependabot_security_updates enabled, zero yfinance imports, zizmor default/pedantic/auditor rc=0, actionlint rc=0, MAC_BROKER_PORTS=0)",
       "shaPinningRequired": true
     },
     "sota-research-convergence": {

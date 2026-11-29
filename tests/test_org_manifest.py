@@ -156,7 +156,7 @@ class TestOrgControlPlane(unittest.TestCase):
         profile_txt = (ROOT / "profile" / "README.md").read_text(encoding="utf-8")
         self.assertIn("`46` MADR 4.0 ADRs", profile_txt)
         self.assertIn("workspacePracticeEcosystem", profile_txt)
-        self.assertIn("v3.3.10", profile_txt)
+        self.assertIn("v3.3.11", profile_txt)
         self.assertIn("td-studio", profile_txt)
         self.assertIn("ADR-0006", profile_txt)
 
@@ -165,11 +165,11 @@ class TestOrgControlPlane(unittest.TestCase):
         agy = wpe["agy-sota-convergence"]
         self.assertEqual(agy["url"], "https://github.com/seathatflowsinourveins/agy-sota-convergence")
         self.assertEqual(agy["visibility"], "public")
-        self.assertEqual(agy["version"], "3.3.10")
-        self.assertEqual(agy["commitSha"], "ae830f7b8765fd6abfb0ff67659697ddf094d9cf")
+        self.assertEqual(agy["version"], "3.3.11")
+        self.assertEqual(agy["commitSha"], "9d76f6b156b62638449e8953f059f702cf7116ca")
         self.assertEqual(
             agy["manifestSha256"],
-            "cd3b057c117bd266b0e47991e5beb25c45b5303096c5af9b3eed8a480756ecc5",
+            "968df49ced287db11d391f43af532c83235b0511a5c4c9e6166b363c52b11fdc",
         )
         self.assertIn("sotaConvergenceGates", agy["liveCiRuns"])
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])
@@ -177,7 +177,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(agy["manifestGates"], "18/18")
         self.assertEqual(agy["checkScriptGates"], "15/15")
         self.assertTrue(agy["checkScriptReadOnlySandboxSafe"])
-        self.assertEqual(agy["unittestCount"], 74)
+        self.assertEqual(agy["unittestCount"], 76)
         self.assertEqual(agy["cycle4XerjEcosystemAuditStatus"], "PASS")
         self.assertEqual(agy["cycle2AdversarialGateStatus"], "PASS_WITH_FINDINGS")
         self.assertEqual(agy["cycle2AdversarialGateRunId"], "c46b008a-0996-4ac9-8288-de95ddb7847a")
@@ -192,25 +192,25 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(plugin_pack["byteParitySyncedFiles"], "8/8")
 
         self.assertEqual(wpe["noesis"]["visibility"], "public")
-        self.assertEqual(wpe["noesis"]["commitSha"], "91478c8bfc9005a8f19bfb70d4fd510911037795")
+        self.assertEqual(wpe["noesis"]["commitSha"], "0d216150cd5f52200682b50f18110589d8ad3906")
         src = wpe["sota-research-convergence"]
         self.assertEqual(src["visibility"], "archived_private")
-        self.assertEqual(src["commitSha"], "a2c1fde65ac0a655b3cb8077553ece7b9e77e69b")
+        self.assertEqual(src["commitSha"], "346a1fc4eb568d96a39a4a108ff389c82d76c761")
         self.assertEqual(
             src["manifestSha256"],
-            "070425a2d7ee1a4f4c0b541ae25dd72d0c866abcc225aab1661168cb39d75188",
+            "a0b479e486d5ff9e880463e65da3df6a308aed9fc3874e4d2a100ad3807c3f79",
         )
         self.assertEqual(src["adrCount"], 8)
         self.assertEqual(src["activeWinners"], 52)
         self.assertEqual(src["srcLoc"], 1197)
-        self.assertEqual(src["pytestCount"], 394)
+        self.assertEqual(src["pytestCount"], 395)
         self.assertEqual(src["marimoNotebooksStrict"], "3/3")
         self.assertEqual(src["invariantTestsCount"], 14)
         self.assertTrue(src["checkScriptReadOnlySandboxSafe"])
         self.assertEqual(src["codexAuditRunId"], "8c09d0c4-2618-4cb7-b66e-3a47b6f521a1")
         td = wpe["td-studio"]
         self.assertEqual(td["visibility"], "local_private")
-        self.assertEqual(td["commitSha"], "d21be4b7a40da6c84b930af9d848b37d99a50cf9")
+        self.assertEqual(td["commitSha"], "5c56a00f815cbdfd81500e4e456f1f6d765150a3")
         self.assertEqual(td["skillsCount"], 22)
         self.assertEqual(td["offlineTests"], "400 + 179")
         self.assertEqual(td["cleanWorktreePytestPassed"], 367)
@@ -229,7 +229,7 @@ class TestOrgControlPlane(unittest.TestCase):
                 "ai-systems-lab": "b80a9d1",
                 "systems-design-lab": "ed8d1e0",
                 "Personal/studio": "ff7513f",
-                "td-studio": "d21be4b7",
+                "td-studio": "5c56a00",
             },
         )
         ro_proof = wpe["siblingHardenedLabsRoProof"]

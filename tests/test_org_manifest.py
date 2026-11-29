@@ -197,7 +197,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(plugin_pack["byteParitySyncedFiles"], "8/8")
 
         self.assertEqual(wpe["noesis"]["visibility"], "public")
-        self.assertEqual(wpe["noesis"]["commitSha"], "c55c159622f546974b721764801560a48951ac4b")
+        self.assertEqual(wpe["noesis"]["commitSha"], "b3ed0ab193fd778b702219300709ae25d53ae3c7")
         src = wpe["sota-research-convergence"]
         self.assertEqual(src["visibility"], "archived_private")
         self.assertEqual(src["commitSha"], "569bd88d38d1f4032c9a7439143f3f4b9a018fc6")

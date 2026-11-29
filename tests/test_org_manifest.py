@@ -186,7 +186,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(agy["unittestCount"], 80)
         self.assertEqual(agy["cycle4XerjEcosystemAuditStatus"], "PASS")
         self.assertEqual(agy["cycle2AdversarialGateStatus"], "PASS_WITH_FINDINGS")
-        self.assertEqual(agy["cycle2AdversarialGateRunId"], "4bb08e4e-bba4-4cc4-b2eb-5c13223e35a6")
+        self.assertEqual(agy["cycle2AdversarialGateRunId"], "537fb7c3-edbc-4f67-8dd4-3333143517bf")
         self.assertEqual(agy["upstreamSpdxWinners"], "65/65")
         self.assertEqual(agy["skillEvaluatorTier1"], "4/4 Grade A 100.0/100")
         self.assertEqual(agy["zensicalPortalPages"], 26)
@@ -216,15 +216,15 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(src["codexAuditRunId"], "14e272f7-27e0-4ce9-9f71-a1b4d37de079")
         td = wpe["td-studio"]
         self.assertEqual(td["visibility"], "local_private")
-        self.assertEqual(td["commitSha"], "cbafd79461ad91dc40c248f01c34dc7bf5077cd6")
+        self.assertEqual(td["commitSha"], "b14465bfb2ee3f23f005c4e14a3ca870f38ebaf9")
         self.assertEqual(td["skillsCount"], 22)
-        self.assertEqual(td["offlineTests"], "402 + 179")
-        self.assertEqual(td["cleanWorktreePytestPassed"], 380)
+        self.assertEqual(td["offlineTests"], "406 + 179")
+        self.assertEqual(td["cleanWorktreePytestPassed"], 384)
         self.assertTrue(td["cbmIndexed"])
-        self.assertEqual(td["cbmNodes"], 8840)
-        self.assertEqual(td["cbmEdges"], 25256)
+        self.assertEqual(td["cbmNodes"], 8867)
+        self.assertEqual(td["cbmEdges"], 25384)
         self.assertEqual(td["codexSentinelAutomationId"], "7fedd4da-74c4-4bef-b8a6-f4f8bd110ed6")
-        self.assertEqual(td["codexSentinelRunId"], "c2be7b6d-2e8c-486b-b6f2-6e33e6f93384")
+        self.assertEqual(td["codexSentinelRunId"], "ff323b01-7640-4846-9449-9b14e9e8cdfb")
         self.assertEqual(
             td["structuredChatLeadSessionId"], "2bd81276-eb8b-4245-963e-55195dd47283"
         )
@@ -232,27 +232,27 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(
             wpe["siblingHardenedLabs"],
             {
-                "ai-systems-lab": "b80a9d1",
-                "systems-design-lab": "ed8d1e0",
-                "Personal/studio": "ff7513f",
-                "td-studio": "cbafd79",
+                "ai-systems-lab": "ac68bbc",
+                "systems-design-lab": "6d902d8",
+                "Personal/studio": "e7602ff",
+                "td-studio": "b14465b",
             },
         )
         ro_proof = wpe["siblingHardenedLabsRoProof"]
         self.assertEqual(
-            ro_proof["ai-systems-lab"]["commitSha"], "b80a9d1605fd2cb2ba6d723d0c015b96f1640601"
+            ro_proof["ai-systems-lab"]["commitSha"], "ac68bbcf9f0f9866b6b705aaf7cd53e1e5716a9d"
         )
         self.assertEqual(ro_proof["ai-systems-lab"]["roCheckRc"], 0)
         self.assertEqual(ro_proof["ai-systems-lab"]["zizmorRc"], 0)
         self.assertEqual(ro_proof["ai-systems-lab"]["actionlintRc"], 0)
         self.assertEqual(
-            ro_proof["systems-design-lab"]["commitSha"], "ed8d1e0c3dc485e629527ec801e1a5ee63111f8f"
+            ro_proof["systems-design-lab"]["commitSha"], "6d902d812c098c35f76bfc07d65622578d0a65c5"
         )
         self.assertEqual(ro_proof["systems-design-lab"]["roCheckRc"], 0)
         self.assertEqual(ro_proof["systems-design-lab"]["zizmorRc"], 0)
         self.assertEqual(ro_proof["systems-design-lab"]["actionlintRc"], 0)
         self.assertEqual(
-            ro_proof["Personal/studio"]["commitSha"], "ff7513fa1cb4b778f4278b5d9e669ed597ccd52c"
+            ro_proof["Personal/studio"]["commitSha"], "e7602ffe877e747feb5c48041bdb769ef9afb3fb"
         )
         self.assertEqual(ro_proof["Personal/studio"]["roCheckRc"], 0)
         self.assertEqual(ro_proof["Personal/studio"]["zizmorRc"], 0)

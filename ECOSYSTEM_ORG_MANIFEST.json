@@ -1112,10 +1112,10 @@
       {
         "id": "ADR-0046",
         "layer": "L0 Org Control Plane (`L0`), Multi-Runtime Cognitive Memory & Hybrid RAG (`L7`), Quantitative Research Incentives & Arbitrage-Free Options Design (`P3`/`P4`/`P7`), Cross-Host Parity & Supply-Chain Governance (`L8`\u2013`L10`)",
-        "title": "Wave 3 Multi-Runtime Cognitive Stack (`v3.3.3`), Trading Research Incentives & Arbitrage-Free Options Design ADRs (`ADR-0006`\u2013`ADR-0008`), Sibling Hardened Labs & Dual-Host Org Sync",
+        "title": "Wave 3/4 Multi-Runtime Cognitive Stack (`v3.3.4`), Trading Research Incentives & Arbitrage-Free Options Design ADRs (`ADR-0006`\u2013`ADR-0008`), `td-studio` Hardening, Sibling Labs & Dual-Host Org Sync",
         "status": "Accepted",
         "date": "2026-11-28",
-        "evidenceGrade": "E4 (`seathatflowsinourveins/agy-sota-convergence@f17c33e29e0c6da90ba079739c1df4bec8776eac` [`PUBLIC`, `v3.3.3`, `93` tracked files, canonical manifest `sha256=8067ac52fde5d73298fde78ae30bdda6ef094a7624a3c8fe0cdcd691529e4c7a` (`122,978` B), `18/18` manifest gates, `bash scripts/check.sh` `15/15` PASS (`0` skipped), `49/49` `unittest`, `12/12` bounded ADRs (`ADR-0009` Multi-Runtime Cognitive Stack), fail-closed `HOOKS_JSON_UNREADABLE` fix, external Schema v2 SkillSpector baseline `.agents/templates/skillspector.global-baseline.yaml`, `8/8` global skills incl. MIT `obra/superpowers` `v7.0.2` `requesting-code-review`/`receiving-code-review` passing Ollama Tier-2 `similarity-check` `rc=0` & `gitleaks` `0`], `seathatflowsinourveins/sota-research-convergence@737c23e8bedbf8a9119273bed5a7daa7bae32f12` [`archived_private`, sealed manifest `sha256=961c079ea50f49633e35caf2a9d35f805a23b5171382ab0df474fd2d49973fdb`, `8/12` MADR 4.0 ADRs (`ADR-0006` Trading Research Incentives & Proper Scoring, `ADR-0007` Arbitrage-Free Options Design/Vol Surface/Greeks, `ADR-0008` Cognitive Memory/Hybrid RAG/Code-Graph), `1,197/1,200` `src/` LOC (`+0` LOC delta), `52` `ACTIVE_WINNER`s intact, `223` disjoint Atlas slugs, `bash scripts/check.sh` `13/13` PASS, `363` `pytest` passed / `11/11` Inspect AI probes], sibling hardened labs [`ai-systems-lab@f5cd0b5`, `systems-design-lab@6dbdf0e`, `Personal/studio@bb10c75`], dual-host Mac M5 Max + Noesis RTX 4090 runtime/embedder parity, and `native-agent-stack/.github` `profile/README.md` + `README.md` + `ECOSYSTEM_ORG_MANIFEST.json` `46/46` ADR catalog parity)",
+        "evidenceGrade": "E4 (`seathatflowsinourveins/agy-sota-convergence@41c522ad00ea799d1b904ce4d842651cbd1f2476` [`PUBLIC`, `v3.3.4`, `93` tracked files, canonical manifest `sha256=dae3fbdc5dcbc20b39f201df4e58407095a3192d187b2792f984a9d0081efbc9` (`123,357` B), `18/18` manifest gates, `bash scripts/check.sh` `15/15` RO-sandbox-safe PASS (`0` skipped; temp-staged Zensical Gate 14), `51/51` `unittest`, `12/12` bounded ADRs (`ADR-0009` Multi-Runtime Cognitive Stack), fail-closed `HOOKS_JSON_UNREADABLE` + `Stop` hook exception + Gate `[17]` duplicate `orca.yaml` key rejection fixes, external Schema v2 SkillSpector baseline `.agents/templates/skillspector.global-baseline.yaml`, `8/8` global skills incl. MIT `obra/superpowers` `v7.0.2` `requesting-code-review`/`receiving-code-review` passing Ollama Tier-2 `similarity-check` `rc=0` & `gitleaks` `0`], `seathatflowsinourveins/sota-research-convergence@737c23e8bedbf8a9119273bed5a7daa7bae32f12` [`archived_private`, sealed manifest `sha256=961c079ea50f49633e35caf2a9d35f805a23b5171382ab0df474fd2d49973fdb`, `8/12` MADR 4.0 ADRs (`ADR-0006` Trading Research Incentives & Proper Scoring, `ADR-0007` Arbitrage-Free Options Design/Vol Surface/Greeks, `ADR-0008` Cognitive Memory/Hybrid RAG/Code-Graph), `1,197/1,200` `src/` LOC (`+0` LOC delta), `52` `ACTIVE_WINNER`s intact, `223` disjoint Atlas slugs, `bash scripts/check.sh` `13/13` PASS, `363` `pytest` passed / `11/11` Inspect AI probes], `td-studio@b7d705b9e244c0b144b6b75605ac02434862e0ec` [`local_private`, `22` project-local TD/studio skills, `328 + 179` offline `pytest`, global `codebase-memory-mcp` indexed, Codex sentinel `7fedd4da`, `14` stale merged Orca worktrees pruned, `td-sota-loop` fast-forwarded], sibling hardened labs [`ai-systems-lab@f5cd0b5`, `systems-design-lab@6dbdf0e`, `Personal/studio@bb10c75`, `td-studio@b7d705b`], dual-host Mac M5 Max + Noesis RTX 4090 runtime/embedder parity, and `native-agent-stack/.github` `profile/README.md` + `README.md` + `ECOSYSTEM_ORG_MANIFEST.json` `46/46` ADR catalog parity)",
         "file": "docs/adr/ADR-0046-wave3-multi-runtime-cognitive-stack-trading-incentives-options-design-and-org-sync.md",
         "githubUrls": [
           "https://github.com/DeusData/codebase-memory-mcp",
@@ -1250,9 +1250,9 @@
     "agy-sota-convergence": {
       "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
       "visibility": "public",
-      "version": "3.3.3",
-      "commitSha": "f17c33e29e0c6da90ba079739c1df4bec8776eac",
-      "manifestSha256": "8067ac52fde5d73298fde78ae30bdda6ef094a7624a3c8fe0cdcd691529e4c7a",
+      "version": "3.3.4",
+      "commitSha": "41c522ad00ea799d1b904ce4d842651cbd1f2476",
+      "manifestSha256": "dae3fbdc5dcbc20b39f201df4e58407095a3192d187b2792f984a9d0081efbc9",
       "liveCiRuns": {
         "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/45929156715",
         "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/45929156734"
@@ -1260,6 +1260,8 @@
       "trackedFiles": 93,
       "manifestGates": "18/18",
       "checkScriptGates": "15/15",
+      "checkScriptReadOnlySandboxSafe": true,
+      "unittestCount": 51,
       "upstreamSpdxWinners": "65/65",
       "runtimeMapBijection": "5/5",
       "skillEvaluatorTier1": "4/4 Grade A 100.0/100",
@@ -1272,7 +1274,7 @@
         "idleRulesAgentsMd": false,
         "byteParitySyncedFiles": "8/8"
       },
-      "role": "Public standalone Google Antigravity (AGY 2.0, App 2.36.0 / CLI 1.5.19) SOTA Convergence Architecture v3.3.3, 12 bounded MADR 4.0.0 ADRs (ADR-0009 Multi-Runtime Cognitive Stack), Schema v2 SkillSpector baseline, 49/49 unittest, full-landscape meta-harness convergence guide, 22-file zero-wrapper native AGY Plugin Pack (plugins/agy-sota-practice/), CVE-2026-59726 wildcard bind AST gate & reusable GitHub SOTA practice reference"
+      "role": "Public standalone Google Antigravity (AGY 2.0, App 2.36.0 / CLI 1.5.19) SOTA Convergence Architecture v3.3.4, 12 bounded MADR 4.0.0 ADRs (ADR-0009 Multi-Runtime Cognitive Stack), Schema v2 SkillSpector baseline, 51/51 unittest, 15/15 read-only-sandbox-safe check.sh (temp-staged Zensical Gate 14), fail-closed Stop hook & duplicate orca.yaml key rejection, full-landscape meta-harness convergence guide, 22-file zero-wrapper native AGY Plugin Pack (plugins/agy-sota-practice/), CVE-2026-59726 wildcard bind AST gate & reusable GitHub SOTA practice reference"
     },
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
@@ -1289,10 +1291,21 @@
       "srcLoc": 1197,
       "role": "Archived private on GitHub (retained locally for continuity); 7-plane, 3-track SOTA research convergence framework (8/12 MADR 4.0 ADRs incl. ADR-0006 Trading Incentives, ADR-0007 Options Design/Vol Surface/Greeks, ADR-0008 Cognitive Memory/RAG; 13/13 native check.sh gates, 363 pytest, 1,197/1,200 prod LOC, 52 active winners / 223 disjoint Atlas slugs, Zensical 0.1.4 strict docs, Orca 1.4.280 lifecycle orca.yaml + convergence-lanes.yaml, SHA-pinned CI + harden-runner + zizmor v1.33.1)"
     },
+    "td-studio": {
+      "visibility": "local_private",
+      "commitSha": "b7d705b9e244c0b144b6b75605ac02434862e0ec",
+      "skillsCount": 22,
+      "offlineTests": "328 + 179",
+      "cbmIndexed": true,
+      "codexSentinelAutomationId": "7fedd4da-74c4-4bef-b8a6-f4f8bd110ed6",
+      "staleWorktreesPruned": 14,
+      "role": "Local TouchDesigner 2025.33230 generative studio workspace hardened under Wave 3/4 Track A & residual cleanup (22 project-local TD/studio skills, 328 + 179 offline pytest suites, global codebase-memory-mcp indexed, Codex read-only sentinel 7fedd4da, setup-copied references/s1_corpus/ ignored for clean worktrees, 14 stale merged Orca worktrees pruned, td-sota-loop fast-forwarded)"
+    },
     "siblingHardenedLabs": {
       "ai-systems-lab": "f5cd0b5",
       "systems-design-lab": "6dbdf0e",
-      "Personal/studio": "bb10c75"
+      "Personal/studio": "bb10c75",
+      "td-studio": "b7d705b"
     },
     "tier0-quant": {
       "url": "https://github.com/seathatflowsinourveins/tier0-quant",

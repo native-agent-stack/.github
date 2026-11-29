@@ -2,7 +2,7 @@
 
 **Next-Era Two-Repository Organization: Control Plane (`.github`) + Clean-Room Baseline (`tier0-quant`), Federated With the Live `workspacePracticeEcosystem`.**
 
-Following `ADR-0040`, `ADR-0044`, `ADR-0045`, and `ADR-0046`, all `17` superseded multi-repo repositories are sealed and archived read-only on GitHub alongside the `4` historical archives (`21` archived repos total), preserving `.github` (`public`) and `tier0-quant` (`archived_private` local Next-Era baseline) in `nextEraActiveTier` while registering the active `workspacePracticeEcosystem` (`agy-sota-convergence` `v3.3.3`, `noesis`, `sota-research-convergence` `ADR-0006`–`ADR-0008`, and hardened sibling labs) across portable `Mac M5 Max` and stationary `Noesis` RTX 4090.
+Following `ADR-0040`, `ADR-0044`, `ADR-0045`, and `ADR-0046`, all `17` superseded multi-repo repositories are sealed and archived read-only on GitHub alongside the `4` historical archives (`21` archived repos total), preserving `.github` (`public`) and `tier0-quant` (`archived_private` local Next-Era baseline) in `nextEraActiveTier` while registering the active `workspacePracticeEcosystem` (`agy-sota-convergence` `v3.3.4`, `noesis`, `sota-research-convergence` `ADR-0006`–`ADR-0008`, `td-studio`, and hardened sibling labs) across portable `Mac M5 Max` and stationary `Noesis` RTX 4090.
 
 ---
 
@@ -17,9 +17,10 @@ Following `ADR-0040`, `ADR-0044`, `ADR-0045`, and `ADR-0046`, all `17` supersede
 
 | Role | Repository | Visibility | Sealed State (`2026-11-28`) |
 | :--- | :--- | :--- | :--- |
-| **AGY SOTA Foundation** | [`seathatflowsinourveins/agy-sota-convergence`](https://github.com/seathatflowsinourveins/agy-sota-convergence) | Public | `v3.3.3` (`f17c33e`, `93` tracked files, `12/12` bounded MADR 4.0.0 ADRs incl. `ADR-0009` Multi-Runtime Cognitive Stack, `18/18` manifest gates, `15/15` `scripts/check.sh`, `49/49` `unittest`, zero-wrapper `plugins/agy-sota-practice/`, Schema v2 SkillSpector baseline) |
+| **AGY SOTA Foundation** | [`seathatflowsinourveins/agy-sota-convergence`](https://github.com/seathatflowsinourveins/agy-sota-convergence) | Public | `v3.3.4` (`41c522a`, `93` tracked files, `12/12` bounded MADR 4.0.0 ADRs incl. `ADR-0009` Multi-Runtime Cognitive Stack, `18/18` manifest gates, `15/15` RO-sandbox-safe `scripts/check.sh`, `51/51` `unittest`, zero-wrapper `plugins/agy-sota-practice/`, Schema v2 SkillSpector baseline) |
 | **Active Quant Successor** | [`seathatflowsinourveins/noesis`](https://github.com/seathatflowsinourveins/noesis) | Public | Active public Tier-0 quantitative trading & research successor on GitHub |
 | **Research Convergence** | [`seathatflowsinourveins/sota-research-convergence`](https://github.com/seathatflowsinourveins/sota-research-convergence) | Archived Private | Local research framework (`737c23e`, `7` planes / `52` active winners / `223` disjoint Atlas slugs, `1,197/1,200` `src/` LOC, `8/12` ADRs incl. `ADR-0006` Trading Incentives, `ADR-0007` Arbitrage-Free Options Design, `ADR-0008` Cognitive Memory/RAG, `13/13` checks, `363` `pytest`) |
+| **TouchDesigner Studio** | `td-studio` | Local Private | Local TD `2025.33230` workspace (`b7d705b`, `22` project-local TD/studio skills, `328 + 179` offline `pytest`, global CBM indexed, Codex sentinel `7fedd4da`, `14` stale worktrees pruned) |
 
 ## 3. Archived Legacy Tier (`21` Read-Only Repositories, `actions_enabled=false`)
 

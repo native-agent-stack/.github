@@ -183,10 +183,10 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(agy["url"], "https://github.com/seathatflowsinourveins/agy-sota-convergence")
         self.assertEqual(agy["visibility"], "public")
         self.assertEqual(agy["version"], "3.3.13")
-        self.assertEqual(agy["commitSha"], "a0ffd461bb4636601e7f12537b162111823683f7")
+        self.assertEqual(agy["commitSha"], "957be1c4b59e28cf1737bb2d7ff86fa34e0e3ad9")
         self.assertEqual(
             agy["manifestSha256"],
-            "5d040922ff603f41180d9cf6c06b13af257c888453121a5cc83cf7b397bfcbd4",
+            "d5dabefcfd091d64de01dcf05b5c26890eca231a87fc72faf4de9c195972dde8",
         )
         self.assertIn("sotaConvergenceGates", agy["liveCiRuns"])
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])

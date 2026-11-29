@@ -4,7 +4,6 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -81,13 +80,19 @@ class TestOrgControlPlane(unittest.TestCase):
             "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0", sota_gate_txt
         )
         self.assertIn("python-version: ${{ inputs.python-version }}", sota_gate_txt)
-        self.assertIn('if [ "$CHECKS_RUN" -eq 0 ]', sota_gate_txt)
+        self.assertIn('if [ "$CHECKS_RUN" -lt 4 ]', sota_gate_txt)
+        self.assertIn("Ran [1-9][0-9]* tests? in ", sota_gate_txt)
+        self.assertIn("missing architecture_catalog.py", sota_gate_txt)
+        self.assertIn("missing scripts/merge_gate.py", sota_gate_txt)
 
         maint_txt = (
             ROOT / ".github" / "workflows" / "reusable-sota-lane-maintenance.yml"
         ).read_text(encoding="utf-8")
         self.assertNotIn('echo "Maintaining SOTA lane-kind=${{ inputs.', maint_txt)
-        self.assertIn('if [ "$CHECKS_RUN" -eq 0 ]', maint_txt)
+        self.assertIn('if [ "$CHECKS_RUN" -lt 4 ]', maint_txt)
+        self.assertIn("Ran [1-9][0-9]* tests? in ", maint_txt)
+        self.assertIn("missing architecture_catalog.py", maint_txt)
+        self.assertIn("missing scripts/merge_gate.py", maint_txt)
         self.assertIn("gitleaks git --redact", maint_txt)
         self.assertIn("gitleaks dir --redact", maint_txt)
 
@@ -333,12 +338,32 @@ class TestOrgControlPlane(unittest.TestCase):
             merge_gate._validate_workflow_uses(".github/workflows/test.yml", "uses: ./local\n"), []
         )
 
-        # 2. Non-40-hex shelf_pins must fail AND PINS.md is checked even under GITHUB_ACTIONS=true.
-        with tempfile.TemporaryDirectory() as td:
-            tmp = Path(td)
-            (tmp / "UPSTREAM.md").write_text("# upstream\n", encoding="utf-8")
-            (tmp / "scripts").mkdir()
-            (tmp / "scripts" / "dummy.py").write_text("", encoding="utf-8")
+        # 2. Enforce ADR-0023 shelf parity completely in-memory (Seatbelt RO safe: 0 disk writes).
+        tmp = Path("/virtual-dot-github-test")
+        files: dict[Path, str] = {
+            tmp / "UPSTREAM.md": "# upstream\n",
+            tmp / "scripts" / "dummy.py": "",
+        }
+        orig_is_file = Path.is_file
+        orig_read_text = Path.read_text
+
+        def fake_is_file(self_p: Path) -> bool:
+            if self_p in files:
+                return True
+            if self_p.is_relative_to(tmp) or self_p.is_relative_to(Path("/virtual-empty-home")):
+                return False
+            return orig_is_file(self_p)
+
+        def fake_read_text(self_p: Path, *args: object, **kwargs: object) -> str:
+            if self_p in files:
+                return files[self_p]
+            return orig_read_text(self_p, *args, **kwargs)  # type: ignore[arg-type]
+
+        with (
+            mock.patch.object(Path, "is_file", fake_is_file),
+            mock.patch.object(Path, "read_text", fake_read_text),
+            mock.patch.dict(os.environ, {"HOME": "/virtual-empty-home"}, clear=False),
+        ):
             bad_pins = "\n".join(
                 [
                     "[areas]",
@@ -348,11 +373,11 @@ class TestOrgControlPlane(unittest.TestCase):
                     '"badpkg" = "v1.2.3"',
                 ]
             )
-            (tmp / "upstream-map.toml").write_text(bad_pins, encoding="utf-8")
+            files[tmp / "upstream-map.toml"] = bad_pins
             pin_errs = merge_gate._verify_adr0023_hard_upstream_rule(tmp)
             self.assertTrue(any("non-40-hex SHA" in e for e in pin_errs))
 
-            # Valid 18 hex pins must still check PINS.md even when GITHUB_ACTIONS=true!
+            # Missing UPSTREAM.md parity & unavailable PINS.md must fail closed even without REQUIRE_UPSTREAM_PINS=1.
             valid_shas = [f"{i:040x}" for i in range(1, 19)]
             good_pins = "\n".join(
                 [
@@ -362,12 +387,36 @@ class TestOrgControlPlane(unittest.TestCase):
                     *[f'"pkg{i}" = "{sha}"' for i, sha in enumerate(valid_shas, start=1)],
                 ]
             )
-            (tmp / "upstream-map.toml").write_text(good_pins, encoding="utf-8")
+            files[tmp / "upstream-map.toml"] = good_pins
+            unverified_errs = merge_gate._verify_adr0023_hard_upstream_rule(tmp)
+            self.assertEqual(len(unverified_errs), 18)
+            self.assertTrue(all("missing from UPSTREAM.md" in e for e in unverified_errs))
+
+            # Swapped/unpaired name and SHA in PINS.md must fail closed even if both strings appear separately.
+            unpaired_pins_md = tmp / "PINS_UNPAIRED.md"
+            files[unpaired_pins_md] = "\n".join(
+                [
+                    *[f"pkg{i}" for i in range(1, 19)],
+                    *valid_shas,
+                ]
+            )
+            unpaired_errs = merge_gate._verify_adr0023_hard_upstream_rule(
+                tmp, pins_file=unpaired_pins_md
+            )
+            self.assertEqual(len(unpaired_errs), 18)
+
+            # Valid 18 hex pins must still check PINS.md even when GITHUB_ACTIONS=true!
             empty_pins_md = tmp / "PINS.md"
-            empty_pins_md.write_text("# empty\n", encoding="utf-8")
+            files[empty_pins_md] = "# empty\n"
             with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
                 ci_errs = merge_gate._verify_adr0023_hard_upstream_rule(tmp, pins_file=empty_pins_md)
             self.assertEqual(len(ci_errs), 18)
+
+            # Matching UPSTREAM.md rows verify all 18 shelf pins cleanly even without host PINS.md.
+            files[tmp / "UPSTREAM.md"] = "\n".join(
+                [f"| `pkg{i}` | `{sha}` | MIT | https://example.invalid | 2026-11-29 | pin | upstream |" for i, sha in enumerate(valid_shas, start=1)]
+            )
+            self.assertEqual(merge_gate._verify_adr0023_hard_upstream_rule(tmp), [])
 
 
 if __name__ == "__main__":

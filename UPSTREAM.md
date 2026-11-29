@@ -16,3 +16,20 @@
 | `openbb-workspace-backend` | `a6293707576e16edda8305adda95b07b6a4b968b` | MIT | https://github.com/openbq-org/backends-for-openbb | 2026-11-21 | Upstream-first OpenBB Workspace custom FastAPI backend (`:6900`) | upstream |
 | `zensical` | `v0.1.4` | MIT | https://github.com/zensical/zensical | 2026-11-28 | Rust-core MADR 4.0 ADR & architecture docs portal (`:8010`) | upstream |
 | `cpython-stdlib` | Python `3.12+` | PSF-2.0 | https://github.com/python/cpython | 2026-11-21 | Fail-closed `merge_gate.py`, MADR 4.0 `architecture_catalog.py` & `unittest` control-plane checks | upstream |
+| `alpaca-py` | `c42add7c0a7026e2ead3ed64e76f4def2b99fda4` | Apache-2.0 | https://github.com/alpacahq/alpaca-py | 2026-11-21 | ADR-0023 shelf pin (`v0.45.0`) | upstream |
+| `alpaca-mcp-server` | `63cc4278d87b31f3ed4efcfaa55624095c6d7be8` | MIT | https://github.com/alpacahq/alpaca-mcp-server | 2026-11-21 | ADR-0023 shelf pin (`v2.4.1`, gated post-proof) | upstream |
+| `nautilus_trader` | `da6b57aefdd62b44f675e434ffcfefca7f4025dd` | LGPL-3.0-or-later | https://github.com/nautechsystems/nautilus_trader | 2026-11-21 | ADR-0023 shelf pin (`v2.0.0rc9`, sole `Sim == Paper == Live` engine) | upstream |
+| `nautilus-alpaca` | `59685d56631b981018a189b5ced1a7000a50bfbd` | Apache-2.0 | https://github.com/gmatrunich/nautilus-alpaca | 2026-11-21 | ADR-0023 shelf pin (reference-only adapter) | upstream |
+| `polars` | `7f902bd3ffd27ff82d14278a09a295ff2f7aed92` | MIT | https://github.com/pola-rs/polars | 2026-11-21 | ADR-0023 shelf pin (`py-2.1.0`) | upstream |
+| `duckdb` | `d54cbbe3df17e8e5ce68312f483b4155836112aa` | MIT | https://github.com/duckdb/duckdb | 2026-11-21 | ADR-0023 shelf pin (`v2.0.0`) | upstream |
+| `edgartools` | `574c2bd15f6c629bceef03b6550ea8ac8abf3473` | MIT | https://github.com/dgunning/edgartools | 2026-11-21 | ADR-0023 shelf pin (`v6.2.0`) | upstream |
+| `ml4t-diagnostic` | `19e76072e64a18c9ba56130e4a7bcc0bc871f57e` | MIT | https://github.com/ml4t/diagnostic | 2026-11-21 | ADR-0023 shelf pin (`v0.2.0`) | upstream |
+| `hftbacktest` | `5f3ec40b2afb764e0fea112f941ed85523ef4e88` | MIT | https://github.com/nkaz001/hftbacktest | 2026-11-21 | ADR-0023 shelf pin (Rust `RiskAdverseQueueModel`) | upstream |
+| `ib_async` | `ab629f34c1823ea4c1542f32f07377208a86bdfd` | BSD-3-Clause | https://github.com/ib-api-reloaded/ib_async | 2026-11-21 | ADR-0023 shelf pin (`v2.1.0`, reference-only) | upstream |
+| `perspective` | `0264ec13cd28ef4a2a136c8ef021c3c112bc8990` | Apache-2.0 | https://github.com/perspective-dev/perspective | 2026-11-21 | ADR-0023 shelf pin (`v5.9.2`, post-proof gated) | upstream |
+| `lightweight-charts` | `c29c51e1e5bc61981da5832c97797cb8283d120f` | Apache-2.0 | https://github.com/tradingview/lightweight-charts | 2026-11-21 | ADR-0023 shelf pin (post-proof gated) | upstream |
+| `quantstats` | `d1a214fb906e76f974f45cdccf923b601c67a756` | Apache-2.0 | https://github.com/ranaroussi/quantstats | 2026-11-21 | ADR-0023 shelf pin | upstream |
+| `vectorbt` | `a52a984b631624bb9daf41cb19f532fe559cf0ef` | Apache-2.0 | https://github.com/polakowo/vectorbt | 2026-11-21 | ADR-0023 shelf pin (`v1.2.0`, reference-only) | upstream |
+| `pandera` | `02b375ab43f39f8c5c5108695c1791fa04f99a26` | MIT | https://github.com/unionai-oss/pandera | 2026-11-21 | ADR-0023 shelf pin (`v0.35.0`) | upstream |
+| `exchange_calendars` | `dbe38b1f6887434bbdd1a7d2df6ff8f1742a048a` | Apache-2.0 | https://github.com/gerrymanoim/exchange_calendars | 2026-11-21 | ADR-0023 shelf pin (`4.13.2`) | upstream |
+| `statsmodels` | `278ff9950636cdd4939b4055e339a8e681d79cab` | BSD-3-Clause | https://github.com/statsmodels/statsmodels | 2026-11-21 | ADR-0023 shelf pin (`v0.15.0`) | upstream |

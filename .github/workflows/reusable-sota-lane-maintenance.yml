@@ -33,28 +33,48 @@ jobs:
           set -euo pipefail
           echo "Maintaining SOTA lane-kind=${LANE_KIND}"
           CHECKS_RUN=0
-          if [ -f UPSTREAM.md ]; then
-            grep -q "https://github.com/" UPSTREAM.md
-            CHECKS_RUN=$((CHECKS_RUN + 1))
+          if [ ! -f UPSTREAM.md ]; then
+            echo "FAIL: missing UPSTREAM.md (fail-closed)." >&2
+            exit 1
           fi
+          grep -q "https://github.com/" UPSTREAM.md
+          CHECKS_RUN=$((CHECKS_RUN + 1))
+          CATALOG_RAN=0
           if [ -f scripts/architecture_catalog.py ]; then
             python3 scripts/architecture_catalog.py --check
-            CHECKS_RUN=$((CHECKS_RUN + 1))
+            CATALOG_RAN=1
           fi
           if [ -f tools/architecture_catalog.py ]; then
             python3 tools/architecture_catalog.py --check
-            CHECKS_RUN=$((CHECKS_RUN + 1))
+            CATALOG_RAN=1
           fi
-          if [ -f scripts/merge_gate.py ]; then
-            python3 scripts/merge_gate.py
-            CHECKS_RUN=$((CHECKS_RUN + 1))
+          if [ "$CATALOG_RAN" -eq 0 ]; then
+            echo "FAIL: missing architecture_catalog.py (fail-closed)." >&2
+            exit 1
           fi
-          if [ -d tests ]; then
-            python3 -m unittest discover -s tests -v
-            CHECKS_RUN=$((CHECKS_RUN + 1))
+          CHECKS_RUN=$((CHECKS_RUN + 1))
+          if [ ! -f scripts/merge_gate.py ]; then
+            echo "FAIL: missing scripts/merge_gate.py (fail-closed)." >&2
+            exit 1
           fi
-          if [ "$CHECKS_RUN" -eq 0 ]; then
-            echo "FAIL: reusable-sota-lane-maintenance executed 0 governance checks (fail-closed)." >&2
+          python3 scripts/merge_gate.py
+          CHECKS_RUN=$((CHECKS_RUN + 1))
+          if [ ! -d tests ]; then
+            echo "FAIL: missing tests/ directory (fail-closed)." >&2
+            exit 1
+          fi
+          TEST_OUT="$(python3 -m unittest discover -s tests -v 2>&1)" || {
+            printf '%s\n' "$TEST_OUT"
+            exit 1
+          }
+          printf '%s\n' "$TEST_OUT"
+          if ! printf '%s\n' "$TEST_OUT" | grep -Eq '^Ran [1-9][0-9]* tests? in '; then
+            echo "FAIL: unittest discovered 0 tests in tests/ (fail-closed)." >&2
+            exit 1
+          fi
+          CHECKS_RUN=$((CHECKS_RUN + 1))
+          if [ "$CHECKS_RUN" -lt 4 ]; then
+            echo "FAIL: reusable-sota-lane-maintenance executed ${CHECKS_RUN}/4 required governance checks (fail-closed)." >&2
             exit 1
           fi
           echo "PASS: reusable-sota-lane-maintenance executed ${CHECKS_RUN} governance check(s)."

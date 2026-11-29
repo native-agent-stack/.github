@@ -110,10 +110,18 @@ def _verify_orca_and_gemini(root: Path = ROOT) -> list[str]:
     return errors
 
 
+def _has_paired_pin_entry(text: str, name: str, sha: str) -> bool:
+    """Return True iff text pairs exact pin name and exact 40-hex SHA on the same line."""
+    pattern = re.compile(
+        rf"(?m)^(?=.*(?<![A-Za-z0-9_.-]){re.escape(name)}(?![A-Za-z0-9_.-]))(?=.*\b{re.escape(sha)}\b).*$"
+    )
+    return pattern.search(text) is not None
+
+
 def _verify_adr0023_hard_upstream_rule(
     root: Path = ROOT, pins_file: Path | None = None
 ) -> list[str]:
-    """Enforce ADR-0023 upstream-map, >=18 strict 40-hex shelf pins & PINS.md parity (never skipped in CI)."""
+    """Enforce ADR-0023 upstream-map, >=18 strict 40-hex shelf pins & UPSTREAM.md/PINS.md parity."""
     errors: list[str] = []
     upstream_md = root / "UPSTREAM.md"
     upstream_text = ""
@@ -167,9 +175,15 @@ def _verify_adr0023_hard_upstream_rule(
         for name, sha in pins.items():
             row_re = re.compile(rf"^\|\s*`{re.escape(name)}`\s*\|\s*`([^`]+)`", re.MULTILINE)
             m = row_re.search(upstream_text)
-            if m and HEX40_RE.fullmatch(m.group(1).strip()) and m.group(1).strip() != sha:
+            if m:
+                up_ref = m.group(1).strip()
+                if not HEX40_RE.fullmatch(up_ref) or up_ref != sha:
+                    errors.append(
+                        f"ADR-0023: UPSTREAM.md pin for {name} ({up_ref}) != upstream-map.toml ({sha})"
+                    )
+            elif pins_file is None:
                 errors.append(
-                    f"ADR-0023: UPSTREAM.md pin for {name} ({m.group(1)}) != upstream-map.toml ({sha})"
+                    f"ADR-0023: shelf pin {name}@{sha[:12]} missing from UPSTREAM.md"
                 )
 
     if pins:
@@ -187,8 +201,10 @@ def _verify_adr0023_hard_upstream_rule(
         if pins_md.is_file():
             pins_text = pins_md.read_text(encoding="utf-8")
             for name, sha in pins.items():
-                if name not in pins_text or sha not in pins_text:
-                    errors.append(f"ADR-0023: shelf pin {name}@{sha[:12]} missing from PINS.md")
+                if not _has_paired_pin_entry(pins_text, name, sha):
+                    errors.append(
+                        f"ADR-0023: shelf pin {name}@{sha[:12]} missing paired entry in PINS.md"
+                    )
         elif explicit:
             errors.append(f"ADR-0023: required PINS.md file not found: {pins_md}")
     return errors

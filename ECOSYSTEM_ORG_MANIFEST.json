@@ -1362,7 +1362,7 @@
       "invariantTestsCount": 14,
       "checkScriptReadOnlySandboxSafe": true,
       "codexAuditRunId": "14e272f7-27e0-4ce9-9f71-a1b4d37de079",
-      "role": "Archived private on GitHub (synced 0/0 at 3f4f7fb3, actionsEnabled=false per ADR-0001 private-repo billing boundary, 0 open PRs; superseded by public noesis-atelier/compounding-research @ 45f2b54f PR #1-#4 ADR-0009/ADR-0010 w/ --no-token loopback marimo dashboards, mise.toml, justfile, 6/6 stdio MCP parity, [ALL 13 GATES PASSED] 412 passed, 6 skipped, CI 46333963891/46333964273 and noesis-atelier/.github @ 7bc1bda4); 7-plane 3-track SOTA research convergence framework passing [ALL 13 GATES PASSED] (395 passed, 2 skipped, 0 deselected), Track A aligned to active noesis, retiring-model + wildcard-bind AST rules added, 8/12 MADR 4.0 ADRs, 1,197/1,200 prod LOC, uv.lock=328 == sbom=328 (0 blocking CVEs), zizmor --persona=pedantic rc=0, gitleaks 0 leaks",
+      "role": "Archived private on GitHub (synced 0/0 at 3f4f7fb3, actionsEnabled=false per ADR-0001 private-repo billing boundary, 0 open PRs; superseded by public noesis-atelier/compounding-research @ 45f2b54f PR #1-#4 ADR-0009/ADR-0010 w/ --no-token loopback marimo dashboards, mise.toml, justfile, 6/6 stdio MCP parity, [ALL 13 GATES PASSED] 412 passed, 6 skipped, CI 46333963891/46333964273 and noesis-atelier/.github @ 05156336); 7-plane 3-track SOTA research convergence framework passing [ALL 13 GATES PASSED] (395 passed, 2 skipped, 0 deselected), Track A aligned to active noesis, retiring-model + wildcard-bind AST rules added, 8/12 MADR 4.0 ADRs, 1,197/1,200 prod LOC, uv.lock=328 == sbom=328 (0 blocking CVEs), zizmor --persona=pedantic rc=0, gitleaks 0 leaks",
       "actionsEnabled": false
     },
     "td-studio": {

@@ -183,14 +183,14 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(agy["url"], "https://github.com/seathatflowsinourveins/agy-sota-convergence")
         self.assertEqual(agy["visibility"], "public")
         self.assertEqual(agy["version"], "3.3.13")
-        self.assertEqual(agy["commitSha"], "76df7601b46645365e2ed4fc0a01e40cd0506cf0")
+        self.assertEqual(agy["commitSha"], "9e8443351c23cbd314e8b72c14a0ef7d486aa725")
         self.assertEqual(
             agy["manifestSha256"],
-            "5ab9ddec1335a0b85870154c3b87b17304b98ace7732bf18c68d3fb7b83329e5",
+            "2696188d54671d60db430d7509a2b008334c7148779c909a742adc0a34165c85",
         )
-        self.assertIn("46333286428", agy["liveCiRuns"]["sotaConvergenceGates"])
+        self.assertIn("46343499539", agy["liveCiRuns"]["sotaConvergenceGates"])
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])
-        self.assertEqual(agy["wave24Sentinels"]["commitSha"], "76df7601b46645365e2ed4fc0a01e40cd0506cf0")
+        self.assertEqual(agy["wave24Sentinels"]["commitSha"], "9e8443351c23cbd314e8b72c14a0ef7d486aa725")
         self.assertEqual(agy["wave24Sentinels"]["dirty"], 0)
         self.assertEqual(agy["wave24Sentinels"]["noesisTerminals"], 4)
         self.assertEqual(agy["wave24Sentinels"]["orphanedCount"], 0)
@@ -215,24 +215,24 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(wpe["noesis"]["visibility"], "public")
         mac = wpe["mac-sota-ecosystem"]
         self.assertEqual(mac["visibility"], "public")
-        self.assertEqual(mac["commitSha"], "809855d64f48114be3d58eff1c963a07bb6ee146")
-        self.assertIn("46333345145", mac["liveCiRuns"]["ci"])
+        self.assertEqual(mac["commitSha"], "b111e191e0cfc728552b98e361fbb437e0114561")
+        self.assertIn("46343114809", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
-        self.assertEqual(wpe["noesis"]["commitSha"], "926b0a03d5eb7ac75dbfcb5825dca6421176ca48")
+        self.assertEqual(wpe["noesis"]["commitSha"], "abc4f2aa473007e842be6005d862f5c83b525529")
         self.assertEqual(
             wpe["noesis"]["riskPySha256"],
             "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
         )
-        self.assertIn("46336492721", wpe["noesis"]["liveCiRuns"]["pushOnMain"])
-        self.assertIn("46336493106", wpe["noesis"]["liveCiRuns"]["tier0SotaSecurity"])
+        self.assertIn("46345064386", wpe["noesis"]["liveCiRuns"]["pushOnMain"])
+        self.assertIn("46345064324", wpe["noesis"]["liveCiRuns"]["tier0SotaSecurity"])
         cr = wpe["compounding-research"]
         self.assertEqual(cr["visibility"], "public")
-        self.assertEqual(cr["commitSha"], "45f2b54f553ff73ce5fea651d7715aa711a01b73")
+        self.assertEqual(cr["commitSha"], "d35605e80e7621aef78006c765e4cc5e12c3f651")
         self.assertEqual(cr["adrCount"], 10)
         self.assertEqual(cr["checkScriptGates"], "13/13")
         self.assertEqual(cr["pytestSummary"], "412 passed, 6 skipped, 0 deselected")
-        self.assertIn("46333963891", cr["liveCiRuns"]["convergenceGovernanceCi"])
-        self.assertIn("46333964273", cr["liveCiRuns"]["tier0CrossOrgSecurityGate"])
+        self.assertIn("46340949148", cr["liveCiRuns"]["convergenceGovernanceCi"])
+        self.assertIn("46340949514", cr["liveCiRuns"]["tier0CrossOrgSecurityGate"])
         wj = wpe["waveJNoesisAtelierSeal"]
         self.assertEqual(wj["controlPlane"]["commitSha"], "8fb6c63247c192c930d06ab4c4396f568fd20b52")
         for sha in [
@@ -245,7 +245,7 @@ class TestOrgControlPlane(unittest.TestCase):
         src = wpe["sota-research-convergence"]
         self.assertEqual(src["visibility"], "archived_private")
         self.assertEqual(src["commitSha"], "3f4f7fb3ef8e40eb654991a1269d9a17c85e6e5f")
-        self.assertIn("45f2b54f", src["role"])
+        self.assertIn("d35605e8", src["role"])
         self.assertEqual(
             src["manifestSha256"],
             "844bf8f2d33954387f2fb35994dee6061d534a3806a1d077577cae6eb912c3a0",
@@ -260,11 +260,11 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(src["codexAuditRunId"], "14e272f7-27e0-4ce9-9f71-a1b4d37de079")
         td = wpe["td-studio"]
         self.assertEqual(td["visibility"], "local_private")
-        self.assertEqual(td["commitSha"], "94b12d1d24257a03199bc35c77cbe947807eb4f6")
+        self.assertEqual(td["commitSha"], "ee1a17a2f0a4b904b4a77557413457007bf3151c")
         self.assertEqual(td["wipCheckpointSha"], "81221cd8a9a09f2472e75a35297bc9955a139738")
         self.assertEqual(td["skillsCount"], 23)
         self.assertEqual(td["offlineTests"], "409 + 179")
-        self.assertEqual(td["cleanWorktreePytestPassed"], 389)
+        self.assertEqual(td["cleanWorktreePytestPassed"], 394)
         self.assertTrue(td["cbmIndexed"])
         self.assertEqual(td["cbmNodes"], 8883)
         self.assertEqual(td["cbmEdges"], 25489)

@@ -16,7 +16,14 @@ CATALOG_PATH = ADR_DIR / "CATALOG.md"
 MANIFEST_PATH = REPO_ROOT / "ECOSYSTEM_ORG_MANIFEST.json"
 REVISIT_DAYS = 45
 
-REQUIRED_META = ("Status", "Date", "Layer", "Evidence Grade", "GitHub Evidence", "Revisit Trigger")
+REQUIRED_META = (
+    "Status",
+    "Date",
+    "Layer",
+    "Evidence Grade",
+    "GitHub Evidence",
+    "Revisit Trigger",
+)
 REQUIRED_SECTIONS = (
     "## Context and Problem Statement",
     "## Decision Outcome",
@@ -34,7 +41,11 @@ def parse_adr(path: pathlib.Path) -> dict[str, Any]:
     adr_id = m_title.group(1)
     if not path.name.startswith(f"{adr_id}-"):
         raise ValueError(f"{path.name}: ID mismatch '{adr_id}'")
-    meta: dict[str, Any] = {"id": adr_id, "title": m_title.group(2).strip(), "file": path.name}
+    meta: dict[str, Any] = {
+        "id": adr_id,
+        "title": m_title.group(2).strip(),
+        "file": path.name,
+    }
     for key in REQUIRED_META:
         m = re.search(rf"^-\s+\*\*{re.escape(key)}:\*\*\s+(.+)$", text, re.MULTILINE)
         if not m:
@@ -77,7 +88,9 @@ def render_catalog(rows: list[dict[str, Any]]) -> str:
         "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     for r in rows:
-        gh_links = ", ".join(f"[{u.split('github.com/', 1)[1]}]({u})" for u in r["githubUrls"][:3])
+        gh_links = ", ".join(
+            f"[{u.split('github.com/', 1)[1]}]({u})" for u in r["githubUrls"][:3]
+        )
         lines.append(
             f"| [{r['id']}]({r['file']}) | {r['Layer']} | {r['title']} | {r['Status']} | {r['Date']} | "
             f"{r['Evidence Grade']} | {gh_links} | {r['Revisit Trigger']} |"
@@ -118,12 +131,17 @@ def main() -> int:
     rendered = render_catalog(rows)
     block = build_manifest_adr_block(rows)
     if args.check:
-        if not CATALOG_PATH.is_file() or CATALOG_PATH.read_text(encoding="utf-8") != rendered:
+        if (
+            not CATALOG_PATH.is_file()
+            or CATALOG_PATH.read_text(encoding="utf-8") != rendered
+        ):
             raise SystemExit("CATALOG.md drift detected")
         m = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         if m.get("adrGovernance") != block:
             raise SystemExit("ECOSYSTEM_ORG_MANIFEST.json adrGovernance drift detected")
-        print(f"PASS: {len(rows)} GitHub-evidenced MADR 4.0 ADRs & manifest verified (0 drift).")
+        print(
+            f"PASS: {len(rows)} GitHub-evidenced MADR 4.0 ADRs & manifest verified (0 drift)."
+        )
         return 0
     CATALOG_PATH.write_bytes(rendered.encode("utf-8"))
     if args.sync_manifest and MANIFEST_PATH.is_file():

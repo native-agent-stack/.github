@@ -9,7 +9,7 @@
 
 ## Context and Problem Statement
 
-With Dual Native TradingView Desktop Alpaca coexistence verified under `--dual-desktop-coexist`, stationary `Noesis` (`100.110.115.22`, `3864x2100` 4K main display) serves as the owner's primary `TradingView.exe` workstation display most of the time. Organization-wide tracking and convergence needed `sota-mover-ranker @ fd572c09fee58366b61ab720e3be59bf32daad7b` (`ADR-0020`), `sota-dynamic-trail-c @ 56121965ef8f8db8f3150294dc4df658ac2ac386` (`ADR-0017`), and `native-agent-stack @ ab1ce3bbd4f8256fb878f2922f6134b3bce8f4f4` (`ADR-0020`) locked at `schemaVersion = "3.9.4"`.
+With Dual Native TradingView Desktop Alpaca coexistence verified under `--dual-desktop-coexist`, stationary `Noesis` (`<NOESIS_TAILSCALE_IP>`, `3864x2100` 4K main display) serves as the owner's primary `TradingView.exe` workstation display most of the time. Organization-wide tracking and convergence needed `sota-mover-ranker @ fd572c09fee58366b61ab720e3be59bf32daad7b` (`ADR-0020`), `sota-dynamic-trail-c @ 56121965ef8f8db8f3150294dc4df658ac2ac386` (`ADR-0017`), and `native-agent-stack @ ab1ce3bbd4f8256fb878f2922f6134b3bce8f4f4` (`ADR-0020`) locked at `schemaVersion = "3.9.4"`.
 
 ## Decision Outcome
 

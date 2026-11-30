@@ -22,7 +22,7 @@ Following `ADR-0041` (`tier0-quant@523f0e11`, `ADR-0008`), six converged milesto
 2. **Preserve All `21` Immutable Archived Legacy Repository SHAs Untouched:**
    - Retain every distinct final commit hash under `repositories.archivedLegacyTier` (`fadebba0...` through `d3eec673...`), enforced continuously by `tests/test_org_manifest.py::test_archived_repos_retain_distinct_immutable_shas`.
 3. **Maintain Dual-Machine Parity (`Noesis` <-> `Mac M5 Max`) & Single Active Broker Host Boundary:**
-   - Synchronize both `tier0-quant` and `.github` at identical `origin/main` SHAs across `Noesis` (Win32 + `Z:` + `Noesis-SOTA` WSL2 + `10/10` Docker + `13/13` portals) and `Mac M5 Max` (`100.93.211.101`, `6/6` portals, `MAC_BROKER_PORTS = 0`), with `paper_live_deployed == False` until all 6 falsification gates pass independently on all legs.
+   - Synchronize both `tier0-quant` and `.github` at identical `origin/main` SHAs across `Noesis` (Win32 + `Z:` + `Noesis-SOTA` WSL2 + `10/10` Docker + `13/13` portals) and `Mac M5 Max` (`<MAC_TAILSCALE_IP>`, `6/6` portals, `MAC_BROKER_PORTS = 0`), with `paper_live_deployed == False` until all 6 falsification gates pass independently on all legs.
 
 ## Alternatives Considered
 

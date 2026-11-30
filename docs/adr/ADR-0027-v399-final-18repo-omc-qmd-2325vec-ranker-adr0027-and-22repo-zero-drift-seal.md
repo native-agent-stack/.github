@@ -9,7 +9,7 @@
 
 ## Context and Problem Statement
 
-Sealing the complete `18/18` active-repository `v3.9.9` post-restart co-op wave across all peers (`5d873241`, `f2693e3b`, `ad7807ca`, `6fd8451c`, `7ebd8356`, `36628699`, `cc-lead`, `noesis-agy`, and `acf160e4`) and all `3` workstation surfaces (`Mac M5 Max`, `Stationary Noesis` `100.110.115.22`, and `* Noesis-Carbon` `ext4`).
+Sealing the complete `18/18` active-repository `v3.9.9` post-restart co-op wave across all peers (`5d873241`, `f2693e3b`, `ad7807ca`, `6fd8451c`, `7ebd8356`, `36628699`, `cc-lead`, `noesis-agy`, and `acf160e4`) and all `3` workstation surfaces (`Mac M5 Max`, `Stationary Noesis` `<NOESIS_TAILSCALE_IP>`, and `* Noesis-Carbon` `ext4`).
 
 ## Decision Outcome
 

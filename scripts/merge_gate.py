@@ -24,6 +24,16 @@ TRIPWIRE_PATTERNS = (
     ("Linux Home Path", re.compile(r"(?<![A-Za-z0-9_*])/home/[A-Za-z0-9._-]+/")),
     ("Windows Home Path", re.compile(r"[A-Za-z]:[/\\]Users[/\\][A-Za-z0-9._-]+[/\\]")),
     ("Unescaped Single-Brace GH Expression", re.compile(r"\$\{\s*github\.")),
+    (
+        "Private Tailscale IP",
+        re.compile(
+            r"\b100\.(?:6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.\d{1,3}\.\d{1,3}\b"
+        ),
+    ),
+    (
+        "Private Tailscale Hostname",
+        re.compile(r"\b[A-Za-z0-9-]+\.ts\.net\b", re.IGNORECASE),
+    ),
 )
 ACTIVE_BROKER_ENDPOINT_RE = re.compile(
     r"(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1?\]|https?://[^\s/\"']+):(?:4001|7496|8796|8798)\b"
@@ -63,7 +73,9 @@ HARDEN_RUNNER_USES_RE = re.compile(r"^step-security/harden-runner@[0-9a-f]{40}$"
 def _is_doc_or_manifest(rel: str) -> bool:
     """Return True for ADRs, manifests, and governance docs where prohibition statements live."""
     norm = rel.replace("\\", "/")
-    return norm in DOC_OR_MANIFEST_FILES or (norm.startswith("docs/") and norm.endswith(".md"))
+    return norm in DOC_OR_MANIFEST_FILES or (
+        norm.startswith("docs/") and norm.endswith(".md")
+    )
 
 
 def _check_forbidden_broker_ports(rel: str, txt: str) -> list[str]:
@@ -133,7 +145,9 @@ def _strip_yaml_comment(raw: str) -> str:
 
 def _unquote_yaml_key(raw: str) -> str:
     s = raw.strip()
-    if len(s) >= 2 and ((s[0] == '"' and s[-1] == '"') or (s[0] == "'" and s[-1] == "'")):
+    if len(s) >= 2 and (
+        (s[0] == '"' and s[-1] == '"') or (s[0] == "'" and s[-1] == "'")
+    ):
         return s[1:-1]
     return s
 
@@ -224,9 +238,15 @@ def _parse_yaml_scalar_or_flow(expr: str) -> object:
         return out
     if len(s) >= 2 and s[0] == "[" and s[-1] == "]":
         inner = s[1:-1].strip()
-        return [_parse_yaml_scalar_or_flow(item) for item in _split_flow_top_level(inner)] if inner else []
+        return (
+            [_parse_yaml_scalar_or_flow(item) for item in _split_flow_top_level(inner)]
+            if inner
+            else []
+        )
     if len(s) >= 2 and s[0] == '"' and s[-1] == '"':
-        return bytes(s[1:-1], "utf-8").decode("unicode_escape") if "\\" in s else s[1:-1]
+        return (
+            bytes(s[1:-1], "utf-8").decode("unicode_escape") if "\\" in s else s[1:-1]
+        )
     if len(s) >= 2 and s[0] == "'" and s[-1] == "'":
         return s[1:-1].replace("''", "'")
     low = s.lower()
@@ -243,7 +263,9 @@ def _parse_yaml_scalar_or_flow(expr: str) -> object:
     return s
 
 
-def _consume_block_scalar(lines: list[str], start_idx: int, owner_indent: int, header: str) -> tuple[str, int]:
+def _consume_block_scalar(
+    lines: list[str], start_idx: int, owner_indent: int, header: str
+) -> tuple[str, int]:
     collected: list[tuple[int, str]] = []
     idx = start_idx
     min_indent: int | None = None
@@ -262,10 +284,16 @@ def _consume_block_scalar(lines: list[str], start_idx: int, owner_indent: int, h
         idx += 1
     if not collected or min_indent is None:
         return "", idx
-    body_lines = [line[min_indent:] if len(line) >= min_indent else "" for _, line in collected]
+    body_lines = [
+        line[min_indent:] if len(line) >= min_indent else "" for _, line in collected
+    ]
     while body_lines and not body_lines[-1]:
         body_lines.pop()
-    joined = " ".join(ln.strip() for ln in body_lines) if header.startswith(">") else "\n".join(body_lines)
+    joined = (
+        " ".join(ln.strip() for ln in body_lines)
+        if header.startswith(">")
+        else "\n".join(body_lines)
+    )
     return joined, idx
 
 
@@ -287,7 +315,9 @@ def _parse_yaml_doc(text: str) -> object:
             return idx, indent, stripped
         return None
 
-    def parse_block(idx: int, min_indent: int, path: str = "top-level") -> tuple[object, int]:
+    def parse_block(
+        idx: int, min_indent: int, path: str = "top-level"
+    ) -> tuple[object, int]:
         tok = next_token(idx)
         if tok is None or tok[1] < min_indent:
             return None, idx
@@ -314,15 +344,24 @@ def _parse_yaml_doc(text: str) -> object:
             if pair is not None and not rest.startswith(("{", "[")):
                 first_k, first_v = pair
                 after_dash = raw_lines[cur_idx][base_indent + 1 :]
-                item_indent = base_indent + 1 + (len(after_dash) - len(after_dash.lstrip(" ")))
+                item_indent = (
+                    base_indent + 1 + (len(after_dash) - len(after_dash.lstrip(" ")))
+                )
                 item_map: dict[str, object] = {}
                 next_idx = cur_idx + 1
                 if re.fullmatch(r"[|>][+-]?\d*", first_v):
-                    item_map[first_k], next_idx = _consume_block_scalar(raw_lines, next_idx, item_indent, first_v)
+                    item_map[first_k], next_idx = _consume_block_scalar(
+                        raw_lines, next_idx, item_indent, first_v
+                    )
                 elif first_v == "":
                     ntok = next_token(next_idx)
-                    if ntok and (ntok[1] > item_indent or (ntok[1] >= item_indent and ntok[2].startswith("- "))):
-                        item_map[first_k], next_idx = parse_block(next_idx, ntok[1], first_k)
+                    if ntok and (
+                        ntok[1] > item_indent
+                        or (ntok[1] >= item_indent and ntok[2].startswith("- "))
+                    ):
+                        item_map[first_k], next_idx = parse_block(
+                            next_idx, ntok[1], first_k
+                        )
                     else:
                         item_map[first_k] = None
                 else:
@@ -353,12 +392,18 @@ def _parse_yaml_doc(text: str) -> object:
                 raise _YamlDuplicateKeyError(k, path)
             next_idx = cur_idx + 1
             if re.fullmatch(r"[|>][+-]?\d*", v):
-                mapping[k], idx = _consume_block_scalar(raw_lines, next_idx, base_indent, v)
+                mapping[k], idx = _consume_block_scalar(
+                    raw_lines, next_idx, base_indent, v
+                )
             elif v == "":
                 ntok = next_token(next_idx)
                 if ntok and ntok[1] > base_indent:
                     mapping[k], idx = parse_block(next_idx, ntok[1], k)
-                elif ntok and ntok[1] == base_indent and (ntok[2] == "-" or ntok[2].startswith("- ")):
+                elif (
+                    ntok
+                    and ntok[1] == base_indent
+                    and (ntok[2] == "-" or ntok[2].startswith("- "))
+                ):
                     mapping[k], idx = parse_seq(next_idx, base_indent, k)
                 else:
                     mapping[k] = None
@@ -371,7 +416,9 @@ def _parse_yaml_doc(text: str) -> object:
     doc, end_idx = parse_block(0, 0, "top-level")
     rem = next_token(end_idx)
     if rem is not None:
-        raise ValueError(f"unexpected unparsed YAML content at line {rem[0] + 1}: {rem[2]!r}")
+        raise ValueError(
+            f"unexpected unparsed YAML content at line {rem[0] + 1}: {rem[2]!r}"
+        )
     return doc
 
 
@@ -420,7 +467,9 @@ def _validate_workflow_uses(rel: str, txt: str) -> list[str]:
         if target.startswith("./"):
             continue
         if not SHA_PIN_RE.match(target):
-            errors.append(f"{rel}: unpinned GitHub Action '{target}' (must use 40-char SHA)")
+            errors.append(
+                f"{rel}: unpinned GitHub Action '{target}' (must use 40-char SHA)"
+            )
     return errors
 
 
@@ -448,7 +497,9 @@ def _validate_orca_yaml_text(orca_text: str) -> list[str]:
 
     scripts = doc.get("scripts")
     if not isinstance(scripts, dict):
-        errors.append(f"orca.yaml: scripts must be a mapping, got {type(scripts).__name__}")
+        errors.append(
+            f"orca.yaml: scripts must be a mapping, got {type(scripts).__name__}"
+        )
         return errors
 
     if set(scripts.keys()) != ORCA_ALLOWED_SCRIPT_KEYS:
@@ -467,7 +518,9 @@ def _validate_orca_yaml_text(orca_text: str) -> list[str]:
         if not stripped:
             errors.append(f"orca.yaml: scripts.{skey} must be non-empty")
         elif "|| true" in stripped:
-            errors.append(f"orca.yaml: scripts.{skey} must not mask failures with '|| true'")
+            errors.append(
+                f"orca.yaml: scripts.{skey} must not mask failures with '|| true'"
+            )
     return errors
 
 
@@ -544,7 +597,9 @@ def _verify_adr0023_with_shelf_status(
                         )
                         continue
                     if sha in seen_shas:
-                        errors.append(f"ADR-0023: duplicate shelf pin SHA {sha} on {key!r}")
+                        errors.append(
+                            f"ADR-0023: duplicate shelf pin SHA {sha} on {key!r}"
+                        )
                     seen_shas.add(sha)
                     pins[key] = sha
         except (OSError, tomllib.TOMLDecodeError) as exc:
@@ -552,7 +607,9 @@ def _verify_adr0023_with_shelf_status(
 
     if pins:
         for name, sha in pins.items():
-            row_re = re.compile(rf"^\|\s*`{re.escape(name)}`\s*\|\s*`([^`]+)`", re.MULTILINE)
+            row_re = re.compile(
+                rf"^\|\s*`{re.escape(name)}`\s*\|\s*`([^`]+)`", re.MULTILINE
+            )
             m = row_re.search(upstream_text)
             if m:
                 up_ref = m.group(1).strip()
@@ -629,7 +686,9 @@ def _first_step_has_unconditional_harden_runner(body: dict[str, object] | str) -
         return False
     if "if" in first:
         return False
-    return not ("continue-on-error" in first and first.get("continue-on-error") is not False)
+    return not (
+        "continue-on-error" in first and first.get("continue-on-error") is not False
+    )
 
 
 def _iter_regular_files(base: Path, errors: list[str] | None = None) -> list[Path]:
@@ -640,9 +699,13 @@ def _iter_regular_files(base: Path, errors: list[str] | None = None) -> list[Pat
 
     def _on_walk_error(exc: OSError) -> None:
         if errors is not None:
-            errors.append(f"{exc.filename or base}: unreadable directory during scan ({exc.strerror or exc})")
+            errors.append(
+                f"{exc.filename or base}: unreadable directory during scan ({exc.strerror or exc})"
+            )
 
-    for dirpath, dirnames, filenames in os.walk(base, followlinks=False, onerror=_on_walk_error):
+    for dirpath, dirnames, filenames in os.walk(
+        base, followlinks=False, onerror=_on_walk_error
+    ):
         dp = Path(dirpath)
         dirnames[:] = sorted(d for d in dirnames if not (dp / d).is_symlink())
         for fname in sorted(filenames):
@@ -669,18 +732,28 @@ def _verify_agy_policy(root: Path = ROOT) -> list[str]:
     valid_triggers = {"always_on", "glob", "model_decision", "manual"}
     rules_dir = root / ".agents" / "rules"
     if rules_dir.is_dir() and not rules_dir.is_symlink():
-        for md in sorted(p for p in rules_dir.glob("*.md") if not p.is_symlink() and p.is_file()):
+        for md in sorted(
+            p for p in rules_dir.glob("*.md") if not p.is_symlink() and p.is_file()
+        ):
             raw_bytes = md.read_bytes()
             if len(raw_bytes) > 24_000:
-                errors.append(f"{md.relative_to(root)}: {len(raw_bytes)} B exceeds 24,000 B cap")
+                errors.append(
+                    f"{md.relative_to(root)}: {len(raw_bytes)} B exceeds 24,000 B cap"
+                )
             m = fm_re.match(raw_bytes.decode("utf-8"))
-            trig = re.search(r"^trigger:\s*(.+)$", m.group(1), re.MULTILINE) if m else None
+            trig = (
+                re.search(r"^trigger:\s*(.+)$", m.group(1), re.MULTILINE) if m else None
+            )
             if not trig or trig.group(1).strip().strip("'\"") not in valid_triggers:
-                errors.append(f"{md.relative_to(root)}: invalid or missing trigger frontmatter")
+                errors.append(
+                    f"{md.relative_to(root)}: invalid or missing trigger frontmatter"
+                )
 
     tilde_deny_re = re.compile(r"(?:read_file|write_file|edit_file|command)\s*\(\s*~/")
     for jf in _iter_regular_files(root / ".agents", errors):
-        if jf.suffix == ".json" and tilde_deny_re.search(jf.read_text(encoding="utf-8", errors="replace")):
+        if jf.suffix == ".json" and tilde_deny_re.search(
+            jf.read_text(encoding="utf-8", errors="replace")
+        ):
             errors.append(f"{jf.relative_to(root)}: unexpanded ~/ deny rule found")
 
     scan_targets = [
@@ -691,9 +764,13 @@ def _verify_agy_policy(root: Path = ROOT) -> list[str]:
     for base in (root / ".agents", root / "plugins", root / ".github" / "workflows"):
         scan_targets.extend(_iter_regular_files(base, errors))
     for target in scan_targets:
-        hit = RETIRING_MODEL_RE.search(target.read_text(encoding="utf-8", errors="replace"))
+        hit = RETIRING_MODEL_RE.search(
+            target.read_text(encoding="utf-8", errors="replace")
+        )
         if hit:
-            errors.append(f"{target.relative_to(root)}: retiring Nov-30 model slug '{hit.group(0)}'")
+            errors.append(
+                f"{target.relative_to(root)}: retiring Nov-30 model slug '{hit.group(0)}'"
+            )
 
     wf_dir = root / ".github" / "workflows"
     if wf_dir.is_dir() and not wf_dir.is_symlink():
@@ -720,16 +797,22 @@ def _verify_agy_policy(root: Path = ROOT) -> list[str]:
                 if target.startswith("./"):
                     continue
                 if not SHA_PIN_RE.match(target):
-                    errors.append(f"{rel}: unpinned GitHub Action '{target}' (must use 40-char SHA)")
+                    errors.append(
+                        f"{rel}: unpinned GitHub Action '{target}' (must use 40-char SHA)"
+                    )
             jobs = doc.get("jobs")
             if not isinstance(jobs, dict) or not jobs:
                 errors.append(f"{rel}: declares 0 jobs")
                 continue
             for job_id, body in jobs.items():
                 if not isinstance(body, dict):
-                    errors.append(f"{rel}[job:{job_id}]: job definition must be a mapping")
+                    errors.append(
+                        f"{rel}[job:{job_id}]: job definition must be a mapping"
+                    )
                     continue
-                if ("runs-on" in body or "steps" in body) and not _first_step_has_unconditional_harden_runner(body):
+                if (
+                    "runs-on" in body or "steps" in body
+                ) and not _first_step_has_unconditional_harden_runner(body):
                     errors.append(
                         f"{rel}[job:{job_id}]: first step must be unconditional non-continue-on-error SHA-pinned step-security/harden-runner"
                     )
@@ -750,7 +833,9 @@ def main(argv: list[str] | None = None) -> int:
             for e in agy_errors:
                 print(f"FAIL: {e}", file=sys.stderr)
             return 1
-        print("PASS: AGY policy, retiring-model scan & unconditional per-job harden-runner verified.")
+        print(
+            "PASS: AGY policy, retiring-model scan & unconditional per-job harden-runner verified."
+        )
         return 0
 
     errors: list[str] = []

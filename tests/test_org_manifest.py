@@ -190,6 +190,10 @@ class TestOrgControlPlane(unittest.TestCase):
         )
         self.assertIn("46333286428", agy["liveCiRuns"]["sotaConvergenceGates"])
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])
+        self.assertEqual(agy["wave24Sentinels"]["commitSha"], "76df7601b46645365e2ed4fc0a01e40cd0506cf0")
+        self.assertEqual(agy["wave24Sentinels"]["dirty"], 0)
+        self.assertEqual(agy["wave24Sentinels"]["noesisTerminals"], 4)
+        self.assertEqual(agy["wave24Sentinels"]["orphanedCount"], 0)
         self.assertEqual(agy["trackedFiles"], 92)
         self.assertEqual(agy["manifestGates"], "18/18")
         self.assertEqual(agy["checkScriptGates"], "15/15")
@@ -215,6 +219,20 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("46333345145", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
         self.assertEqual(wpe["noesis"]["commitSha"], "926b0a03d5eb7ac75dbfcb5825dca6421176ca48")
+        self.assertEqual(
+            wpe["noesis"]["riskPySha256"],
+            "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
+        )
+        self.assertIn("46336492721", wpe["noesis"]["liveCiRuns"]["pushOnMain"])
+        self.assertIn("46336493106", wpe["noesis"]["liveCiRuns"]["tier0SotaSecurity"])
+        cr = wpe["compounding-research"]
+        self.assertEqual(cr["visibility"], "public")
+        self.assertEqual(cr["commitSha"], "45f2b54f553ff73ce5fea651d7715aa711a01b73")
+        self.assertEqual(cr["adrCount"], 10)
+        self.assertEqual(cr["checkScriptGates"], "13/13")
+        self.assertEqual(cr["pytestSummary"], "412 passed, 6 skipped, 0 deselected")
+        self.assertIn("46333963891", cr["liveCiRuns"]["convergenceGovernanceCi"])
+        self.assertIn("46333964273", cr["liveCiRuns"]["tier0CrossOrgSecurityGate"])
         wj = wpe["waveJNoesisAtelierSeal"]
         self.assertEqual(wj["controlPlane"]["commitSha"], "8fb6c63247c192c930d06ab4c4396f568fd20b52")
         for sha in [
@@ -296,6 +314,19 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(ro_proof["Personal/studio"]["roCheckRc"], 0)
         self.assertEqual(ro_proof["Personal/studio"]["zizmorRc"], 0)
         self.assertEqual(ro_proof["Personal/studio"]["actionlintRc"], 0)
+        w24_labs = wpe["siblingHardenedLabsWave24"]
+        self.assertEqual(
+            w24_labs["ai-systems-lab"]["commitSha"], "47f8528b0123894271324e1f7b0ab26c5aaf0207"
+        )
+        self.assertEqual(w24_labs["ai-systems-lab"]["pytestPassed"], 10)
+        self.assertEqual(
+            w24_labs["systems-design-lab"]["commitSha"], "e8dd9a2cc0490533410270cb087405424524072c"
+        )
+        self.assertEqual(w24_labs["systems-design-lab"]["pytestPassed"], 10)
+        self.assertEqual(
+            w24_labs["Personal/studio"]["commitSha"], "63f9daccbee94e58420810edf3d2f144f31199d0"
+        )
+        self.assertEqual(w24_labs["Personal/studio"]["pytestPassed"], 17)
         self.assertEqual(wpe["tier0-quant"]["visibility"], "archived_private")
         std = wpe["githubSotaWorkflowStandard"]
         self.assertIn("reusable-agy-sota-practice.yml", std["reusableWorkflows"])

@@ -15,6 +15,7 @@ Concurrent sessions across Antigravity (`AGY`), Claude Code, OpenAI Codex, DeepS
 
 1. **Transactional SQLite WAL Peer Bus:** Require every agent to claim repo/path leases (`sota-bus claim`), broadcast cross-session handshakes (`sota-bus msg` / `hcom`), and record empirical handovers (`HANDOVER.md`, `LESSONS.md`) before releasing leases.
 2. **Mandatory Isolated Git Worktrees:** Execute multi-file feature and ADR changes inside isolated `git worktree add` branches (`wt-*`), running full deterministic gates prior to fast-forward merge onto `main`.
+3. **Cross-Org `ADR-0002` Disjoint Boundary:** This record (`native-agent-stack/.github` `ADR-0002`) governs only multi-model peer coordination and isolated git worktrees for Ecosystem 1 / Shared Layer-A; it is distinct from `noesis-atelier/.github` `ADR-0002` (Two-Ecosystem Isolation & Proportional Harness Profiles for Ecosystem 2), which maintains `0` trading/broker bleed across Shared Layer-A and Ecosystem 2.
 
 ## Alternatives Considered
 

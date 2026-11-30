@@ -279,7 +279,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("46340949514", cr["liveCiRuns"]["tier0CrossOrgSecurityGate"])
         wj = wpe["waveJNoesisAtelierSeal"]
         self.assertEqual(
-            wj["controlPlane"]["commitSha"], "2425fbc60610909a5da02a394c2f3bae41536a2f"
+            wj["controlPlane"]["commitSha"], "9c61889ba1abdba1f2062813af98651ac7eb4c0d"
         )
         for sha in [
             *wj["repositories"].values(),

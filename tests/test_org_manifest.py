@@ -188,7 +188,7 @@ class TestOrgControlPlane(unittest.TestCase):
             agy["manifestSha256"],
             "5ab9ddec1335a0b85870154c3b87b17304b98ace7732bf18c68d3fb7b83329e5",
         )
-        self.assertIn("sotaConvergenceGates", agy["liveCiRuns"])
+        self.assertIn("46333286428", agy["liveCiRuns"]["sotaConvergenceGates"])
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])
         self.assertEqual(agy["trackedFiles"], 92)
         self.assertEqual(agy["manifestGates"], "18/18")
@@ -212,11 +212,13 @@ class TestOrgControlPlane(unittest.TestCase):
         mac = wpe["mac-sota-ecosystem"]
         self.assertEqual(mac["visibility"], "public")
         self.assertEqual(mac["commitSha"], "809855d64f48114be3d58eff1c963a07bb6ee146")
+        self.assertIn("46333345145", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
         self.assertEqual(wpe["noesis"]["commitSha"], "401fc3854cdba00fe325b45b8e40cda78e15c90f")
         src = wpe["sota-research-convergence"]
         self.assertEqual(src["visibility"], "archived_private")
         self.assertEqual(src["commitSha"], "3f4f7fb3ef8e40eb654991a1269d9a17c85e6e5f")
+        self.assertIn("ac079442", src["role"])
         self.assertEqual(
             src["manifestSha256"],
             "844bf8f2d33954387f2fb35994dee6061d534a3806a1d077577cae6eb912c3a0",
@@ -231,9 +233,9 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(src["codexAuditRunId"], "14e272f7-27e0-4ce9-9f71-a1b4d37de079")
         td = wpe["td-studio"]
         self.assertEqual(td["visibility"], "local_private")
-        self.assertEqual(td["commitSha"], "fad4796a5140fa13902386b1817d52784d27ded1")
+        self.assertEqual(td["commitSha"], "94b12d1d24257a03199bc35c77cbe947807eb4f6")
         self.assertEqual(td["wipCheckpointSha"], "81221cd8a9a09f2472e75a35297bc9955a139738")
-        self.assertEqual(td["skillsCount"], 22)
+        self.assertEqual(td["skillsCount"], 23)
         self.assertEqual(td["offlineTests"], "409 + 179")
         self.assertEqual(td["cleanWorktreePytestPassed"], 389)
         self.assertTrue(td["cbmIndexed"])
@@ -251,7 +253,7 @@ class TestOrgControlPlane(unittest.TestCase):
                 "ai-systems-lab": "a668a0f",
                 "systems-design-lab": "2b558b5",
                 "Personal/studio": "ecd0fc3",
-                "td-studio": "fad4796",
+                "td-studio": "94b12d1",
             },
         )
         ro_proof = wpe["siblingHardenedLabsRoProof"]

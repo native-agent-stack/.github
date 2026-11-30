@@ -719,7 +719,9 @@ def _verify_agy_policy(root: Path = ROOT) -> list[str]:
     """Enforce AGY AGENTS.md/.agents/plugins budgets, retiring model scan, and per-job harden-runner."""
     errors: list[str] = []
     agents_md = root / "AGENTS.md"
-    if agents_md.is_file() and not agents_md.is_symlink():
+    if agents_md.is_symlink():
+        errors.append("AGENTS.md must be a regular file, not a symlink")
+    elif agents_md.is_file():
         txt = agents_md.read_text(encoding="utf-8")
         lines = len(txt.splitlines())
         chars = len(txt)

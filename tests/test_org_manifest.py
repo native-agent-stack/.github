@@ -262,7 +262,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("46343114809", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
         self.assertEqual(
-            wpe["noesis"]["commitSha"], "f07c510c03c38a6d106850bb7895b32c143c87c5"
+            wpe["noesis"]["commitSha"], "b7361423998d6c900b5736c442ca3d7c6371cffb"
         )
         self.assertEqual(
             wpe["noesis"]["riskPySha256"],
@@ -280,7 +280,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("46340949514", cr["liveCiRuns"]["tier0CrossOrgSecurityGate"])
         wj = wpe["waveJNoesisAtelierSeal"]
         self.assertEqual(
-            wj["controlPlane"]["commitSha"], "95a50dfebb3baa5ae7efc82c37c3f5712acd10e4"
+            wj["controlPlane"]["commitSha"], "cb32542df757b8b3111f6623ff8e9b535586f60d"
         )
         for sha in [
             *wj["repositories"].values(),
@@ -892,6 +892,14 @@ class TestOrgControlPlane(unittest.TestCase):
             self.assertTrue(
                 any("HTML comments" in e for e in unclosed_errs), unclosed_errs
             )
+
+            outside_md = tmp_root / "outside_agents.md"
+            outside_md.write_text("# Outside\n<!-- secret\n", encoding="utf-8")
+            sym_root = tmp_root / "sym_repo"
+            sym_root.mkdir()
+            (sym_root / "AGENTS.md").symlink_to(outside_md)
+            sym_errs = merge_gate._verify_agy_policy(sym_root)
+            self.assertTrue(any("symlink" in e for e in sym_errs), sym_errs)
         self.assertEqual(merge_gate._verify_agy_policy(ROOT), [])
 
     def test_tailscale_tripwire_and_upstream_drift_parity(self) -> None:

@@ -135,7 +135,7 @@
         "url": "https://github.com/seathatflowsinourveins/noesis",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "f07c510c03c38a6d106850bb7895b32c143c87c5",
+        "commitSha": "b7361423998d6c900b5736c442ca3d7c6371cffb",
         "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
       },
       "mac-sota-ecosystem": {
@@ -1328,7 +1328,7 @@
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "f07c510c03c38a6d106850bb7895b32c143c87c5",
+      "commitSha": "b7361423998d6c900b5736c442ca3d7c6371cffb",
       "riskPySha256": "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
       "liveCiRuns": {
         "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/46345064386",
@@ -1369,7 +1369,7 @@
     "waveJNoesisAtelierSeal": {
       "controlPlane": {
         "repo": "noesis-atelier/.github",
-        "commitSha": "95a50dfebb3baa5ae7efc82c37c3f5712acd10e4"
+        "commitSha": "cb32542df757b8b3111f6623ff8e9b535586f60d"
       },
       "repositories": {
         "noesis-atelier/td-studio": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7",

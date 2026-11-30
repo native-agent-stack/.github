@@ -1369,13 +1369,13 @@
     "waveJNoesisAtelierSeal": {
       "controlPlane": {
         "repo": "noesis-atelier/.github",
-        "commitSha": "2425fbc60610909a5da02a394c2f3bae41536a2f"
+        "commitSha": "9c61889ba1abdba1f2062813af98651ac7eb4c0d"
       },
       "repositories": {
         "noesis-atelier/td-studio": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7",
         "noesis-atelier/compounding-research": "aae20f9c8f4359f01649d448fe2eec5e115f13c8",
         "noesis-atelier/illustration-studio": "90e65fc789ef2a42845dc9186a079f635428b613",
-        "noesis-atelier/week9-pixel-studio": "dec0ad787fb9672c94bc58a50173ef68670b85ea",
+        "noesis-atelier/week9-pixel-studio": "561c01bc29ddda52542a3f264581c59a2e87f68a",
         "noesis-atelier/week10-sound-studio": "cd19a4d5d44767376cce53ca2216cdb210f78339",
         "noesis-atelier/week11-sound-lab": "48c514a506036e5253f6c4ffa8db16c3d85c432c",
         "noesis-atelier/librarium": "fd35731ccc047c24163265c501a264787b8c8d31",

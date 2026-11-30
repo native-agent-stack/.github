@@ -725,7 +725,7 @@ def _verify_agy_policy(root: Path = ROOT) -> list[str]:
         chars = len(txt)
         if lines > 45 or chars > 1600:
             errors.append(f"AGENTS.md exceeds budget: {lines}L/{chars}c > 45L/1600c")
-        if re.search(r"<!--.*?-->", txt, re.DOTALL):
+        if "<!--" in txt or "-->" in txt:
             errors.append("AGENTS.md contains HTML comments (must be 0)")
 
     fm_re = re.compile(r"^---\r?\n(.*?)\r?\n---(?:\r?\n|$)", re.DOTALL)

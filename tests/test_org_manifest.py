@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import tomllib
 import unittest
 from pathlib import Path
@@ -220,7 +221,7 @@ class TestOrgControlPlane(unittest.TestCase):
         )
         self.assertEqual(agy["visibility"], "public")
         self.assertEqual(agy["version"], "3.3.13")
-        self.assertEqual(agy["commitSha"], "fc1349f5455b89818777597aa6b46658e36aef0a")
+        self.assertEqual(agy["commitSha"], "79942842763a9f0ced12e4bbd50dedcac01c3071")
         self.assertEqual(
             agy["manifestSha256"],
             "2696188d54671d60db430d7509a2b008334c7148779c909a742adc0a34165c85",
@@ -229,7 +230,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])
         self.assertEqual(
             agy["wave24Sentinels"]["commitSha"],
-            "fc1349f5455b89818777597aa6b46658e36aef0a",
+            "79942842763a9f0ced12e4bbd50dedcac01c3071",
         )
         self.assertEqual(agy["wave24Sentinels"]["dirty"], 0)
         self.assertEqual(agy["wave24Sentinels"]["noesisTerminals"], 4)
@@ -257,11 +258,11 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(wpe["noesis"]["visibility"], "public")
         mac = wpe["mac-sota-ecosystem"]
         self.assertEqual(mac["visibility"], "public")
-        self.assertEqual(mac["commitSha"], "8ee2df59f97da51e25e10775de5c8ea864d2a88c")
+        self.assertEqual(mac["commitSha"], "114a9d0073bd7db4e6ef656179eba87466771ae4")
         self.assertIn("46343114809", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
         self.assertEqual(
-            wpe["noesis"]["commitSha"], "79f3deedab20038180e767e3f1ae6ca1cf97f826"
+            wpe["noesis"]["commitSha"], "f07c510c03c38a6d106850bb7895b32c143c87c5"
         )
         self.assertEqual(
             wpe["noesis"]["riskPySha256"],
@@ -279,7 +280,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("46340949514", cr["liveCiRuns"]["tier0CrossOrgSecurityGate"])
         wj = wpe["waveJNoesisAtelierSeal"]
         self.assertEqual(
-            wj["controlPlane"]["commitSha"], "9c61889ba1abdba1f2062813af98651ac7eb4c0d"
+            wj["controlPlane"]["commitSha"], "95a50dfebb3baa5ae7efc82c37c3f5712acd10e4"
         )
         for sha in [
             *wj["repositories"].values(),
@@ -329,8 +330,8 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(
             wpe["siblingHardenedLabs"],
             {
-                "ai-systems-lab": "aabfda8dde97f74eb1c37379f054e9c8a061a429",
-                "systems-design-lab": "ecc175867fbb8ad009a85a40a810a34a5e546082",
+                "ai-systems-lab": "86bf759638d3b2f9a3ce312d6560da35046022cf",
+                "systems-design-lab": "af64dce64098b6188666826ac56a612531d01f42",
                 "Personal/studio": "fbb862c5616119dfdf75ec722cc66c996d63ba9e",
                 "td-studio": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7",
             },
@@ -882,6 +883,15 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertFalse(
             merge_gate._first_step_has_unconditional_harden_runner(late_job)
         )
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            (tmp_root / "AGENTS.md").write_text(
+                "# AGENTS\n<!-- unclosed comment\n", encoding="utf-8"
+            )
+            unclosed_errs = merge_gate._verify_agy_policy(tmp_root)
+            self.assertTrue(
+                any("HTML comments" in e for e in unclosed_errs), unclosed_errs
+            )
         self.assertEqual(merge_gate._verify_agy_policy(ROOT), [])
 
     def test_tailscale_tripwire_and_upstream_drift_parity(self) -> None:

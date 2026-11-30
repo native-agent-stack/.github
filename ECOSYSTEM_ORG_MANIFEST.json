@@ -135,21 +135,21 @@
         "url": "https://github.com/seathatflowsinourveins/noesis",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "79f3deedab20038180e767e3f1ae6ca1cf97f826",
+        "commitSha": "f07c510c03c38a6d106850bb7895b32c143c87c5",
         "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
       },
       "mac-sota-ecosystem": {
         "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "8ee2df59f97da51e25e10775de5c8ea864d2a88c",
+        "commitSha": "114a9d0073bd7db4e6ef656179eba87466771ae4",
         "role": "Apple Silicon workstation for general and creative AGY work, local Metal research, and optional Noesis federation."
       },
       "agy-sota-convergence": {
         "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "fc1349f5455b89818777597aa6b46658e36aef0a",
+        "commitSha": "79942842763a9f0ced12e4bbd50dedcac01c3071",
         "role": "Google Antigravity practice, plugin pack, and convergence manifest."
       }
     },
@@ -1289,7 +1289,7 @@
       "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
       "visibility": "public",
       "version": "3.3.13",
-      "commitSha": "fc1349f5455b89818777597aa6b46658e36aef0a",
+      "commitSha": "79942842763a9f0ced12e4bbd50dedcac01c3071",
       "manifestSha256": "2696188d54671d60db430d7509a2b008334c7148779c909a742adc0a34165c85",
       "liveCiRuns": {
         "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/46343499539",
@@ -1317,7 +1317,7 @@
       },
       "role": "Public standalone Google Antigravity (AGY 2.0, App 2.36.0 / CLI 1.5.20, ty 0.0.113) SOTA Convergence Architecture v3.3.13 (fc1349f5, PR #2-#11 merged incl. PR #9 OpenCode 2.4.3 parity, prek.toml, uv.lock ignored & CI 46343499539, 12 bounded MADR 4.0.0 ADRs, 5/5 SLOC caps, 85/85 unittest PASS on Mac & Win32, 18/18 manifest gates, Nov-30 retiring-model AST & plugin-agent parity closed, audit_ecosystem_hygiene.py --json --strict PASS on Mac & Win32, actionlint & zizmor --persona=pedantic rc=0, gitleaks 0 leaks, main-gate ruleset #28351549, sha_pinning_required=true, secret_scanning + push_protection + dependabot_security_updates enabled, 22-file zero-wrapper native AGY Plugin Pack plugins/agy-sota-practice/; Wave K Mac sentinel agy-compounding-sentinel fast-forwarded to fc1349f5, dirty=0, xerj :9200 fresh)",
       "wave24Sentinels": {
-        "commitSha": "fc1349f5455b89818777597aa6b46658e36aef0a",
+        "commitSha": "79942842763a9f0ced12e4bbd50dedcac01c3071",
         "macSentinel": "agy-compounding-sentinel",
         "noesisSentinel": "noesis-compounding-sentinel",
         "dirty": 0,
@@ -1328,7 +1328,7 @@
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "79f3deedab20038180e767e3f1ae6ca1cf97f826",
+      "commitSha": "f07c510c03c38a6d106850bb7895b32c143c87c5",
       "riskPySha256": "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
       "liveCiRuns": {
         "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/46345064386",
@@ -1369,13 +1369,13 @@
     "waveJNoesisAtelierSeal": {
       "controlPlane": {
         "repo": "noesis-atelier/.github",
-        "commitSha": "9c61889ba1abdba1f2062813af98651ac7eb4c0d"
+        "commitSha": "95a50dfebb3baa5ae7efc82c37c3f5712acd10e4"
       },
       "repositories": {
         "noesis-atelier/td-studio": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7",
         "noesis-atelier/compounding-research": "aae20f9c8f4359f01649d448fe2eec5e115f13c8",
         "noesis-atelier/illustration-studio": "90e65fc789ef2a42845dc9186a079f635428b613",
-        "noesis-atelier/week9-pixel-studio": "561c01bc29ddda52542a3f264581c59a2e87f68a",
+        "noesis-atelier/week9-pixel-studio": "bd9105897ffaf23aa07eaa4261c450e7b141b425",
         "noesis-atelier/week10-sound-studio": "cd19a4d5d44767376cce53ca2216cdb210f78339",
         "noesis-atelier/week11-sound-lab": "48c514a506036e5253f6c4ffa8db16c3d85c432c",
         "noesis-atelier/librarium": "fd35731ccc047c24163265c501a264787b8c8d31",
@@ -1385,8 +1385,8 @@
       },
       "airGappedLocalVaults": {
         "remotes": 0,
-        "ai-systems-lab": "aabfda8dde97f74eb1c37379f054e9c8a061a429",
-        "systems-design-lab": "ecc175867fbb8ad009a85a40a810a34a5e546082",
+        "ai-systems-lab": "86bf759638d3b2f9a3ce312d6560da35046022cf",
+        "systems-design-lab": "af64dce64098b6188666826ac56a612531d01f42",
         "Personal/studio": "fbb862c5616119dfdf75ec722cc66c996d63ba9e"
       }
     },
@@ -1408,8 +1408,8 @@
       "role": "Local TouchDesigner 2025.33230 generative studio workspace hardened under Waves 3-K (b7b5ed44 AGENTS.md 14L/1363c/0<!-- budget + docs/AGENT_ARCHITECTURE.md, 23 locked skills [19 td-* + 4 studio-*] in UPSTREAM_SKILLS_LOCK.json, rules/td_studio_invariants.yml ast-grep rules, 3 specialist agents, 222 WIP files SHA-256 checkpointed onto archive/phases-studio-checkpoint-20261129 @ 81221cd8; ty 0.0.113 synced across main + td-ecosystem-lead + td-sota-loop with 444 passed / 23 deselected offline pytest, 6/6 prek, ruff/ty/gitleaks rc=0, 0 retiring-slug hits, orphan td-phases-fable retired)"
     },
     "siblingHardenedLabs": {
-      "ai-systems-lab": "aabfda8dde97f74eb1c37379f054e9c8a061a429",
-      "systems-design-lab": "ecc175867fbb8ad009a85a40a810a34a5e546082",
+      "ai-systems-lab": "86bf759638d3b2f9a3ce312d6560da35046022cf",
+      "systems-design-lab": "af64dce64098b6188666826ac56a612531d01f42",
       "Personal/studio": "fbb862c5616119dfdf75ec722cc66c996d63ba9e",
       "td-studio": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7"
     },
@@ -1506,7 +1506,7 @@
     "mac-sota-ecosystem": {
       "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
       "visibility": "public",
-      "commitSha": "8ee2df59f97da51e25e10775de5c8ea864d2a88c",
+      "commitSha": "114a9d0073bd7db4e6ef656179eba87466771ae4",
       "rulesetId": 28352960,
       "shaPinningRequired": true,
       "liveCiRuns": {

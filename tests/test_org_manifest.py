@@ -219,6 +219,10 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("46333345145", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
         self.assertEqual(wpe["noesis"]["commitSha"], "926b0a03d5eb7ac75dbfcb5825dca6421176ca48")
+        self.assertEqual(
+            wpe["noesis"]["riskPySha256"],
+            "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
+        )
         self.assertIn("46336492721", wpe["noesis"]["liveCiRuns"]["pushOnMain"])
         self.assertIn("46336493106", wpe["noesis"]["liveCiRuns"]["tier0SotaSecurity"])
         cr = wpe["compounding-research"]
@@ -229,6 +233,15 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(cr["pytestSummary"], "412 passed, 6 skipped, 0 deselected")
         self.assertIn("46333963891", cr["liveCiRuns"]["convergenceGovernanceCi"])
         self.assertIn("46333964273", cr["liveCiRuns"]["tier0CrossOrgSecurityGate"])
+        wj = wpe["waveJNoesisAtelierSeal"]
+        self.assertEqual(wj["controlPlane"]["commitSha"], "8fb6c63247c192c930d06ab4c4396f568fd20b52")
+        for sha in [
+            *wj["repositories"].values(),
+            wj["airGappedLocalVaults"]["ai-systems-lab"],
+            wj["airGappedLocalVaults"]["systems-design-lab"],
+            wj["airGappedLocalVaults"]["Personal/studio"],
+        ]:
+            self.assertRegex(sha, r"^[0-9a-f]{40}$")
         src = wpe["sota-research-convergence"]
         self.assertEqual(src["visibility"], "archived_private")
         self.assertEqual(src["commitSha"], "3f4f7fb3ef8e40eb654991a1269d9a17c85e6e5f")

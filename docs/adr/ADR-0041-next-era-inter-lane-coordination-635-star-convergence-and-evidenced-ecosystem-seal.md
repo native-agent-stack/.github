@@ -13,7 +13,7 @@ After `ADR-0040` consolidated active engineering into strictly two repositories 
 
 1. **Inter-Lane Coordination & Cross-Repo Evidence Continuity:** `tier0-quant` unified `6` orthogonal Orca `1.4.268` lanes (`pit-data-engineer`, `quant-falsifier`, `observability-operator`, `code-intel-redteam`, `memory-rag-evolution`, and mechanically read-only `paper-gatekeeper`) into an acyclic 4-stage DAG with explicit `consumes_from`, `produces_for`, `handoff_artifacts`, `handoff_gate`, cross-vendor failover (`claude`, `codex`, `antigravity`, `opencode`), `Z3 5.4.1` formal Rule-612 verification, and `635`-star live convergence (`100%` active winner star-sync). The `.github` control plane must accurately reflect this sealed `v5` baseline.
 2. **Archived Legacy SHA Integrity Regression (`d245377`):** A global baseline sync in `d245377` inadvertently overwrote the `21` archived legacy repository `baselineSha` entries in `ECOSYSTEM_ORG_MANIFEST.json` with `tier0-quant`'s active commit SHA instead of preserving each archived repository's immutable final commit hash.
-3. **End-to-End Dual-Machine & Org Verification:** Both active repositories must stay strictly synchronized across `Noesis` (`Z:/tier0-quant`, `Z:/dot-github`, `Noesis-SOTA`, `Noesis-Carbon`) and `Mac M5 Max` (`100.93.211.101`, `MAC_BROKER_PORTS=0`) with zero drift across all MADR 4.0 catalogs and CI security gates.
+3. **End-to-End Dual-Machine & Org Verification:** Both active repositories must stay strictly synchronized across `Noesis` (`Z:/tier0-quant`, `Z:/dot-github`, `Noesis-SOTA`, `Noesis-Carbon`) and `Mac M5 Max` (`<MAC_TAILSCALE_IP>`, `MAC_BROKER_PORTS=0`) with zero drift across all MADR 4.0 catalogs and CI security gates.
 
 ## Decision Outcome
 

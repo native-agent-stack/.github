@@ -9,7 +9,7 @@
 
 ## Context and Problem Statement
 
-Seals the `v3.10.7` cross-repo adoption of our SOTA 5-layer hybrid computer-use runtime stack and tiered zero-friction permission contract across `sota-harness-foundation`, `cc-sota-harness`, `agy-sota-harness`, `sota-multi-model-workflows`, and `native-agent-stack`, coupled with a full Orca workstation handoff (`sota-workstation handoff`) to Stationary `Noesis` (`100.110.115.22`) so changes land seamlessly without Win32 focus theft (`input.background=false`) or manual prompt friction.
+Seals the `v3.10.7` cross-repo adoption of our SOTA 5-layer hybrid computer-use runtime stack and tiered zero-friction permission contract across `sota-harness-foundation`, `cc-sota-harness`, `agy-sota-harness`, `sota-multi-model-workflows`, and `native-agent-stack`, coupled with a full Orca workstation handoff (`sota-workstation handoff`) to Stationary `Noesis` (`<NOESIS_TAILSCALE_IP>`) so changes land seamlessly without Win32 focus theft (`input.background=false`) or manual prompt friction.
 
 ## Decision Outcome
 

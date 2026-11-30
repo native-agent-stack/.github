@@ -4,7 +4,9 @@
 |---|---|---|---|---|---|---|
 | `actions/checkout` | `3d3c42e5aac5ba805825da76410c181273ba90b1` | MIT | https://github.com/actions/checkout | 2026-11-21 | 40-char SHA-pinned reusable organization CI checkout (`v7.0.1`) | upstream |
 | `actions/setup-python` | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` | MIT | https://github.com/actions/setup-python | 2026-11-28 | 40-char SHA-pinned Python runtime selector for reusable SOTA gate (`v7.1.0`) | upstream |
+| `actions/upload-artifact` | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` | MIT | https://github.com/actions/upload-artifact | 2026-11-30 | 40-char SHA-pinned artifact upload (`v7.0.2`) | upstream |
 | `step-security/harden-runner` | `aebdcf6156ab6691adf63218240e476564a1ed4c` | Apache-2.0 | https://github.com/step-security/harden-runner | 2026-11-26 | Egress-auditing CI runner hardening (`v2.23.0`) | upstream |
+| `ruff` | `0.17.6` | MIT | https://github.com/astral-sh/ruff | 2026-11-30 | Python lint and formatting gate (`ruff check` + `ruff format --check`) | upstream |
 | `gitleaks` | `v8.30.1` | MIT | https://github.com/gitleaks/gitleaks | 2026-11-21 | Zero-secret & zero-PII repository scan across active & archived org repositories | upstream |
 | `zizmor` | `v1.33.1` | MIT | https://github.com/zizmorcore/zizmor | 2026-11-26 | Static GitHub Actions workflow security audit across `.github/workflows` | upstream |
 | `orca` | `v1.4.282` | MIT | https://github.com/stablyai/orca | 2026-11-29 | Dual-machine (`Mac M5 Max <-> Noesis Win32 + Noesis-SOTA + Noesis-Carbon`) worktree orchestrator | upstream |

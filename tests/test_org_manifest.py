@@ -13,12 +13,14 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts import merge_gate
+from scripts import check_upstream_drift, merge_gate
 
 
 class TestOrgControlPlane(unittest.TestCase):
     def test_next_era_manifest_invariants_and_active_repo_boundary(self) -> None:
-        m = json.loads((ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(encoding="utf-8"))
+        m = json.loads(
+            (ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(encoding="utf-8")
+        )
         self.assertEqual(m["schemaVersion"], "4.0.0")
         self.assertEqual(m["organization"], "native-agent-stack")
         self.assertEqual(m["studyWallDate"], "2026-10-15")
@@ -34,7 +36,9 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(set(active), {".github", *promoted})
         self.assertTrue(set(active).isdisjoint(archived))
         for name, repo in active.items():
-            owner = "native-agent-stack" if name == ".github" else "seathatflowsinourveins"
+            owner = (
+                "native-agent-stack" if name == ".github" else "seathatflowsinourveins"
+            )
             self.assertEqual(repo["url"], f"https://github.com/{owner}/{name}")
             self.assertEqual(repo["visibility"], "public")
             self.assertIs(repo["actionsEnabled"], True)
@@ -48,7 +52,9 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(len(archived), 22)
         for name, meta in archived.items():
             self.assertTrue(meta.get("archived"), msg=f"{name} must have archived=true")
-            self.assertFalse(meta.get("actionsEnabled", True), msg=f"{name} must disable actions")
+            self.assertFalse(
+                meta.get("actionsEnabled", True), msg=f"{name} must disable actions"
+            )
 
         frp = m["fullResolutionBackbonePolicy"]
         self.assertTrue(frp["fullResolutionVerified"])
@@ -59,12 +65,18 @@ class TestOrgControlPlane(unittest.TestCase):
 
         tlg = m["terminalLandscapeGovernance"]
         self.assertTrue(
-            set(tlg["paperOnlySanctionedPorts"]).isdisjoint(set(tlg["liveProtectedRefusedPorts"]))
+            set(tlg["paperOnlySanctionedPorts"]).isdisjoint(
+                set(tlg["liveProtectedRefusedPorts"])
+            )
         )
         self.assertTrue(tlg["publicCiOnlyApiSecretFirewall"])
 
         self.assertIn("2.36.0", m["peerHarnesses"]["P0_antigravity"])
         self.assertIn("CLI 1.5.20", m["peerHarnesses"]["P0_antigravity"])
+        p4_orca = m["peerHarnesses"]["P4_orca_cockpit"]
+        self.assertIn("18 local Mac repos", p4_orca)
+        self.assertNotIn("sota-research-convergence", p4_orca)
+        self.assertNotIn("tier0-quant", p4_orca)
 
     def test_adr_catalog_and_merge_gate_pass(self) -> None:
         r = subprocess.run(
@@ -83,12 +95,17 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertNotIn("gitleaks detect --no-git", ci_txt)
         self.assertIn("--strict-collection --offline", ci_txt)
         self.assertIn("merge_gate.py --agy-policy", ci_txt)
-
-        sota_gate_txt = (ROOT / ".github" / "workflows" / "reusable-sota-gate.yml").read_text(
-            encoding="utf-8"
-        )
+        self.assertIn("check_upstream_drift.py --check-parity", ci_txt)
         self.assertIn(
-            "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0", sota_gate_txt
+            "94b33791f48cd54ab35ad673a443a5c001d3e6d87effeaba9899070b700d45f3", ci_txt
+        )
+
+        sota_gate_txt = (
+            ROOT / ".github" / "workflows" / "reusable-sota-gate.yml"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            sota_gate_txt,
         )
         self.assertIn("python-version: ${{ inputs.python-version }}", sota_gate_txt)
         self.assertIn('if [ "$CHECKS_RUN" -lt 4 ]', sota_gate_txt)
@@ -125,7 +142,13 @@ class TestOrgControlPlane(unittest.TestCase):
             self.assertNotIn(retired, upstream_txt)
         with (ROOT / "upstream-map.toml").open("rb") as source:
             shelf = tomllib.load(source)["shelf_pins"]
-        for retired in ("quantstats", "vectorbt", "nautilus-alpaca", "ib_async", "perspective"):
+        for retired in (
+            "quantstats",
+            "vectorbt",
+            "nautilus-alpaca",
+            "ib_async",
+            "perspective",
+        ):
             self.assertNotIn(retired, shelf)
             self.assertNotIn(f"| `{retired}` |", upstream_txt)
         self.assertNotIn("| `openbb-workspace-backend` |", upstream_txt)
@@ -138,22 +161,34 @@ class TestOrgControlPlane(unittest.TestCase):
         )
 
         catalog_bytes = (ROOT / "docs" / "adr" / "CATALOG.md").read_bytes()
-        self.assertNotIn(b"\r", catalog_bytes, msg="docs/adr/CATALOG.md must use LF line endings")
+        self.assertNotIn(
+            b"\r", catalog_bytes, msg="docs/adr/CATALOG.md must use LF line endings"
+        )
 
     def test_archived_repos_retain_distinct_immutable_shas(self) -> None:
-        m = json.loads((ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(encoding="utf-8"))
+        m = json.loads(
+            (ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(encoding="utf-8")
+        )
         baseline_sha = m["workspacePracticeEcosystem"]["tier0-quant"]["baselineSha"]
         self.assertEqual(baseline_sha, "8737f2ac31f0320b42eb45bed80ca2e2720ce152")
         archived = m["repositories"]["archivedLegacyTier"]
         shas: list[str] = []
         for name, meta in archived.items():
             sha = str(meta.get("baselineSha", ""))
-            self.assertRegex(sha, r"^[0-9a-f]{40}$", msg=f"{name} missing 40-char baselineSha")
+            self.assertRegex(
+                sha, r"^[0-9a-f]{40}$", msg=f"{name} missing 40-char baselineSha"
+            )
             shas.append(sha)
-        self.assertEqual(len(set(shas)), len(shas), msg="Archived repos must have distinct final SHAs")
+        self.assertEqual(
+            len(set(shas)),
+            len(shas),
+            msg="Archived repos must have distinct final SHAs",
+        )
 
     def test_workspace_practice_ecosystem_and_adr0045_parity(self) -> None:
-        m = json.loads((ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(encoding="utf-8"))
+        m = json.loads(
+            (ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(encoding="utf-8")
+        )
         self.assertGreaterEqual(int(m["adrGovernance"]["adrCount"]), 46)
         adr45 = (
             ROOT
@@ -180,28 +215,35 @@ class TestOrgControlPlane(unittest.TestCase):
         wpe = m.get("workspacePracticeEcosystem")
         self.assertIsInstance(wpe, dict)
         agy = wpe["agy-sota-convergence"]
-        self.assertEqual(agy["url"], "https://github.com/seathatflowsinourveins/agy-sota-convergence")
+        self.assertEqual(
+            agy["url"], "https://github.com/seathatflowsinourveins/agy-sota-convergence"
+        )
         self.assertEqual(agy["visibility"], "public")
         self.assertEqual(agy["version"], "3.3.13")
-        self.assertEqual(agy["commitSha"], "9e8443351c23cbd314e8b72c14a0ef7d486aa725")
+        self.assertEqual(agy["commitSha"], "fc1349f5455b89818777597aa6b46658e36aef0a")
         self.assertEqual(
             agy["manifestSha256"],
             "2696188d54671d60db430d7509a2b008334c7148779c909a742adc0a34165c85",
         )
         self.assertIn("46343499539", agy["liveCiRuns"]["sotaConvergenceGates"])
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])
-        self.assertEqual(agy["wave24Sentinels"]["commitSha"], "9e8443351c23cbd314e8b72c14a0ef7d486aa725")
+        self.assertEqual(
+            agy["wave24Sentinels"]["commitSha"],
+            "fc1349f5455b89818777597aa6b46658e36aef0a",
+        )
         self.assertEqual(agy["wave24Sentinels"]["dirty"], 0)
         self.assertEqual(agy["wave24Sentinels"]["noesisTerminals"], 4)
         self.assertEqual(agy["wave24Sentinels"]["orphanedCount"], 0)
-        self.assertEqual(agy["trackedFiles"], 92)
+        self.assertEqual(agy["trackedFiles"], 93)
         self.assertEqual(agy["manifestGates"], "18/18")
         self.assertEqual(agy["checkScriptGates"], "15/15")
         self.assertTrue(agy["checkScriptReadOnlySandboxSafe"])
-        self.assertEqual(agy["unittestCount"], 84)
+        self.assertEqual(agy["unittestCount"], 85)
         self.assertEqual(agy["cycle4XerjEcosystemAuditStatus"], "PASS")
         self.assertEqual(agy["cycle2AdversarialGateStatus"], "PASS_WITH_FINDINGS")
-        self.assertEqual(agy["cycle2AdversarialGateRunId"], "537fb7c3-edbc-4f67-8dd4-3333143517bf")
+        self.assertEqual(
+            agy["cycle2AdversarialGateRunId"], "537fb7c3-edbc-4f67-8dd4-3333143517bf"
+        )
         self.assertEqual(agy["upstreamSpdxWinners"], "65/65")
         self.assertEqual(agy["skillEvaluatorTier1"], "4/4 Grade A 100.0/100")
         self.assertEqual(agy["zensicalPortalPages"], 26)
@@ -215,10 +257,12 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(wpe["noesis"]["visibility"], "public")
         mac = wpe["mac-sota-ecosystem"]
         self.assertEqual(mac["visibility"], "public")
-        self.assertEqual(mac["commitSha"], "b111e191e0cfc728552b98e361fbb437e0114561")
+        self.assertEqual(mac["commitSha"], "8ee2df59f97da51e25e10775de5c8ea864d2a88c")
         self.assertIn("46343114809", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
-        self.assertEqual(wpe["noesis"]["commitSha"], "abc4f2aa473007e842be6005d862f5c83b525529")
+        self.assertEqual(
+            wpe["noesis"]["commitSha"], "79f3deedab20038180e767e3f1ae6ca1cf97f826"
+        )
         self.assertEqual(
             wpe["noesis"]["riskPySha256"],
             "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
@@ -227,14 +271,16 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("46345064324", wpe["noesis"]["liveCiRuns"]["tier0SotaSecurity"])
         cr = wpe["compounding-research"]
         self.assertEqual(cr["visibility"], "public")
-        self.assertEqual(cr["commitSha"], "d35605e80e7621aef78006c765e4cc5e12c3f651")
+        self.assertEqual(cr["commitSha"], "aae20f9c8f4359f01649d448fe2eec5e115f13c8")
         self.assertEqual(cr["adrCount"], 10)
         self.assertEqual(cr["checkScriptGates"], "13/13")
-        self.assertEqual(cr["pytestSummary"], "412 passed, 6 skipped, 0 deselected")
+        self.assertEqual(cr["pytestSummary"], "413 passed, 6 skipped, 0 deselected")
         self.assertIn("46340949148", cr["liveCiRuns"]["convergenceGovernanceCi"])
         self.assertIn("46340949514", cr["liveCiRuns"]["tier0CrossOrgSecurityGate"])
         wj = wpe["waveJNoesisAtelierSeal"]
-        self.assertEqual(wj["controlPlane"]["commitSha"], "8fb6c63247c192c930d06ab4c4396f568fd20b52")
+        self.assertEqual(
+            wj["controlPlane"]["commitSha"], "2425fbc60610909a5da02a394c2f3bae41536a2f"
+        )
         for sha in [
             *wj["repositories"].values(),
             wj["airGappedLocalVaults"]["ai-systems-lab"],
@@ -245,7 +291,7 @@ class TestOrgControlPlane(unittest.TestCase):
         src = wpe["sota-research-convergence"]
         self.assertEqual(src["visibility"], "archived_private")
         self.assertEqual(src["commitSha"], "3f4f7fb3ef8e40eb654991a1269d9a17c85e6e5f")
-        self.assertIn("d35605e8", src["role"])
+        self.assertIn("aae20f9c", src["role"])
         self.assertEqual(
             src["manifestSha256"],
             "844bf8f2d33954387f2fb35994dee6061d534a3806a1d077577cae6eb912c3a0",
@@ -260,16 +306,22 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(src["codexAuditRunId"], "14e272f7-27e0-4ce9-9f71-a1b4d37de079")
         td = wpe["td-studio"]
         self.assertEqual(td["visibility"], "local_private")
-        self.assertEqual(td["commitSha"], "ee1a17a2f0a4b904b4a77557413457007bf3151c")
-        self.assertEqual(td["wipCheckpointSha"], "81221cd8a9a09f2472e75a35297bc9955a139738")
+        self.assertEqual(td["commitSha"], "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7")
+        self.assertEqual(
+            td["wipCheckpointSha"], "81221cd8a9a09f2472e75a35297bc9955a139738"
+        )
         self.assertEqual(td["skillsCount"], 23)
         self.assertEqual(td["offlineTests"], "409 + 179")
-        self.assertEqual(td["cleanWorktreePytestPassed"], 394)
+        self.assertEqual(td["cleanWorktreePytestPassed"], 444)
         self.assertTrue(td["cbmIndexed"])
         self.assertEqual(td["cbmNodes"], 8883)
         self.assertEqual(td["cbmEdges"], 25489)
-        self.assertEqual(td["codexSentinelAutomationId"], "7fedd4da-74c4-4bef-b8a6-f4f8bd110ed6")
-        self.assertEqual(td["codexSentinelRunId"], "ff323b01-7640-4846-9449-9b14e9e8cdfb")
+        self.assertEqual(
+            td["codexSentinelAutomationId"], "7fedd4da-74c4-4bef-b8a6-f4f8bd110ed6"
+        )
+        self.assertEqual(
+            td["codexSentinelRunId"], "ff323b01-7640-4846-9449-9b14e9e8cdfb"
+        )
         self.assertEqual(
             td["structuredChatLeadSessionId"], "2bd81276-eb8b-4245-963e-55195dd47283"
         )
@@ -277,15 +329,16 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(
             wpe["siblingHardenedLabs"],
             {
-                "ai-systems-lab": "a668a0f",
-                "systems-design-lab": "2b558b5",
-                "Personal/studio": "ecd0fc3",
-                "td-studio": "94b12d1",
+                "ai-systems-lab": "aabfda8dde97f74eb1c37379f054e9c8a061a429",
+                "systems-design-lab": "ecc175867fbb8ad009a85a40a810a34a5e546082",
+                "Personal/studio": "fbb862c5616119dfdf75ec722cc66c996d63ba9e",
+                "td-studio": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7",
             },
         )
         ro_proof = wpe["siblingHardenedLabsRoProof"]
         self.assertEqual(
-            ro_proof["ai-systems-lab"]["commitSha"], "a668a0f6cd06f7f7694627db0d0add6567f70e34"
+            ro_proof["ai-systems-lab"]["commitSha"],
+            "a668a0f6cd06f7f7694627db0d0add6567f70e34",
         )
         self.assertEqual(
             ro_proof["ai-systems-lab"]["codexSentinelRun2Id"],
@@ -295,7 +348,8 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(ro_proof["ai-systems-lab"]["zizmorRc"], 0)
         self.assertEqual(ro_proof["ai-systems-lab"]["actionlintRc"], 0)
         self.assertEqual(
-            ro_proof["systems-design-lab"]["commitSha"], "2b558b5272222dd2c2fb038e0615fc2735d9425e"
+            ro_proof["systems-design-lab"]["commitSha"],
+            "2b558b5272222dd2c2fb038e0615fc2735d9425e",
         )
         self.assertEqual(
             ro_proof["systems-design-lab"]["codexSentinelRun2Id"],
@@ -305,7 +359,8 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(ro_proof["systems-design-lab"]["zizmorRc"], 0)
         self.assertEqual(ro_proof["systems-design-lab"]["actionlintRc"], 0)
         self.assertEqual(
-            ro_proof["Personal/studio"]["commitSha"], "ecd0fc3c08d0b8ec95b941af8c115d74a4b0e046"
+            ro_proof["Personal/studio"]["commitSha"],
+            "ecd0fc3c08d0b8ec95b941af8c115d74a4b0e046",
         )
         self.assertEqual(
             ro_proof["Personal/studio"]["codexSentinelRun2Id"],
@@ -316,21 +371,26 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(ro_proof["Personal/studio"]["actionlintRc"], 0)
         w24_labs = wpe["siblingHardenedLabsWave24"]
         self.assertEqual(
-            w24_labs["ai-systems-lab"]["commitSha"], "47f8528b0123894271324e1f7b0ab26c5aaf0207"
+            w24_labs["ai-systems-lab"]["commitSha"],
+            "47f8528b0123894271324e1f7b0ab26c5aaf0207",
         )
         self.assertEqual(w24_labs["ai-systems-lab"]["pytestPassed"], 10)
         self.assertEqual(
-            w24_labs["systems-design-lab"]["commitSha"], "e8dd9a2cc0490533410270cb087405424524072c"
+            w24_labs["systems-design-lab"]["commitSha"],
+            "e8dd9a2cc0490533410270cb087405424524072c",
         )
         self.assertEqual(w24_labs["systems-design-lab"]["pytestPassed"], 10)
         self.assertEqual(
-            w24_labs["Personal/studio"]["commitSha"], "63f9daccbee94e58420810edf3d2f144f31199d0"
+            w24_labs["Personal/studio"]["commitSha"],
+            "63f9daccbee94e58420810edf3d2f144f31199d0",
         )
         self.assertEqual(w24_labs["Personal/studio"]["pytestPassed"], 17)
         self.assertEqual(wpe["tier0-quant"]["visibility"], "archived_private")
         std = wpe["githubSotaWorkflowStandard"]
         self.assertIn("reusable-agy-sota-practice.yml", std["reusableWorkflows"])
-        self.assertIn("aebdcf6156ab6691adf63218240e476564a1ed4c", std["runnerHardening"])
+        self.assertIn(
+            "aebdcf6156ab6691adf63218240e476564a1ed4c", std["runnerHardening"]
+        )
         self.assertEqual(std["gitleaksPin"], "v8.30.1")
         self.assertEqual(std["zizmorPin"], "v1.33.1")
         self.assertEqual(std["zensicalPin"], "0.1.4")
@@ -345,9 +405,16 @@ class TestOrgControlPlane(unittest.TestCase):
         wf_txt = wf.read_text(encoding="utf-8")
         self.assertIn("workflow_call:", wf_txt)
         self.assertIn("permissions: {}", wf_txt)
-        self.assertIn("step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c", wf_txt)
-        self.assertIn("3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43", wf_txt)
-        self.assertIn("551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb", wf_txt)
+        self.assertIn(
+            "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+            wf_txt,
+        )
+        self.assertIn(
+            "3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43", wf_txt
+        )
+        self.assertIn(
+            "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb", wf_txt
+        )
         self.assertIn("gemini[-_ ]pro[-_ ]orchestrator[-_ ]argon", wf_txt)
         self.assertIn('root / "plugins"', wf_txt)
         self.assertIn("_extract_workflow_jobs", wf_txt)
@@ -386,7 +453,9 @@ class TestOrgControlPlane(unittest.TestCase):
         rule_bytes = rule_path.read_bytes()
         self.assertLessEqual(len(rule_bytes), 24000)
         rule_txt = rule_bytes.decode("utf-8")
-        self.assertRegex(rule_txt, r"(?m)^trigger:\s*(always_on|glob|model_decision|manual)$")
+        self.assertRegex(
+            rule_txt, r"(?m)^trigger:\s*(always_on|glob|model_decision|manual)$"
+        )
         self.assertNotRegex(rule_txt, r"<!--.*?-->")
 
         orca_txt = (ROOT / "orca.yaml").read_text(encoding="utf-8")
@@ -400,7 +469,9 @@ class TestOrgControlPlane(unittest.TestCase):
     def test_merge_gate_hardening_invariants(self) -> None:
         # 1. Remote native-agent-stack/.github/ workflow uses must require 40-char SHA pinning.
         bad_uses = "jobs:\n  call:\n    uses: native-agent-stack/.github/.github/workflows/ci.yml@main\n"
-        errs = merge_gate._validate_workflow_uses(".github/workflows/test.yml", bad_uses)
+        errs = merge_gate._validate_workflow_uses(
+            ".github/workflows/test.yml", bad_uses
+        )
         self.assertEqual(len(errs), 1)
         self.assertIn("unpinned GitHub Action", errs[0])
 
@@ -409,9 +480,15 @@ class TestOrgControlPlane(unittest.TestCase):
             + "a" * 40
             + "\n"
         )
-        self.assertEqual(merge_gate._validate_workflow_uses(".github/workflows/test.yml", good_uses), [])
         self.assertEqual(
-            merge_gate._validate_workflow_uses(".github/workflows/test.yml", "uses: ./local\n"), []
+            merge_gate._validate_workflow_uses(".github/workflows/test.yml", good_uses),
+            [],
+        )
+        self.assertEqual(
+            merge_gate._validate_workflow_uses(
+                ".github/workflows/test.yml", "uses: ./local\n"
+            ),
+            [],
         )
 
         # 2. Enforce ADR-0023 shelf parity completely in-memory (Seatbelt RO safe: 0 disk writes).
@@ -426,7 +503,9 @@ class TestOrgControlPlane(unittest.TestCase):
         def fake_is_file(self_p: Path) -> bool:
             if self_p in files:
                 return True
-            if self_p.is_relative_to(tmp) or self_p.is_relative_to(Path("/virtual-empty-home")):
+            if self_p.is_relative_to(tmp) or self_p.is_relative_to(
+                Path("/virtual-empty-home")
+            ):
                 return False
             return orig_is_file(self_p)
 
@@ -462,7 +541,10 @@ class TestOrgControlPlane(unittest.TestCase):
                     "[areas]",
                     '"scripts/dummy.py" = { upstream = "x" }',
                     "[shelf_pins]",
-                    *[f'"pkg{i}" = "{sha}"' for i, sha in enumerate(valid_shas, start=1)],
+                    *[
+                        f'"pkg{i}" = "{sha}"'
+                        for i, sha in enumerate(valid_shas, start=1)
+                    ],
                 ]
             )
             files[tmp / "upstream-map.toml"] = good_pins.rsplit("\n", 1)[0]
@@ -471,7 +553,9 @@ class TestOrgControlPlane(unittest.TestCase):
             files[tmp / "upstream-map.toml"] = good_pins
             unverified_errs = merge_gate._verify_adr0023_hard_upstream_rule(tmp)
             self.assertEqual(len(unverified_errs), 13)
-            self.assertTrue(all("missing from UPSTREAM.md" in e for e in unverified_errs))
+            self.assertTrue(
+                all("missing from UPSTREAM.md" in e for e in unverified_errs)
+            )
 
             # Swapped/unpaired name and SHA in PINS.md must fail closed even if both strings appear separately.
             unpaired_pins_md = tmp / "PINS_UNPAIRED.md"
@@ -490,12 +574,17 @@ class TestOrgControlPlane(unittest.TestCase):
             empty_pins_md = tmp / "PINS.md"
             files[empty_pins_md] = "# empty\n"
             with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
-                ci_errs = merge_gate._verify_adr0023_hard_upstream_rule(tmp, pins_file=empty_pins_md)
+                ci_errs = merge_gate._verify_adr0023_hard_upstream_rule(
+                    tmp, pins_file=empty_pins_md
+                )
             self.assertEqual(len(ci_errs), 13)
 
             # Matching UPSTREAM.md rows verify local parity (shelf_verified=False without PINS.md, True with PINS.md).
             files[tmp / "UPSTREAM.md"] = "\n".join(
-                [f"| `pkg{i}` | `{sha}` | MIT | https://example.invalid | 2026-11-29 | pin | upstream |" for i, sha in enumerate(valid_shas, start=1)]
+                [
+                    f"| `pkg{i}` | `{sha}` | MIT | https://example.invalid | 2026-11-29 | pin | upstream |"
+                    for i, sha in enumerate(valid_shas, start=1)
+                ]
             )
             local_errs, local_shelf = merge_gate._verify_adr0023_with_shelf_status(tmp)
             self.assertEqual(local_errs, [])
@@ -513,7 +602,9 @@ class TestOrgControlPlane(unittest.TestCase):
 
             # 0-byte UPSTREAM.md must fail closed (never report parity).
             files[tmp / "UPSTREAM.md"] = ""
-            empty_up_errs, empty_shelf = merge_gate._verify_adr0023_with_shelf_status(tmp)
+            empty_up_errs, empty_shelf = merge_gate._verify_adr0023_with_shelf_status(
+                tmp
+            )
             self.assertFalse(empty_shelf)
             self.assertTrue(any("empty" in e for e in empty_up_errs))
             self.assertTrue(any("missing from UPSTREAM.md" in e for e in empty_up_errs))
@@ -522,28 +613,38 @@ class TestOrgControlPlane(unittest.TestCase):
         # Construct forbidden ports dynamically so this test file never triggers literal port scans.
         for port in ("4001", "7496", "8796", "8798"):
             self.assertTrue(
-                merge_gate._check_forbidden_broker_ports("src/client.py", f"url = '127.0.0.1:{port}'\n")
+                merge_gate._check_forbidden_broker_ports(
+                    "src/client.py", f"url = '127.0.0.1:{port}'\n"
+                )
             )
             self.assertTrue(
-                merge_gate._check_forbidden_broker_ports("compose.yml", f'ports:\n  - "{port}:{port}"\n')
+                merge_gate._check_forbidden_broker_ports(
+                    "compose.yml", f'ports:\n  - "{port}:{port}"\n'
+                )
             )
             self.assertTrue(
-                merge_gate._check_forbidden_broker_ports(".github/workflows/ci.yml", f"run: app --port {port}\n")
+                merge_gate._check_forbidden_broker_ports(
+                    ".github/workflows/ci.yml", f"run: app --port {port}\n"
+                )
             )
             self.assertEqual(
                 merge_gate._check_forbidden_broker_ports(
-                    "README.md", f"- Live broker endpoints (:{port}) are hard-refused.\n"
+                    "README.md",
+                    f"- Live broker endpoints (:{port}) are hard-refused.\n",
                 ),
                 [],
             )
             self.assertEqual(
                 merge_gate._check_forbidden_broker_ports(
-                    "docs/adr/ADR-0005-paper.md", f"1. Live IBKR ports (`{port}`) are hard-refused.\n"
+                    "docs/adr/ADR-0005-paper.md",
+                    f"1. Live IBKR ports (`{port}`) are hard-refused.\n",
                 ),
                 [],
             )
             self.assertTrue(
-                merge_gate._check_forbidden_broker_ports("README.md", f"curl http://127.0.0.1:{port}/health\n")
+                merge_gate._check_forbidden_broker_ports(
+                    "README.md", f"curl http://127.0.0.1:{port}/health\n"
+                )
             )
 
         # P3: Orca YAML parser must reject duplicate keys and non-string script entries.
@@ -552,31 +653,56 @@ class TestOrgControlPlane(unittest.TestCase):
             "setupAgentStartupPolicy: start-immediately\n"
             "scripts:\n  setup: echo ok\n  archive: echo clean\n"
         )
-        self.assertTrue(any("duplicate top-level key" in e for e in merge_gate._validate_orca_yaml_text(dup_top)))
+        self.assertTrue(
+            any(
+                "duplicate top-level key" in e
+                for e in merge_gate._validate_orca_yaml_text(dup_top)
+            )
+        )
 
         dup_script = (
             "setupAgentStartupPolicy: wait-for-setup\n"
             "scripts:\n  setup: echo 1\n  setup: echo 2\n  archive: echo clean\n"
         )
-        self.assertTrue(any("duplicate scripts key" in e for e in merge_gate._validate_orca_yaml_text(dup_script)))
+        self.assertTrue(
+            any(
+                "duplicate scripts key" in e
+                for e in merge_gate._validate_orca_yaml_text(dup_script)
+            )
+        )
 
         nested_script = (
             "setupAgentStartupPolicy: wait-for-setup\n"
             "scripts:\n  setup:\n    nested: true\n  archive: echo clean\n"
         )
-        self.assertTrue(any("must be a YAML string" in e for e in merge_gate._validate_orca_yaml_text(nested_script)))
+        self.assertTrue(
+            any(
+                "must be a YAML string" in e
+                for e in merge_gate._validate_orca_yaml_text(nested_script)
+            )
+        )
 
         int_script = (
             "setupAgentStartupPolicy: wait-for-setup\n"
             "scripts:\n  setup: 123\n  archive: echo clean\n"
         )
-        self.assertTrue(any("must be a YAML string" in e for e in merge_gate._validate_orca_yaml_text(int_script)))
+        self.assertTrue(
+            any(
+                "must be a YAML string" in e
+                for e in merge_gate._validate_orca_yaml_text(int_script)
+            )
+        )
 
         bool_script = (
             "setupAgentStartupPolicy: wait-for-setup\n"
             "scripts:\n  setup: true\n  archive: echo clean\n"
         )
-        self.assertTrue(any("must be a YAML string" in e for e in merge_gate._validate_orca_yaml_text(bool_script)))
+        self.assertTrue(
+            any(
+                "must be a YAML string" in e
+                for e in merge_gate._validate_orca_yaml_text(bool_script)
+            )
+        )
 
         block_script = (
             "setupAgentStartupPolicy: wait-for-setup\n"
@@ -593,22 +719,30 @@ class TestOrgControlPlane(unittest.TestCase):
             "      if: always()\n"
             "      uses: step-security/harden-runner@" + "a" * 40 + "\n"
         )
-        self.assertFalse(merge_gate._first_step_has_unconditional_harden_runner(cond_job))
+        self.assertFalse(
+            merge_gate._first_step_has_unconditional_harden_runner(cond_job)
+        )
 
         coe_job = (
             "  runs-on: ubuntu-24.04\n"
             "  steps:\n"
-            "    - { uses: 'step-security/harden-runner@" + "a" * 40 + "', continue-on-error: true }\n"
+            "    - { uses: 'step-security/harden-runner@"
+            + "a" * 40
+            + "', continue-on-error: true }\n"
         )
-        self.assertFalse(merge_gate._first_step_has_unconditional_harden_runner(coe_job))
+        self.assertFalse(
+            merge_gate._first_step_has_unconditional_harden_runner(coe_job)
+        )
 
         flow_good_job = (
             "  runs-on: [ubuntu-24.04]\n"
             "  steps:\n"
-            "  - uses: \"step-security/harden-runner@" + "a" * 40 + "\"\n"
+            '  - uses: "step-security/harden-runner@' + "a" * 40 + '"\n'
             "    continue-on-error: false\n"
         )
-        self.assertTrue(merge_gate._first_step_has_unconditional_harden_runner(flow_good_job))
+        self.assertTrue(
+            merge_gate._first_step_has_unconditional_harden_runner(flow_good_job)
+        )
 
         # Quoted first key in a step must be parsed as a step mapping, and trailing unparsed tokens rejected.
         quoted_key_wf = (
@@ -620,10 +754,13 @@ class TestOrgControlPlane(unittest.TestCase):
             "    runs-on: ubuntu-24.04\n"
             "    steps:\n"
             "      - uses: step-security/harden-runner@" + "a" * 40 + "\n"
-            "      - \"uses\": actions/checkout@v4\n"
+            '      - "uses": actions/checkout@v4\n'
         )
         self.assertTrue(
-            any("unpinned GitHub Action" in e for e in merge_gate._validate_workflow_uses("q.yml", quoted_key_wf))
+            any(
+                "unpinned GitHub Action" in e
+                for e in merge_gate._validate_workflow_uses("q.yml", quoted_key_wf)
+            )
         )
         bad_trailing = "name: t\n  stray_indented: 1\n"
         with self.assertRaises(ValueError):
@@ -634,7 +771,11 @@ class TestOrgControlPlane(unittest.TestCase):
 
         def fake_err_walk(p: Path, followlinks: bool = False, onerror: object = None):
             if callable(onerror):
-                onerror(PermissionError(13, "Permission denied", str(Path(p) / "secret-dir")))
+                onerror(
+                    PermissionError(
+                        13, "Permission denied", str(Path(p) / "secret-dir")
+                    )
+                )
             return iter([])
 
         with (
@@ -670,37 +811,52 @@ class TestOrgControlPlane(unittest.TestCase):
             mock.patch.object(
                 Path,
                 "is_dir",
-                lambda s: True
-                if s in {wf_root / ".github", wf_root / ".github" / "workflows", wf_root / ".agents"}
-                else (False if s.is_relative_to(wf_root) else orig_is_dir(s)),
+                lambda s: (
+                    True
+                    if s
+                    in {
+                        wf_root / ".github",
+                        wf_root / ".github" / "workflows",
+                        wf_root / ".agents",
+                    }
+                    else (False if s.is_relative_to(wf_root) else orig_is_dir(s))
+                ),
             ),
             mock.patch.object(
                 Path,
                 "is_file",
-                lambda s: True
-                if s in {bad_wf, sym_md, sym_wf}
-                else (False if s.is_relative_to(wf_root) else orig_is_file(s)),
+                lambda s: (
+                    True
+                    if s in {bad_wf, sym_md, sym_wf}
+                    else (False if s.is_relative_to(wf_root) else orig_is_file(s))
+                ),
             ),
             mock.patch.object(
                 Path,
                 "is_symlink",
-                lambda s: True
-                if s in {sym_md, sym_wf}
-                else (False if s.is_relative_to(wf_root) else orig_is_symlink(s)),
+                lambda s: (
+                    True
+                    if s in {sym_md, sym_wf}
+                    else (False if s.is_relative_to(wf_root) else orig_is_symlink(s))
+                ),
             ),
             mock.patch.object(
                 Path,
                 "iterdir",
-                lambda s: iter([bad_wf, sym_wf])
-                if s == wf_root / ".github" / "workflows"
-                else (iter([]) if s.is_relative_to(wf_root) else orig_iterdir(s)),
+                lambda s: (
+                    iter([bad_wf, sym_wf])
+                    if s == wf_root / ".github" / "workflows"
+                    else (iter([]) if s.is_relative_to(wf_root) else orig_iterdir(s))
+                ),
             ),
             mock.patch.object(
                 os,
                 "walk",
-                lambda p, followlinks=False, onerror=None: [(str(p), [], ["symlinked-outside.md"])]
-                if Path(p) == wf_root / ".agents"
-                else [],
+                lambda p, followlinks=False, onerror=None: (
+                    [(str(p), [], ["symlinked-outside.md"])]
+                    if Path(p) == wf_root / ".agents"
+                    else []
+                ),
             ),
             mock.patch.object(
                 Path,
@@ -713,7 +869,9 @@ class TestOrgControlPlane(unittest.TestCase):
             ),
         ):
             agy_errs = merge_gate._verify_agy_policy(wf_root)
-            self.assertTrue(any("permissions must be empty mapping" in e for e in agy_errs))
+            self.assertTrue(
+                any("permissions must be empty mapping" in e for e in agy_errs)
+            )
 
         late_job = (
             "  runs-on: ubuntu-24.04\n"
@@ -721,8 +879,41 @@ class TestOrgControlPlane(unittest.TestCase):
             "    - uses: actions/checkout@" + "b" * 40 + "\n"
             "    - uses: step-security/harden-runner@" + "a" * 40 + "\n"
         )
-        self.assertFalse(merge_gate._first_step_has_unconditional_harden_runner(late_job))
+        self.assertFalse(
+            merge_gate._first_step_has_unconditional_harden_runner(late_job)
+        )
         self.assertEqual(merge_gate._verify_agy_policy(ROOT), [])
+
+    def test_tailscale_tripwire_and_upstream_drift_parity(self) -> None:
+        # Construct synthetic Tailscale literals dynamically so this file stays clean.
+        sample_ip = f"100.{110}.{115}.22"
+        sample_host = f"demo-node.{'ts'}.net"
+        tripwires = dict(merge_gate.TRIPWIRE_PATTERNS)
+        self.assertIsNotNone(
+            tripwires["Private Tailscale IP"].search(f"host={sample_ip}")
+        )
+        self.assertIsNotNone(
+            tripwires["Private Tailscale Hostname"].search(f"ssh {sample_host}")
+        )
+
+        errors, targets = check_upstream_drift.check_parity(ROOT)
+        self.assertEqual(errors, [], f"Unexpected parity errors: {errors}")
+        self.assertGreaterEqual(len(targets), 25)
+
+        ci_path = ROOT / ".github" / "workflows" / "ci.yml"
+        orig_read_text = Path.read_text
+
+        def fake_read_text(
+            self_p: Path, encoding: str | None = None, errors: str | None = None
+        ) -> str:
+            raw = orig_read_text(self_p, encoding=encoding, errors=errors)
+            if self_p == ci_path:
+                return raw.replace("0.17.6", "0.16.0")
+            return raw
+
+        with mock.patch.object(Path, "read_text", fake_read_text):
+            drift_errs, _ = check_upstream_drift.check_parity(ROOT)
+        self.assertTrue(any("ruff pin" in err for err in drift_errs), drift_errs)
 
 
 if __name__ == "__main__":

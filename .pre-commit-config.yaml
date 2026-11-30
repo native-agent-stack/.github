@@ -21,6 +21,24 @@ repos:
         entry: Dotenv files hold keys and stay out of git.
         language: fail
         files: (^|/)\.env(?!\.example$)
+      - id: ruff-check
+        name: ruff lint check (scripts and tests)
+        entry: ruff check scripts tests
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: ruff-format
+        name: ruff format check (scripts and tests)
+        entry: ruff format --check scripts tests
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: upstream-drift-parity
+        name: verify UPSTREAM.md, upstream-map.toml, workflow & manifest parity
+        entry: python3 scripts/check_upstream_drift.py --check-parity
+        language: system
+        pass_filenames: false
+        always_run: true
       - id: architecture-catalog
         name: verify MADR 4.0 catalog and org manifest bijection
         entry: python3 scripts/architecture_catalog.py --check

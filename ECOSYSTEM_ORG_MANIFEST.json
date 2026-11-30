@@ -62,7 +62,7 @@
     "P1_claude_code": "Claude Code (Tier-0 Charter + direct upstream codebase-memory-mcp 0.12.1 & xerj v1.0.0-rc.105)",
     "P2_openai_codex": "OpenAI Codex CLI + direct upstream codebase-memory-mcp 0.12.1 & xerj v1.0.0-rc.105",
     "P3_deepseek_harness": "DeepSeek Harness + 3-OS privacy gate + direct upstream codebase-memory-mcp 0.12.1 & xerj v1.0.0-rc.105",
-    "P4_orca_cockpit": "stablyai/orca v1.4.282 isolated worktree supervisor (9 local Mac repos incl. noesis, agy-sota-convergence, dot-github, td-studio, sota-research-convergence, tier0-quant, and 3 isolated labs)"
+    "P4_orca_cockpit": "stablyai/orca v1.4.282 (local Orca.app CLI 1.4.280) isolated worktree supervisor (18 local Mac repos: dot-github, studio-org-dot-github, noesis, agy-sota-convergence, mac-sota-ecosystem, td-studio, compounding-research, illustration-studio, week9-pixel-studio, week10-sound-studio, week11-sound-lab, librarium, librarium-course, nas-ops, phoyo, and 3 air-gapped labs ai-systems-lab, systems-design-lab, Personal/studio)"
   },
   "compoundingPromotionStages": [
     "STAGE_1_PREWALL_RESEARCH_LE_2026_10_15",
@@ -135,21 +135,21 @@
         "url": "https://github.com/seathatflowsinourveins/noesis",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "abc4f2aa473007e842be6005d862f5c83b525529",
+        "commitSha": "79f3deedab20038180e767e3f1ae6ca1cf97f826",
         "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
       },
       "mac-sota-ecosystem": {
         "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "b111e191e0cfc728552b98e361fbb437e0114561",
+        "commitSha": "8ee2df59f97da51e25e10775de5c8ea864d2a88c",
         "role": "Apple Silicon workstation for general and creative AGY work, local Metal research, and optional Noesis federation."
       },
       "agy-sota-convergence": {
         "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "9e8443351c23cbd314e8b72c14a0ef7d486aa725",
+        "commitSha": "fc1349f5455b89818777597aa6b46658e36aef0a",
         "role": "Google Antigravity practice, plugin pack, and convergence manifest."
       }
     },
@@ -1289,17 +1289,17 @@
       "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
       "visibility": "public",
       "version": "3.3.13",
-      "commitSha": "9e8443351c23cbd314e8b72c14a0ef7d486aa725",
+      "commitSha": "fc1349f5455b89818777597aa6b46658e36aef0a",
       "manifestSha256": "2696188d54671d60db430d7509a2b008334c7148779c909a742adc0a34165c85",
       "liveCiRuns": {
         "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/46343499539",
         "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/46343499053"
       },
-      "trackedFiles": 92,
+      "trackedFiles": 93,
       "manifestGates": "18/18",
       "checkScriptGates": "15/15",
       "checkScriptReadOnlySandboxSafe": true,
-      "unittestCount": 84,
+      "unittestCount": 85,
       "cycle4XerjEcosystemAuditStatus": "PASS",
       "cycle2AdversarialGateStatus": "PASS_WITH_FINDINGS",
       "cycle2AdversarialGateRunId": "537fb7c3-edbc-4f67-8dd4-3333143517bf",
@@ -1315,9 +1315,9 @@
         "idleRulesAgentsMd": false,
         "byteParitySyncedFiles": "8/8"
       },
-      "role": "Public standalone Google Antigravity (AGY 2.0, App 2.36.0 / CLI 1.5.20, ty 0.0.113) SOTA Convergence Architecture v3.3.13 (9e844335, PR #2-#9 merged incl. PR #9 OpenCode 2.4.3 parity, prek.toml, uv.lock ignored & CI 46343499539, 12 bounded MADR 4.0.0 ADRs, 5/5 SLOC caps, 84/84 unittest PASS on Mac & Win32, 18/18 manifest gates, Nov-30 retiring-model AST & plugin-agent parity closed, audit_ecosystem_hygiene.py --json --strict PASS on Mac & Win32, actionlint & zizmor --persona=pedantic rc=0, gitleaks 0 leaks, main-gate ruleset #28351549, sha_pinning_required=true, secret_scanning + push_protection + dependabot_security_updates enabled, 22-file zero-wrapper native AGY Plugin Pack plugins/agy-sota-practice/; Wave K Mac sentinel agy-compounding-sentinel fast-forwarded to 9e844335, dirty=0, xerj :9200 fresh)",
+      "role": "Public standalone Google Antigravity (AGY 2.0, App 2.36.0 / CLI 1.5.20, ty 0.0.113) SOTA Convergence Architecture v3.3.13 (fc1349f5, PR #2-#11 merged incl. PR #9 OpenCode 2.4.3 parity, prek.toml, uv.lock ignored & CI 46343499539, 12 bounded MADR 4.0.0 ADRs, 5/5 SLOC caps, 85/85 unittest PASS on Mac & Win32, 18/18 manifest gates, Nov-30 retiring-model AST & plugin-agent parity closed, audit_ecosystem_hygiene.py --json --strict PASS on Mac & Win32, actionlint & zizmor --persona=pedantic rc=0, gitleaks 0 leaks, main-gate ruleset #28351549, sha_pinning_required=true, secret_scanning + push_protection + dependabot_security_updates enabled, 22-file zero-wrapper native AGY Plugin Pack plugins/agy-sota-practice/; Wave K Mac sentinel agy-compounding-sentinel fast-forwarded to fc1349f5, dirty=0, xerj :9200 fresh)",
       "wave24Sentinels": {
-        "commitSha": "9e8443351c23cbd314e8b72c14a0ef7d486aa725",
+        "commitSha": "fc1349f5455b89818777597aa6b46658e36aef0a",
         "macSentinel": "agy-compounding-sentinel",
         "noesisSentinel": "noesis-compounding-sentinel",
         "dirty": 0,
@@ -1328,27 +1328,27 @@
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "abc4f2aa473007e842be6005d862f5c83b525529",
+      "commitSha": "79f3deedab20038180e767e3f1ae6ca1cf97f826",
       "riskPySha256": "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
       "liveCiRuns": {
         "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/46345064386",
         "tier0SotaSecurity": "https://github.com/seathatflowsinourveins/noesis/actions/runs/46345064324"
       },
-      "role": "Active public Tier-0 quantitative trading & research successor on GitHub (abc4f2aa, PR #104-#125 merged incl. #123 exponential 422 backoff & #125 AGENTS.md 11L/1355c/0<!-- budget + gemini-3-pro test alignment; Mac dirty=0, CI 46345064324/46345064425 green, ibkr-paper running/healthy on 127.0.0.1:4002; risk.py SHA-256 unchanged, live_execution_enabled=False; all workflows hardened with step-security/harden-runner v2.23.0 + top-level permissions: {} + environment: sota-automation, sha_pinning_required=true, protect-main ruleset #28138316, secret_scanning + push_protection + dependabot_security_updates enabled, zero yfinance imports, zizmor rc=0, actionlint rc=0, MAC_BROKER_PORTS=0)",
+      "role": "Active public Tier-0 quantitative trading & research successor on GitHub (79f3deed, PR #104-#134 merged incl. #123 exponential 422 backoff, #125 AGENTS.md 11L/1355c/0<!-- budget + gemini-3-pro test alignment, and PIT tier0.conviction-universe-rank.v1 6/6 PROMOTE; Mac dirty=0, CI 46345064324/46345064425 green, ibkr-paper running/healthy on 127.0.0.1:4002; risk.py SHA-256 unchanged, live_execution_enabled=False; all workflows hardened with step-security/harden-runner v2.23.0 + top-level permissions: {} + environment: sota-automation, sha_pinning_required=true, protect-main ruleset #28138316, secret_scanning + push_protection + dependabot_security_updates enabled, zero yfinance imports, zizmor rc=0, actionlint rc=0, MAC_BROKER_PORTS=0)",
       "shaPinningRequired": true
     },
     "compounding-research": {
       "url": "https://github.com/noesis-atelier/compounding-research",
       "visibility": "public",
-      "commitSha": "d35605e80e7621aef78006c765e4cc5e12c3f651",
+      "commitSha": "aae20f9c8f4359f01649d448fe2eec5e115f13c8",
       "adrCount": 10,
       "checkScriptGates": "13/13",
-      "pytestSummary": "412 passed, 6 skipped, 0 deselected",
+      "pytestSummary": "413 passed, 6 skipped, 0 deselected",
       "liveCiRuns": {
         "convergenceGovernanceCi": "https://github.com/noesis-atelier/compounding-research/actions/runs/46340949148",
         "tier0CrossOrgSecurityGate": "https://github.com/noesis-atelier/compounding-research/actions/runs/46340949514"
       },
-      "role": "Public compounding research successor to archived sota-research-convergence (d35605e8, PR #1-#5 merged incl. PR #5 noesis pin updated to 212a622a & SOTA_CONVERGENCE_MANIFEST re-sealed, ADR-0009/ADR-0010, [ALL 13 GATES PASSED], 412 passed, 6 skipped, 0 deselected, [AUDIT PASS] planes=7 adrs=10 src_loc=1197 tracks=3, 0 blocking CVEs, gitleaks 0 leaks, CI 46340949148/46340949514 success)"
+      "role": "Public compounding research successor to archived sota-research-convergence (aae20f9c, PR #1-#6 merged incl. PR #5 noesis pin updated & PR #6 GEMINI.md symlink + PIT tier0.conviction-universe-rank.v1 export, ADR-0009/ADR-0010, [ALL 13 GATES PASSED], 413 passed, 6 skipped, 0 deselected, [AUDIT PASS] planes=7 adrs=10 src_loc=1197 tracks=3, 0 blocking CVEs, gitleaks 0 leaks, CI 46340949148/46340949514 success)"
     },
     "sota-research-convergence": {
       "url": "https://github.com/seathatflowsinourveins/sota-research-convergence",
@@ -1363,23 +1363,23 @@
       "invariantTestsCount": 14,
       "checkScriptReadOnlySandboxSafe": true,
       "codexAuditRunId": "14e272f7-27e0-4ce9-9f71-a1b4d37de079",
-      "role": "Archived private on GitHub (synced 0/0 at 3f4f7fb3, actionsEnabled=false per ADR-0001 private-repo billing boundary, 0 open PRs; superseded by public noesis-atelier/compounding-research @ d35605e8 PR #1-#5 ADR-0009/ADR-0010 w/ --no-token loopback marimo dashboards, mise.toml, justfile, 6/6 stdio MCP parity, [ALL 13 GATES PASSED] 412 passed, 6 skipped, CI 46340949148/46340949514 and noesis-atelier/.github @ 8fb6c632); 7-plane 3-track SOTA research convergence framework passing [ALL 13 GATES PASSED] (395 passed, 2 skipped, 0 deselected), Track A aligned to active noesis, retiring-model + wildcard-bind AST rules added, 8/12 MADR 4.0 ADRs, 1,197/1,200 prod LOC, uv.lock=328 == sbom=328 (0 blocking CVEs), zizmor --persona=pedantic rc=0, gitleaks 0 leaks",
+      "role": "Archived private on GitHub (synced 0/0 at 3f4f7fb3, actionsEnabled=false per ADR-0001 private-repo billing boundary, 0 open PRs; superseded by public noesis-atelier/compounding-research @ aae20f9c PR #1-#6 ADR-0009/ADR-0010 w/ --no-token loopback marimo dashboards, mise.toml, justfile, 6/6 stdio MCP parity, [ALL 13 GATES PASSED] 413 passed, 6 skipped, CI 46340949148/46340949514 and noesis-atelier/.github @ 2425fbc6); 7-plane 3-track SOTA research convergence framework passing [ALL 13 GATES PASSED] (395 passed, 2 skipped, 0 deselected), Track A aligned to active noesis, retiring-model + wildcard-bind AST rules added, 8/12 MADR 4.0 ADRs, 1,197/1,200 prod LOC, uv.lock=328 == sbom=328 (0 blocking CVEs), zizmor --persona=pedantic rc=0, gitleaks 0 leaks",
       "actionsEnabled": false
     },
     "waveJNoesisAtelierSeal": {
       "controlPlane": {
         "repo": "noesis-atelier/.github",
-        "commitSha": "8fb6c63247c192c930d06ab4c4396f568fd20b52"
+        "commitSha": "2425fbc60610909a5da02a394c2f3bae41536a2f"
       },
       "repositories": {
-        "noesis-atelier/td-studio": "ee1a17a2f0a4b904b4a77557413457007bf3151c",
-        "noesis-atelier/compounding-research": "d35605e80e7621aef78006c765e4cc5e12c3f651",
+        "noesis-atelier/td-studio": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7",
+        "noesis-atelier/compounding-research": "aae20f9c8f4359f01649d448fe2eec5e115f13c8",
         "noesis-atelier/illustration-studio": "90e65fc789ef2a42845dc9186a079f635428b613",
-        "noesis-atelier/week9-pixel-studio": "84aed64de7970ace654715dcf3e481a6a758f327",
-        "noesis-atelier/week10-sound-studio": "5e51fbef39481d3e951a1435077c4758323aec84",
-        "noesis-atelier/week11-sound-lab": "74e1d790e6dd4c02a09f5d4a86c215242dc1ba6f",
-        "noesis-atelier/librarium": "3be74faf4c62fb9b336bf50b14ecf4223e176de3",
-        "noesis-atelier/librarium-course": "15b3547c82b77e8ca8380c13e70af5518bfd95f0",
+        "noesis-atelier/week9-pixel-studio": "dec0ad787fb9672c94bc58a50173ef68670b85ea",
+        "noesis-atelier/week10-sound-studio": "cd19a4d5d44767376cce53ca2216cdb210f78339",
+        "noesis-atelier/week11-sound-lab": "48c514a506036e5253f6c4ffa8db16c3d85c432c",
+        "noesis-atelier/librarium": "fd35731ccc047c24163265c501a264787b8c8d31",
+        "noesis-atelier/librarium-course": "cbc88d3921d3ba41ad6a2cfbb3b884c2eae54ff4",
         "noesis-atelier/nas-ops": "dcc0c4ed0d424d8e834df90d9b27e4b5b1c99e6e",
         "noesis-atelier/phoyo": "3dcf83040d78c28ade90ad4418a7f828d64a8541"
       },
@@ -1392,12 +1392,12 @@
     },
     "td-studio": {
       "visibility": "local_private",
-      "commitSha": "ee1a17a2f0a4b904b4a77557413457007bf3151c",
-      "wipCheckpointBranch": "wip/phases-studio-checkpoint-20261129",
+      "commitSha": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7",
+      "wipCheckpointBranch": "archive/phases-studio-checkpoint-20261129",
       "wipCheckpointSha": "81221cd8a9a09f2472e75a35297bc9955a139738",
       "skillsCount": 23,
       "offlineTests": "409 + 179",
-      "cleanWorktreePytestPassed": 394,
+      "cleanWorktreePytestPassed": 444,
       "cbmIndexed": true,
       "cbmNodes": 8883,
       "cbmEdges": 25489,
@@ -1405,13 +1405,13 @@
       "codexSentinelRunId": "ff323b01-7640-4846-9449-9b14e9e8cdfb",
       "structuredChatLeadSessionId": "2bd81276-eb8b-4245-963e-55195dd47283",
       "staleWorktreesPruned": 14,
-      "role": "Local TouchDesigner 2025.33230 generative studio workspace hardened under Waves 3-K (ee1a17a2 AGENTS.md 14L/1363c/0<!-- budget + docs/AGENT_ARCHITECTURE.md, 23 locked skills [19 td-* + 4 studio-*] in UPSTREAM_SKILLS_LOCK.json, rules/td_studio_invariants.yml ast-grep rules, 3 specialist agents, 222 WIP files SHA-256 checkpointed onto wip/phases-studio-checkpoint-20261129 @ 81221cd8; ty 0.0.108 synced across main + td-ecosystem-lead + td-sota-loop with 394 passed / 22 deselected offline pytest, 6/6 prek, ruff/ty/gitleaks rc=0, 0 retiring-slug hits, orphan td-phases-fable retired)"
+      "role": "Local TouchDesigner 2025.33230 generative studio workspace hardened under Waves 3-K (b7b5ed44 AGENTS.md 14L/1363c/0<!-- budget + docs/AGENT_ARCHITECTURE.md, 23 locked skills [19 td-* + 4 studio-*] in UPSTREAM_SKILLS_LOCK.json, rules/td_studio_invariants.yml ast-grep rules, 3 specialist agents, 222 WIP files SHA-256 checkpointed onto archive/phases-studio-checkpoint-20261129 @ 81221cd8; ty 0.0.113 synced across main + td-ecosystem-lead + td-sota-loop with 444 passed / 23 deselected offline pytest, 6/6 prek, ruff/ty/gitleaks rc=0, 0 retiring-slug hits, orphan td-phases-fable retired)"
     },
     "siblingHardenedLabs": {
-      "ai-systems-lab": "a668a0f",
-      "systems-design-lab": "2b558b5",
-      "Personal/studio": "ecd0fc3",
-      "td-studio": "94b12d1"
+      "ai-systems-lab": "aabfda8dde97f74eb1c37379f054e9c8a061a429",
+      "systems-design-lab": "ecc175867fbb8ad009a85a40a810a34a5e546082",
+      "Personal/studio": "fbb862c5616119dfdf75ec722cc66c996d63ba9e",
+      "td-studio": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7"
     },
     "siblingHardenedLabsRoProof": {
       "ai-systems-lab": {
@@ -1506,13 +1506,13 @@
     "mac-sota-ecosystem": {
       "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
       "visibility": "public",
-      "commitSha": "b111e191e0cfc728552b98e361fbb437e0114561",
+      "commitSha": "8ee2df59f97da51e25e10775de5c8ea864d2a88c",
       "rulesetId": 28352960,
       "shaPinningRequired": true,
       "liveCiRuns": {
         "ci": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem/actions/runs/46343114809"
       },
-      "role": "Active public Sovereign Apple Silicon Mac SOTA Ecosystem (b111e191, PR #12-#18 merged: PR #18 Layer-A vs Layer-B ADR-0006 clarification aligned with noesis-atelier/.github ADR-0002, CI 46343114809, 52 passed, VERIFY_CLEAN_INSTALL_LAYERS_OK=1, PASS=37 WARN=0 FAIL=0, 11/11 prek, xerj :9200 fresh; workflows hardened with step-security/harden-runner v2.23.0 on Linux+macOS & aligned jdx/mise-action v5.3.0, protect-main ruleset #28352960, sha_pinning_required=true, secret_scanning + push_protection + dependabot_security_updates enabled, zizmor --persona=pedantic rc=0, actionlint rc=0, MAC_HYGIENE_RC=0)"
+      "role": "Active public Sovereign Apple Silicon Mac SOTA Ecosystem (8ee2df59, PR #12-#20 merged: PR #18 Layer-A vs Layer-B ADR-0006 clarification aligned with noesis-atelier/.github ADR-0002, PR #20 upstream drift monitor + Orca automations, CI 46343114809, 55 passed, VERIFY_CLEAN_INSTALL_LAYERS_OK=1, PASS=37 WARN=0 FAIL=0, 11/11 prek, xerj :9200 fresh; workflows hardened with step-security/harden-runner v2.23.0 on Linux+macOS & aligned jdx/mise-action v5.3.0, protect-main ruleset #28352960, sha_pinning_required=true, secret_scanning + push_protection + dependabot_security_updates enabled, zizmor --persona=pedantic rc=0, actionlint rc=0, MAC_HYGIENE_RC=0)"
     }
   }
 }

@@ -18,4 +18,5 @@
 
 [areas]
 "scripts/architecture_catalog.py" = { upstream = "orca", how = "build-on", feature = "MADR 4.0 ADR catalog and SHA-pinned GitHub Actions verifier", why = "enforce zero-drift org-wide governance catalogs" }
+"scripts/check_upstream_drift.py" = { upstream = "ruff", how = "build-on", feature = "Offline UPSTREAM.md/workflow/manifest parity and online GitHub/PyPI release drift auditor", why = "enforce upstream-only source-of-truth parity across dot-github" }
 "scripts/merge_gate.py" = { upstream = "gitleaks", how = "build-on", feature = "Org-level zero-leak, SHA-pinned CI, and manifest merge gate", why = "block unpinned Actions or privacy leaks across native-agent-stack" }

@@ -9,7 +9,7 @@
 
 ## Context and Problem Statement
 
-The `native-agent-stack` organization operates across a portable Apple M5 Max (`64 GB` RAM) lead workstation and a paired stationary Threadripper (`64` cores, `128 GB` RAM, RTX 4090, `100.110.115.22`) heavy workstation undergoing a clean `meridian` WSL2 distro reset (`meridian` `ADR-0055` & `ADR-0056`).
+The `native-agent-stack` organization operates across a portable Apple M5 Max (`64 GB` RAM) lead workstation and a paired stationary Threadripper (`64` cores, `128 GB` RAM, RTX 4090, `<NOESIS_TAILSCALE_IP>`) heavy workstation undergoing a clean `meridian` WSL2 distro reset (`meridian` `ADR-0055` & `ADR-0056`).
 
 ## Decision Outcome
 

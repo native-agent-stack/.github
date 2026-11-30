@@ -1336,7 +1336,7 @@
       "invariantTestsCount": 14,
       "checkScriptReadOnlySandboxSafe": true,
       "codexAuditRunId": "14e272f7-27e0-4ce9-9f71-a1b4d37de079",
-      "role": "Archived private on GitHub (synced 0/0 at 3f4f7fb3, actionsEnabled=false per ADR-0001 private-repo billing boundary, 0 open PRs; retained locally for continuity); 7-plane 3-track SOTA research convergence framework passing [ALL 13 GATES PASSED] (395 passed, 2 skipped, 0 deselected), Track A aligned to active noesis, retiring-model + wildcard-bind AST rules added, 8/12 MADR 4.0 ADRs, 1,197/1,200 prod LOC, uv.lock=328 == sbom=328 (0 blocking CVEs), zizmor --persona=pedantic rc=0, gitleaks 0 leaks",
+      "role": "Archived private on GitHub (synced 0/0 at 3f4f7fb3, actionsEnabled=false per ADR-0001 private-repo billing boundary, 0 open PRs; superseded by public noesis-atelier/compounding-research @ 05184e72 ADR-0009 and noesis-atelier/.github @ 7bc1bda4); 7-plane 3-track SOTA research convergence framework passing [ALL 13 GATES PASSED] (395 passed, 2 skipped, 0 deselected), Track A aligned to active noesis, retiring-model + wildcard-bind AST rules added, 8/12 MADR 4.0 ADRs, 1,197/1,200 prod LOC, uv.lock=328 == sbom=328 (0 blocking CVEs), zizmor --persona=pedantic rc=0, gitleaks 0 leaks",
       "actionsEnabled": false
     },
     "td-studio": {
@@ -1439,9 +1439,9 @@
       "rulesetId": 28352960,
       "shaPinningRequired": true,
       "liveCiRuns": {
-        "ci": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem/actions/runs/46311368698"
+        "ci": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem/actions/runs/46329537291"
       },
-      "role": "Active public Sovereign Apple Silicon Mac SOTA Ecosystem (669a0604, PR #12-#14 merged; workflows hardened with step-security/harden-runner v2.23.0 on Linux+macOS & aligned jdx/mise-action v5.3.0, protect-main ruleset #28352960, sha_pinning_required=true, secret_scanning + push_protection + dependabot_security_updates enabled, zizmor --persona=pedantic rc=0, actionlint rc=0, 51/51 pytest, doctor-mac-foundation.sh PASS=33 WARN=0 FAIL=0 DOCTOR_RC=0, MAC_HYGIENE_RC=0)"
+      "role": "Active public Sovereign Apple Silicon Mac SOTA Ecosystem (669a0604, PR #12-#16 merged: PR #15 4c3c74c5 52/52 pytest & doctor-mac-foundation.sh PASS=32 WARN=0 FAIL=0 DOCTOR_RC=0 + PR #16 669a0604 retiring qmd/omp/omniroute & com.mac-sota LaunchAgents aligned with agy-sota-convergence PR #6; workflows hardened with step-security/harden-runner v2.23.0 on Linux+macOS & aligned jdx/mise-action v5.3.0, protect-main ruleset #28352960, sha_pinning_required=true, secret_scanning + push_protection + dependabot_security_updates enabled, zizmor --persona=pedantic rc=0, actionlint rc=0, MAC_HYGIENE_RC=0)"
     }
   }
 }

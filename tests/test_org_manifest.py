@@ -183,10 +183,10 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(agy["url"], "https://github.com/seathatflowsinourveins/agy-sota-convergence")
         self.assertEqual(agy["visibility"], "public")
         self.assertEqual(agy["version"], "3.3.13")
-        self.assertEqual(agy["commitSha"], "4c0eec4d370242e34b138a91eb0d16315d450a82")
+        self.assertEqual(agy["commitSha"], "9c6a8f9a2ed660ab67ae1158bd84c2e9fd6def5f")
         self.assertEqual(
             agy["manifestSha256"],
-            "c83f1b8f18cf4cd45da21720cbb7040da5feacc1f2fcbb1dba821b03ca9269e1",
+            "1aeed684facd871941d930b2442a7964fb7af73a0549ca25ffa023c6faf71885",
         )
         self.assertIn("sotaConvergenceGates", agy["liveCiRuns"])
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])
@@ -194,7 +194,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(agy["manifestGates"], "18/18")
         self.assertEqual(agy["checkScriptGates"], "15/15")
         self.assertTrue(agy["checkScriptReadOnlySandboxSafe"])
-        self.assertEqual(agy["unittestCount"], 83)
+        self.assertEqual(agy["unittestCount"], 84)
         self.assertEqual(agy["cycle4XerjEcosystemAuditStatus"], "PASS")
         self.assertEqual(agy["cycle2AdversarialGateStatus"], "PASS_WITH_FINDINGS")
         self.assertEqual(agy["cycle2AdversarialGateRunId"], "537fb7c3-edbc-4f67-8dd4-3333143517bf")
@@ -213,7 +213,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(mac["visibility"], "public")
         self.assertEqual(mac["commitSha"], "ba0000b63ffa77d052448e2e013a3f446adffc57")
         self.assertTrue(mac["shaPinningRequired"])
-        self.assertEqual(wpe["noesis"]["commitSha"], "b29dba23b7d29228f463f95b89450141d90e45c6")
+        self.assertEqual(wpe["noesis"]["commitSha"], "5a59ce2721a9f67a2fd008e0f9aaf7cb4fe760f0")
         src = wpe["sota-research-convergence"]
         self.assertEqual(src["visibility"], "archived_private")
         self.assertEqual(src["commitSha"], "3f4f7fb3ef8e40eb654991a1269d9a17c85e6e5f")

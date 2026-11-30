@@ -183,7 +183,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(agy["url"], "https://github.com/seathatflowsinourveins/agy-sota-convergence")
         self.assertEqual(agy["visibility"], "public")
         self.assertEqual(agy["version"], "3.3.13")
-        self.assertEqual(agy["commitSha"], "37cc557967154543c6cc71f168f63be700d3899c")
+        self.assertEqual(agy["commitSha"], "76df7601b46645365e2ed4fc0a01e40cd0506cf0")
         self.assertEqual(
             agy["manifestSha256"],
             "5ab9ddec1335a0b85870154c3b87b17304b98ace7732bf18c68d3fb7b83329e5",
@@ -211,9 +211,9 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(wpe["noesis"]["visibility"], "public")
         mac = wpe["mac-sota-ecosystem"]
         self.assertEqual(mac["visibility"], "public")
-        self.assertEqual(mac["commitSha"], "669a06043aab34ec1f01f84e79abfb51f9852366")
+        self.assertEqual(mac["commitSha"], "809855d64f48114be3d58eff1c963a07bb6ee146")
         self.assertTrue(mac["shaPinningRequired"])
-        self.assertEqual(wpe["noesis"]["commitSha"], "5a59ce2721a9f67a2fd008e0f9aaf7cb4fe760f0")
+        self.assertEqual(wpe["noesis"]["commitSha"], "401fc3854cdba00fe325b45b8e40cda78e15c90f")
         src = wpe["sota-research-convergence"]
         self.assertEqual(src["visibility"], "archived_private")
         self.assertEqual(src["commitSha"], "3f4f7fb3ef8e40eb654991a1269d9a17c85e6e5f")

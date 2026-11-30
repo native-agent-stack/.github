@@ -186,7 +186,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(agy["commitSha"], "37cc557967154543c6cc71f168f63be700d3899c")
         self.assertEqual(
             agy["manifestSha256"],
-            "1aeed684facd871941d930b2442a7964fb7af73a0549ca25ffa023c6faf71885",
+            "5ab9ddec1335a0b85870154c3b87b17304b98ace7732bf18c68d3fb7b83329e5",
         )
         self.assertIn("sotaConvergenceGates", agy["liveCiRuns"])
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])
@@ -231,7 +231,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(src["codexAuditRunId"], "14e272f7-27e0-4ce9-9f71-a1b4d37de079")
         td = wpe["td-studio"]
         self.assertEqual(td["visibility"], "local_private")
-        self.assertEqual(td["commitSha"], "128c6080246896fd7083a0c281cf6d72631028cb")
+        self.assertEqual(td["commitSha"], "fad4796a5140fa13902386b1817d52784d27ded1")
         self.assertEqual(td["wipCheckpointSha"], "81221cd8a9a09f2472e75a35297bc9955a139738")
         self.assertEqual(td["skillsCount"], 22)
         self.assertEqual(td["offlineTests"], "409 + 179")
@@ -251,7 +251,7 @@ class TestOrgControlPlane(unittest.TestCase):
                 "ai-systems-lab": "a668a0f",
                 "systems-design-lab": "2b558b5",
                 "Personal/studio": "ecd0fc3",
-                "td-studio": "128c608",
+                "td-studio": "fad4796",
             },
         )
         ro_proof = wpe["siblingHardenedLabsRoProof"]

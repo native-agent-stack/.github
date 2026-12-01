@@ -1369,7 +1369,7 @@
     "waveJNoesisAtelierSeal": {
       "controlPlane": {
         "repo": "noesis-atelier/.github",
-        "commitSha": "cb32542df757b8b3111f6623ff8e9b535586f60d"
+        "commitSha": "1fdfb38f3a56711fc9283333bfb38a324f72c3ff"
       },
       "repositories": {
         "noesis-atelier/td-studio": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7",

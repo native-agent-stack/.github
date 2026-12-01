@@ -258,7 +258,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(wpe["noesis"]["visibility"], "public")
         mac = wpe["mac-sota-ecosystem"]
         self.assertEqual(mac["visibility"], "public")
-        self.assertEqual(mac["commitSha"], "39367201b1151b365c5f6b6602583dd1e8eafec1")
+        self.assertEqual(mac["commitSha"], "1c8e358732abaf0b5740850cb434d5085b0f0d35")
         self.assertIn("46343114809", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
         self.assertEqual(
@@ -280,7 +280,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("46340949514", cr["liveCiRuns"]["tier0CrossOrgSecurityGate"])
         wj = wpe["waveJNoesisAtelierSeal"]
         self.assertEqual(
-            wj["controlPlane"]["commitSha"], "5410e6943747bcd09f936e1431d35a04e9fa1529"
+            wj["controlPlane"]["commitSha"], "887c1030cd7d40814b5c5872d5a0b007f85116c5"
         )
         for sha in [
             *wj["repositories"].values(),

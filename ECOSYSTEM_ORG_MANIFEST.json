@@ -142,7 +142,7 @@
         "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "39367201b1151b365c5f6b6602583dd1e8eafec1",
+        "commitSha": "1c8e358732abaf0b5740850cb434d5085b0f0d35",
         "role": "Apple Silicon workstation for general and creative AGY work, local Metal research, and optional Noesis federation."
       },
       "agy-sota-convergence": {
@@ -1369,7 +1369,7 @@
     "waveJNoesisAtelierSeal": {
       "controlPlane": {
         "repo": "noesis-atelier/.github",
-        "commitSha": "5410e6943747bcd09f936e1431d35a04e9fa1529"
+        "commitSha": "887c1030cd7d40814b5c5872d5a0b007f85116c5"
       },
       "repositories": {
         "noesis-atelier/td-studio": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7",
@@ -1506,7 +1506,7 @@
     "mac-sota-ecosystem": {
       "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
       "visibility": "public",
-      "commitSha": "39367201b1151b365c5f6b6602583dd1e8eafec1",
+      "commitSha": "1c8e358732abaf0b5740850cb434d5085b0f0d35",
       "rulesetId": 28352960,
       "shaPinningRequired": true,
       "liveCiRuns": {

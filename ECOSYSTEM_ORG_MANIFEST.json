@@ -1340,15 +1340,15 @@
     "compounding-research": {
       "url": "https://github.com/noesis-atelier/compounding-research",
       "visibility": "public",
-      "commitSha": "16f72b9ac3b381d470ffe78090e682e9a01ccc26",
+      "commitSha": "83404715ca1e371786ef33ce8ac48eb0c55a8107",
       "adrCount": 10,
       "checkScriptGates": "13/13",
-      "pytestSummary": "414 passed, 6 skipped, 0 deselected",
+      "pytestSummary": "416 passed, 6 skipped, 0 deselected",
       "liveCiRuns": {
-        "convergenceGovernanceCi": "https://github.com/noesis-atelier/compounding-research/actions/runs/46608997509",
-        "tier0CrossOrgSecurityGate": "https://github.com/noesis-atelier/compounding-research/actions/runs/46608998186"
+        "convergenceGovernanceCi": "https://github.com/noesis-atelier/compounding-research/actions/runs/46624720778",
+        "tier0CrossOrgSecurityGate": "https://github.com/noesis-atelier/compounding-research/actions/runs/46624721567"
       },
-      "role": "Public compounding research successor to archived sota-research-convergence (16f72b9a, PR #1-#7 merged incl. PR #5 noesis pin updated, PR #6 GEMINI.md symlink + PIT tier0.conviction-universe-rank.v1 export, & PR #7 isolated workspace cleanup TOCTOU fix, ADR-0009/ADR-0010, [ALL 13 GATES PASSED], 414 passed, 6 skipped, 0 deselected, [AUDIT PASS] planes=7 adrs=10 src_loc=1197 tracks=3, 0 blocking CVEs, gitleaks 0 leaks, CI 46608997509/46608998186 success)"
+      "role": "Public compounding research successor to archived sota-research-convergence (83404715, PR #1-#8 merged incl. PR #5 noesis pin updated, PR #6 GEMINI.md symlink + PIT tier0.conviction-universe-rank.v1 export, PR #7 isolated workspace cleanup TOCTOU fix, & PR #8 zensical-portal staging + 3-pass readiness oscillation guard, ADR-0009/ADR-0010, [ALL 13 GATES PASSED], 416 passed, 6 skipped, 0 deselected, [AUDIT PASS] planes=7 adrs=10 src_loc=1197 tracks=3, 0 blocking CVEs, gitleaks 0 leaks, CI 46624720778/46624721567 success)"
     },
     "sota-research-convergence": {
       "url": "https://github.com/seathatflowsinourveins/sota-research-convergence",
@@ -1363,17 +1363,17 @@
       "invariantTestsCount": 14,
       "checkScriptReadOnlySandboxSafe": true,
       "codexAuditRunId": "14e272f7-27e0-4ce9-9f71-a1b4d37de079",
-      "role": "Archived private on GitHub (synced 0/0 at 3f4f7fb3, actionsEnabled=false per ADR-0001 private-repo billing boundary, 0 open PRs; superseded by public noesis-atelier/compounding-research @ 16f72b9a PR #1-#7 ADR-0009/ADR-0010 w/ --no-token loopback marimo dashboards, mise.toml, justfile, 6/6 stdio MCP parity, [ALL 13 GATES PASSED] 414 passed, 6 skipped, CI 46608997509/46608998186 and noesis-atelier/.github @ 35c16ffb); 7-plane 3-track SOTA research convergence framework passing [ALL 13 GATES PASSED] (395 passed, 2 skipped, 0 deselected), Track A aligned to active noesis, retiring-model + wildcard-bind AST rules added, 8/12 MADR 4.0 ADRs, 1,197/1,200 prod LOC, uv.lock=328 == sbom=328 (0 blocking CVEs), zizmor --persona=pedantic rc=0, gitleaks 0 leaks",
+      "role": "Archived private on GitHub (synced 0/0 at 3f4f7fb3, actionsEnabled=false per ADR-0001 private-repo billing boundary, 0 open PRs; superseded by public noesis-atelier/compounding-research @ 83404715 PR #1-#8 ADR-0009/ADR-0010 w/ --no-token loopback marimo dashboards, mise.toml, justfile, 6/6 stdio MCP parity, [ALL 13 GATES PASSED] 416 passed, 6 skipped, CI 46624720778/46624721567 and noesis-atelier/.github @ 9e5390cc); 7-plane 3-track SOTA research convergence framework passing [ALL 13 GATES PASSED] (395 passed, 2 skipped, 0 deselected), Track A aligned to active noesis, retiring-model + wildcard-bind AST rules added, 8/12 MADR 4.0 ADRs, 1,197/1,200 prod LOC, uv.lock=328 == sbom=328 (0 blocking CVEs), zizmor --persona=pedantic rc=0, gitleaks 0 leaks",
       "actionsEnabled": false
     },
     "waveJNoesisAtelierSeal": {
       "controlPlane": {
         "repo": "noesis-atelier/.github",
-        "commitSha": "35c16ffbc16e4eb70539c4b28e351db4b68c9259"
+        "commitSha": "9e5390cc65b294e32a94866ca22e39387bade854"
       },
       "repositories": {
         "noesis-atelier/td-studio": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7",
-        "noesis-atelier/compounding-research": "16f72b9ac3b381d470ffe78090e682e9a01ccc26",
+        "noesis-atelier/compounding-research": "83404715ca1e371786ef33ce8ac48eb0c55a8107",
         "noesis-atelier/illustration-studio": "90e65fc789ef2a42845dc9186a079f635428b613",
         "noesis-atelier/week9-pixel-studio": "bd9105897ffaf23aa07eaa4261c450e7b141b425",
         "noesis-atelier/week10-sound-studio": "cd19a4d5d44767376cce53ca2216cdb210f78339",
@@ -1385,8 +1385,8 @@
       },
       "airGappedLocalVaults": {
         "remotes": 0,
-        "ai-systems-lab": "5e15165addc453b4bc2054096a6445257cc08ad7",
-        "systems-design-lab": "b4744c134404b8f7161d396c6d3d6c1aee9aa759",
+        "ai-systems-lab": "38b4097a4def202c49d1db21a6fb97e7c3afdd3a",
+        "systems-design-lab": "91731793c4c468818f9949f3693badf8b81f6cdb",
         "Personal/studio": "fbb862c5616119dfdf75ec722cc66c996d63ba9e"
       }
     },
@@ -1408,8 +1408,8 @@
       "role": "Local TouchDesigner 2025.33230 generative studio workspace hardened under Waves 3-K (b7b5ed44 AGENTS.md 14L/1363c/0<!-- budget + docs/AGENT_ARCHITECTURE.md, 23 locked skills [19 td-* + 4 studio-*] in UPSTREAM_SKILLS_LOCK.json, rules/td_studio_invariants.yml ast-grep rules, 3 specialist agents, 222 WIP files SHA-256 checkpointed onto archive/phases-studio-checkpoint-20261129 @ 81221cd8; ty 0.0.113 synced across main + td-ecosystem-lead + td-sota-loop with 444 passed / 23 deselected offline pytest, 6/6 prek, ruff/ty/gitleaks rc=0, 0 retiring-slug hits, orphan td-phases-fable retired)"
     },
     "siblingHardenedLabs": {
-      "ai-systems-lab": "5e15165addc453b4bc2054096a6445257cc08ad7",
-      "systems-design-lab": "b4744c134404b8f7161d396c6d3d6c1aee9aa759",
+      "ai-systems-lab": "38b4097a4def202c49d1db21a6fb97e7c3afdd3a",
+      "systems-design-lab": "91731793c4c468818f9949f3693badf8b81f6cdb",
       "Personal/studio": "fbb862c5616119dfdf75ec722cc66c996d63ba9e",
       "td-studio": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7"
     },

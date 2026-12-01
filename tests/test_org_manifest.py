@@ -272,15 +272,15 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("46345064324", wpe["noesis"]["liveCiRuns"]["tier0SotaSecurity"])
         cr = wpe["compounding-research"]
         self.assertEqual(cr["visibility"], "public")
-        self.assertEqual(cr["commitSha"], "16f72b9ac3b381d470ffe78090e682e9a01ccc26")
+        self.assertEqual(cr["commitSha"], "83404715ca1e371786ef33ce8ac48eb0c55a8107")
         self.assertEqual(cr["adrCount"], 10)
         self.assertEqual(cr["checkScriptGates"], "13/13")
-        self.assertEqual(cr["pytestSummary"], "414 passed, 6 skipped, 0 deselected")
-        self.assertIn("46608997509", cr["liveCiRuns"]["convergenceGovernanceCi"])
-        self.assertIn("46608998186", cr["liveCiRuns"]["tier0CrossOrgSecurityGate"])
+        self.assertEqual(cr["pytestSummary"], "416 passed, 6 skipped, 0 deselected")
+        self.assertIn("46624720778", cr["liveCiRuns"]["convergenceGovernanceCi"])
+        self.assertIn("46624721567", cr["liveCiRuns"]["tier0CrossOrgSecurityGate"])
         wj = wpe["waveJNoesisAtelierSeal"]
         self.assertEqual(
-            wj["controlPlane"]["commitSha"], "35c16ffbc16e4eb70539c4b28e351db4b68c9259"
+            wj["controlPlane"]["commitSha"], "9e5390cc65b294e32a94866ca22e39387bade854"
         )
         for sha in [
             *wj["repositories"].values(),
@@ -292,7 +292,7 @@ class TestOrgControlPlane(unittest.TestCase):
         src = wpe["sota-research-convergence"]
         self.assertEqual(src["visibility"], "archived_private")
         self.assertEqual(src["commitSha"], "3f4f7fb3ef8e40eb654991a1269d9a17c85e6e5f")
-        self.assertIn("16f72b9a", src["role"])
+        self.assertIn("83404715", src["role"])
         self.assertEqual(
             src["manifestSha256"],
             "844bf8f2d33954387f2fb35994dee6061d534a3806a1d077577cae6eb912c3a0",
@@ -330,8 +330,8 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(
             wpe["siblingHardenedLabs"],
             {
-                "ai-systems-lab": "5e15165addc453b4bc2054096a6445257cc08ad7",
-                "systems-design-lab": "b4744c134404b8f7161d396c6d3d6c1aee9aa759",
+                "ai-systems-lab": "38b4097a4def202c49d1db21a6fb97e7c3afdd3a",
+                "systems-design-lab": "91731793c4c468818f9949f3693badf8b81f6cdb",
                 "Personal/studio": "fbb862c5616119dfdf75ec722cc66c996d63ba9e",
                 "td-studio": "b7b5ed443c83372cc7ba2512f5f8267fe9f88dc7",
             },

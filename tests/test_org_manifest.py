@@ -390,7 +390,7 @@ class TestOrgControlPlane(unittest.TestCase):
         std = wpe["githubSotaWorkflowStandard"]
         self.assertIn("reusable-agy-sota-practice.yml", std["reusableWorkflows"])
         self.assertIn(
-            "aebdcf6156ab6691adf63218240e476564a1ed4c", std["runnerHardening"]
+            "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab", std["runnerHardening"]
         )
         self.assertEqual(std["gitleaksPin"], "v8.30.1")
         self.assertEqual(std["zizmorPin"], "v1.33.1")
@@ -407,7 +407,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("workflow_call:", wf_txt)
         self.assertIn("permissions: {}", wf_txt)
         self.assertIn(
-            "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+            "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
             wf_txt,
         )
         self.assertIn(
@@ -428,9 +428,9 @@ class TestOrgControlPlane(unittest.TestCase):
 
         for wf_file in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
             self.assertIn(
-                "step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c",
+                "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
                 wf_file.read_text(encoding="utf-8"),
-                msg=f"{wf_file.name} must pin harden-runner v2.23.0",
+                msg=f"{wf_file.name} must pin harden-runner v2.24.0",
             )
 
         for gov in (

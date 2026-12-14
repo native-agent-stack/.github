@@ -10,7 +10,7 @@ The `workspacePracticeEcosystem` section also preserves verification results for
 
 | Role | Repository | Visibility | Scope & Verification |
 | :--- | :--- | :--- | :--- |
-| **Control Plane** | [`.github`](https://github.com/native-agent-stack/.github) | Public | Org manifest (`schemaVersion: "4.0.0"`), `47` MADR 4.0 ADRs (`docs/adr/CATALOG.md`), standalone `scripts/merge_gate.py`, and 40-char SHA-pinned reusable CI (`harden-runner v2.23.0`, `gitleaks v8.30.1`, `zizmor v1.33.1`) |
+| **Control Plane** | [`.github`](https://github.com/native-agent-stack/.github) | Public | Org manifest (`schemaVersion: "4.0.0"`), `47` MADR 4.0 ADRs (`docs/adr/CATALOG.md`), standalone `scripts/merge_gate.py`, and 40-char SHA-pinned reusable CI (`harden-runner v2.24.0`, `gitleaks v8.30.1`, `zizmor v1.33.1`) |
 | **Quantitative research** | [Noesis](https://github.com/seathatflowsinourveins/noesis) | Public | Tier-0 research and NautilusTrader engine |
 | **Mac workstation** | [Mac SOTA ecosystem](https://github.com/seathatflowsinourveins/mac-sota-ecosystem) | Public | Apple Silicon AGY workspace and local Metal research |
 | **AGY practice** | [AGY SOTA convergence](https://github.com/seathatflowsinourveins/agy-sota-convergence) | Public | Antigravity practice, plugin pack, and convergence manifest |

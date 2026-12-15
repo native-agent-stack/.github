@@ -258,11 +258,11 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(wpe["noesis"]["visibility"], "public")
         mac = wpe["mac-sota-ecosystem"]
         self.assertEqual(mac["visibility"], "public")
-        self.assertEqual(mac["commitSha"], "263ab668c10de40341632c68dc29751fa5bc2c88")
+        self.assertEqual(mac["commitSha"], "afc801d29ceada273d32a94cf5d43e26f32fc4fa")
         self.assertIn("46343114809", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
         self.assertEqual(
-            wpe["noesis"]["commitSha"], "d62bef145a12742fbb1cb2a0f1d61ad3504ae2cf"
+            wpe["noesis"]["commitSha"], "b0e82316a7e5ffbed6418df52774d11ecfc693c4"
         )
         self.assertEqual(
             wpe["noesis"]["riskPySha256"],

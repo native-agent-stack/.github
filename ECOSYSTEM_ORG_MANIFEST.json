@@ -135,14 +135,14 @@
         "url": "https://github.com/seathatflowsinourveins/noesis",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "d62bef145a12742fbb1cb2a0f1d61ad3504ae2cf",
+        "commitSha": "b0e82316a7e5ffbed6418df52774d11ecfc693c4",
         "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
       },
       "mac-sota-ecosystem": {
         "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "263ab668c10de40341632c68dc29751fa5bc2c88",
+        "commitSha": "afc801d29ceada273d32a94cf5d43e26f32fc4fa",
         "role": "Apple Silicon workstation for general and creative AGY work, local Metal research, and optional Noesis federation."
       },
       "agy-sota-convergence": {
@@ -1328,7 +1328,7 @@
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "d62bef145a12742fbb1cb2a0f1d61ad3504ae2cf",
+      "commitSha": "b0e82316a7e5ffbed6418df52774d11ecfc693c4",
       "riskPySha256": "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
       "liveCiRuns": {
         "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/46345064386",
@@ -1506,7 +1506,7 @@
     "mac-sota-ecosystem": {
       "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
       "visibility": "public",
-      "commitSha": "263ab668c10de40341632c68dc29751fa5bc2c88",
+      "commitSha": "afc801d29ceada273d32a94cf5d43e26f32fc4fa",
       "rulesetId": 28352960,
       "shaPinningRequired": true,
       "liveCiRuns": {

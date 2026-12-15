@@ -1058,8 +1058,11 @@ class TestOrgControlPlane(unittest.TestCase):
         )
         trust_run = str(trust_step["run"])
         self.assertIn("python3 -I -c", trust_run)
-        self.assertIn(".gemini/.env", trust_run)
         self.assertIn("[ -e .env ]", trust_run)
+        self.assertIn("[ -L .env ]", trust_run)
+        self.assertIn("[ -L .gemini ]", trust_run)
+        self.assertIn("[ -e .gemini/.env ]", trust_run)
+        self.assertIn("[ -L .gemini/.env ]", trust_run)
         self.assertIn("TRUST_FOLDER", trust_run)
         self.assertIn("GITHUB_WORKSPACE", trust_run)
 

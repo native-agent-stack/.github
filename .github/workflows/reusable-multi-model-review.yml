@@ -204,6 +204,7 @@ jobs:
           fi
           python3 -I -c 'import json, os, pathlib; p = pathlib.Path.home() / ".gemini" / "trustedFolders.json"; p.parent.mkdir(parents=True, exist_ok=True); ws = str(pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()); p.write_text(json.dumps({ws: "TRUST_FOLDER"}, indent=2) + "\n", encoding="utf-8")'
 
+      # run-gemini-cli writes ephemeral runner-local .gemini/ and gemini-artifacts/ files (never committed or uploaded).
       - name: Run Google Gemini CLI Action (Read-Only Review)
         if: steps.auth-check.outputs.has_key == 'true'
         uses: google-github-actions/run-gemini-cli@f77273f4c914e4bf38440cf36a0369cb64a37489 # v0.1.22

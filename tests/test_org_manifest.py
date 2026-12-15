@@ -1037,6 +1037,7 @@ class TestOrgControlPlane(unittest.TestCase):
             codex_step["uses"],
             "openai/codex-action@306c6a196a99dcc6582530c396a19d2672d5e9ec",
         )
+        self.assertEqual(codex_step["with"]["codex-version"], "0.177.3")
         self.assertEqual(codex_step["with"]["sandbox"], "read-only")
         self.assertEqual(codex_step["with"]["safety-strategy"], "drop-sudo")
 
@@ -1055,8 +1056,12 @@ class TestOrgControlPlane(unittest.TestCase):
         trust_step = next(
             s for s in gemini_steps if "trustedFolders.json" in str(s.get("run", ""))
         )
-        self.assertIn("TRUST_FOLDER", str(trust_step["run"]))
-        self.assertIn("GITHUB_WORKSPACE", str(trust_step["run"]))
+        trust_run = str(trust_step["run"])
+        self.assertIn("python3 -I -c", trust_run)
+        self.assertIn(".gemini/.env", trust_run)
+        self.assertIn("[ -e .env ]", trust_run)
+        self.assertIn("TRUST_FOLDER", trust_run)
+        self.assertIn("GITHUB_WORKSPACE", trust_run)
 
         gemini_step = next(
             s
@@ -1076,6 +1081,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(gwith["use_gemini_code_assist"], "false")
 
         settings = json.loads(str(gwith["settings"]))
+        self.assertIs(settings["advanced"]["ignoreLocalEnv"], True)
         self.assertEqual(settings["mcpServers"], {})
         self.assertEqual(settings["security"]["auth"]["selectedType"], "gemini-api-key")
         self.assertIn("REVIEW.md", settings["context"]["fileName"])
@@ -1096,8 +1102,32 @@ class TestOrgControlPlane(unittest.TestCase):
             ),
             [],
         )
-        self.assertIn("^[A-Za-z0-9][A-Za-z0-9._:/\\[\\]-]*$", wf_txt)
+        model_regex = "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+        self.assertEqual(wf_txt.count(model_regex), 2)
         self.assertIn("[ -s REVIEW.md ]", wf_txt)
+
+        # Execute the exact Bash ERE model check live against defaults and adversarial inputs.
+        bash_probe = subprocess.run(
+            [
+                "bash",
+                "-c",
+                (
+                    f're="{model_regex}"; '
+                    'for ok in "gpt-6.3-astra" "gemini-4-neon"; do '
+                    '[[ "$ok" =~ $re ]] || exit 11; done; '
+                    'for bad in "" "-bad" "a0-]]" "bad;cmd"; do '
+                    'if [[ "$bad" =~ $re ]]; then exit 12; fi; done'
+                ),
+            ],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(
+            bash_probe.returncode,
+            0,
+            msg=f"Bash model regex probe failed: {bash_probe.stderr or bash_probe.stdout}",
+        )
 
 
 if __name__ == "__main__":

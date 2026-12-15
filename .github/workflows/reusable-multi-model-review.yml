@@ -1,3 +1,5 @@
+# Reusable Multi-Model REVIEW.md Audit (trusted / maintainer-approved checkouts only when API secrets are supplied;
+# never pass OPENAI_API_KEY or GEMINI_API_KEY on untrusted fork PRs).
 name: Reusable Multi-Model REVIEW.md Audit
 
 on:
@@ -79,7 +81,7 @@ jobs:
               ;;
           esac
           model="${CODEX_MODEL:-gpt-6.3-astra}"
-          if [[ ! "$model" =~ ^[A-Za-z0-9][A-Za-z0-9._:/\[\]-]*$ ]]; then
+          if [[ ! "$model" =~ ^[A-Za-z0-9][A-Za-z0-9._:/-]*$ ]]; then
             echo "FAIL: invalid codex-model characters rejected." >&2
             exit 2
           fi
@@ -127,6 +129,7 @@ jobs:
         uses: openai/codex-action@306c6a196a99dcc6582530c396a19d2672d5e9ec # v1.14
         with:
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          codex-version: "0.177.3"
           model: ${{ steps.auth-check.outputs.codex_model }}
           effort: ${{ steps.auth-check.outputs.codex_effort }}
           output-file: ${{ runner.temp }}/codex-review.md
@@ -156,7 +159,7 @@ jobs:
         run: |
           set -euo pipefail
           model="${GEMINI_MODEL:-gemini-4-neon}"
-          if [[ ! "$model" =~ ^[A-Za-z0-9][A-Za-z0-9._:/\[\]-]*$ ]]; then
+          if [[ ! "$model" =~ ^[A-Za-z0-9][A-Za-z0-9._:/-]*$ ]]; then
             echo "FAIL: invalid gemini-model characters rejected." >&2
             exit 2
           fi
@@ -195,7 +198,11 @@ jobs:
           else
             echo "Notice: root REVIEW.md not found; continuing read-only review against repository docs."
           fi
-          python3 -c 'import json, os, pathlib; p = pathlib.Path.home() / ".gemini" / "trustedFolders.json"; p.parent.mkdir(parents=True, exist_ok=True); ws = str(pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()); p.write_text(json.dumps({ws: "TRUST_FOLDER"}, indent=2) + "\n", encoding="utf-8")'
+          if [ -e .env ] || [ -L .env ] || [ -L .gemini ] || [ -e .gemini/.env ] || [ -L .gemini/.env ]; then
+            echo "FAIL: repo-local .env / .gemini/.env prohibited before authenticated Gemini CLI execution (fail-closed)." >&2
+            exit 1
+          fi
+          python3 -I -c 'import json, os, pathlib; p = pathlib.Path.home() / ".gemini" / "trustedFolders.json"; p.parent.mkdir(parents=True, exist_ok=True); ws = str(pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()); p.write_text(json.dumps({ws: "TRUST_FOLDER"}, indent=2) + "\n", encoding="utf-8")'
 
       - name: Run Google Gemini CLI Action (Read-Only Review)
         if: steps.auth-check.outputs.has_key == 'true'
@@ -207,5 +214,5 @@ jobs:
           use_vertex_ai: "false"
           use_gemini_code_assist: "false"
           upload_artifacts: "false"
-          settings: '{"context":{"fileName":["AGENTS.md","GEMINI.md","REVIEW.md"]},"security":{"auth":{"selectedType":"gemini-api-key"}},"tools":{"core":["read_file","list_directory","glob","grep_search"],"exclude":["run_shell_command","write_file","replace","web_fetch"]},"mcpServers":{}}'
+          settings: '{"advanced":{"ignoreLocalEnv":true},"context":{"fileName":["AGENTS.md","GEMINI.md","REVIEW.md"]},"security":{"auth":{"selectedType":"gemini-api-key"}},"tools":{"core":["read_file","list_directory","glob","grep_search"],"exclude":["run_shell_command","write_file","replace","web_fetch"]},"mcpServers":{}}'
           prompt: ${{ inputs.task }}

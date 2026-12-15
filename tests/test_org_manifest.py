@@ -262,7 +262,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("46343114809", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
         self.assertEqual(
-            wpe["noesis"]["commitSha"], "92b185ac0b3a807f181b2244344283ec6a0de17c"
+            wpe["noesis"]["commitSha"], "340204ff218bb8a5fdcd4458bf147e01b8f6ba19"
         )
         active = m["repositories"]["nextEraActiveTier"]
         for peer in ("noesis", "mac-sota-ecosystem", "agy-sota-convergence"):

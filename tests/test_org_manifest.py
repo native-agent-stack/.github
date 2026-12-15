@@ -221,7 +221,7 @@ class TestOrgControlPlane(unittest.TestCase):
         )
         self.assertEqual(agy["visibility"], "public")
         self.assertEqual(agy["version"], "3.3.13")
-        self.assertEqual(agy["commitSha"], "c5e42eff1700218289c45608fe2b23f378f56806")
+        self.assertEqual(agy["commitSha"], "4a916aa655691871e2f18fbffd6534655bff4e08")
         self.assertEqual(
             agy["manifestSha256"],
             "2696188d54671d60db430d7509a2b008334c7148779c909a742adc0a34165c85",
@@ -258,11 +258,11 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(wpe["noesis"]["visibility"], "public")
         mac = wpe["mac-sota-ecosystem"]
         self.assertEqual(mac["visibility"], "public")
-        self.assertEqual(mac["commitSha"], "567ce5f80c51164399d02bd625d714883d120ee9")
+        self.assertEqual(mac["commitSha"], "263ab668c10de40341632c68dc29751fa5bc2c88")
         self.assertIn("46343114809", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
         self.assertEqual(
-            wpe["noesis"]["commitSha"], "d114effd24809f0ad18790b6325455616b2882a8"
+            wpe["noesis"]["commitSha"], "d62bef145a12742fbb1cb2a0f1d61ad3504ae2cf"
         )
         self.assertEqual(
             wpe["noesis"]["riskPySha256"],

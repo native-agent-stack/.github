@@ -69,11 +69,11 @@ jobs:
             exit 1
           }
           printf '%s\n' "$TEST_OUT"
-          if ! printf '%s\n' "$TEST_OUT" | grep -Eq '^Ran [1-9][0-9]* tests? in '; then
+          if ! grep -Eq '^Ran [1-9][0-9]* tests? in ' <<< "$TEST_OUT"; then
             echo "FAIL: unittest discovered 0 tests in tests/ (fail-closed)." >&2
             exit 1
           fi
-          if ! printf '%s\n' "$TEST_OUT" | grep -Eq '^OK$'; then
+          if ! grep -Eq '^OK$' <<< "$TEST_OUT"; then
             echo "FAIL: unittest did not complete with clean zero-skip OK (fail-closed)." >&2
             exit 1
           fi

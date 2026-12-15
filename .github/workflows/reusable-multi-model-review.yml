@@ -1,0 +1,211 @@
+name: Reusable Multi-Model REVIEW.md Audit
+
+on:
+  workflow_call:
+    inputs:
+      enable-codex:
+        description: "Enable optional read-only OpenAI Codex review lane when OPENAI_API_KEY is supplied."
+        required: false
+        type: boolean
+        default: true
+      enable-gemini:
+        description: "Enable optional read-only Google Gemini CLI review lane when GEMINI_API_KEY is supplied."
+        required: false
+        type: boolean
+        default: true
+      codex-model:
+        description: "OpenAI Codex model slug (defaults to canonical frontier gpt-6.3-astra)."
+        required: false
+        type: string
+        default: "gpt-6.3-astra"
+      codex-effort:
+        description: "OpenAI Codex reasoning effort (xhigh, high, or medium)."
+        required: false
+        type: string
+        default: "high"
+      gemini-model:
+        description: "Google Gemini CLI model slug (defaults to canonical frontier gemini-4-neon)."
+        required: false
+        type: string
+        default: "gemini-4-neon"
+      require-review-md:
+        description: "Fail closed if caller repository does not contain a root REVIEW.md file."
+        required: false
+        type: boolean
+        default: false
+      task:
+        description: "Read-only review instruction passed to enabled model lanes."
+        required: false
+        type: string
+        default: "Read REVIEW.md (and AGENTS.md if present) at repository root, then perform a strictly read-only audit against every fail-closed invariant in REVIEW.md. Report findings by severity (P0/P1/P2) citing exact file paths and line ranges without modifying any files."
+    secrets:
+      OPENAI_API_KEY:
+        description: "Optional OpenAI API key for read-only Codex review lane."
+        required: false
+      GEMINI_API_KEY:
+        description: "Optional Google Gemini API key for read-only Gemini CLI review lane."
+        required: false
+
+permissions: {}
+
+jobs:
+  codex-review:
+    name: Codex Read-Only REVIEW.md Audit
+    if: ${{ inputs.enable-codex }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - name: Validate Codex review inputs and secret availability
+        id: auth-check
+        shell: bash
+        env:
+          CODEX_MODEL: ${{ inputs.codex-model }}
+          CODEX_EFFORT: ${{ inputs.codex-effort }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          case "$CODEX_EFFORT" in
+            xhigh|high|medium) ;;
+            *)
+              echo "FAIL: invalid codex-effort '$CODEX_EFFORT' (expected xhigh|high|medium)." >&2
+              exit 2
+              ;;
+          esac
+          model="${CODEX_MODEL:-gpt-6.3-astra}"
+          if [[ ! "$model" =~ ^[A-Za-z0-9][A-Za-z0-9._:/\[\]-]*$ ]]; then
+            echo "FAIL: invalid codex-model characters rejected." >&2
+            exit 2
+          fi
+          {
+            echo "codex_model=${model}"
+            echo "codex_effort=${CODEX_EFFORT}"
+          } >> "$GITHUB_OUTPUT"
+          if [ -n "$OPENAI_API_KEY" ]; then
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+            route_label="enabled (model=${model}, effort=${CODEX_EFFORT}, sandbox=read-only)"
+          else
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+            route_label="skipped (OPENAI_API_KEY unset)"
+            echo "Skipped Codex review lane cleanly: OPENAI_API_KEY is not configured."
+          fi
+          {
+            echo "### Codex Read-Only Review Lane"
+            echo "- **Status:** \`${route_label}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Checkout repository
+        if: steps.auth-check.outputs.has_key == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify REVIEW.md contract presence
+        if: steps.auth-check.outputs.has_key == 'true'
+        shell: bash
+        env:
+          REQUIRE_REVIEW_MD: ${{ inputs.require-review-md }}
+        run: |
+          set -euo pipefail
+          if [ -f REVIEW.md ] && [ ! -L REVIEW.md ] && [ -s REVIEW.md ]; then
+            echo "REVIEW.md contract detected at repository root."
+          elif [ "$REQUIRE_REVIEW_MD" = "true" ]; then
+            echo "FAIL: required non-empty regular root REVIEW.md is missing (fail-closed)." >&2
+            exit 1
+          else
+            echo "Notice: root REVIEW.md not found; continuing read-only review against repository docs."
+          fi
+
+      - name: Run OpenAI Codex Action (Read-Only Review)
+        if: steps.auth-check.outputs.has_key == 'true'
+        uses: openai/codex-action@306c6a196a99dcc6582530c396a19d2672d5e9ec # v1.14
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          model: ${{ steps.auth-check.outputs.codex_model }}
+          effort: ${{ steps.auth-check.outputs.codex_effort }}
+          output-file: ${{ runner.temp }}/codex-review.md
+          sandbox: read-only
+          safety-strategy: drop-sudo
+          prompt: ${{ inputs.task }}
+
+  gemini-review:
+    name: Gemini CLI Read-Only REVIEW.md Audit
+    if: ${{ inputs.enable-gemini }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - name: Validate Gemini review inputs and secret availability
+        id: auth-check
+        shell: bash
+        env:
+          GEMINI_MODEL: ${{ inputs.gemini-model }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          model="${GEMINI_MODEL:-gemini-4-neon}"
+          if [[ ! "$model" =~ ^[A-Za-z0-9][A-Za-z0-9._:/\[\]-]*$ ]]; then
+            echo "FAIL: invalid gemini-model characters rejected." >&2
+            exit 2
+          fi
+          echo "gemini_model=${model}" >> "$GITHUB_OUTPUT"
+          if [ -n "$GEMINI_API_KEY" ]; then
+            echo "has_key=true" >> "$GITHUB_OUTPUT"
+            route_label="enabled (model=${model}, cli=0.72.0, read-only lockdown)"
+          else
+            echo "has_key=false" >> "$GITHUB_OUTPUT"
+            route_label="skipped (GEMINI_API_KEY unset)"
+            echo "Skipped Gemini review lane cleanly: GEMINI_API_KEY is not configured."
+          fi
+          {
+            echo "### Gemini CLI Read-Only Review Lane"
+            echo "- **Status:** \`${route_label}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Checkout repository
+        if: steps.auth-check.outputs.has_key == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify REVIEW.md contract and trust workspace for headless Gemini CLI 0.72.0
+        if: steps.auth-check.outputs.has_key == 'true'
+        shell: bash
+        env:
+          REQUIRE_REVIEW_MD: ${{ inputs.require-review-md }}
+        run: |
+          set -euo pipefail
+          if [ -f REVIEW.md ] && [ ! -L REVIEW.md ] && [ -s REVIEW.md ]; then
+            echo "REVIEW.md contract detected at repository root."
+          elif [ "$REQUIRE_REVIEW_MD" = "true" ]; then
+            echo "FAIL: required non-empty regular root REVIEW.md is missing (fail-closed)." >&2
+            exit 1
+          else
+            echo "Notice: root REVIEW.md not found; continuing read-only review against repository docs."
+          fi
+          python3 -c 'import json, os, pathlib; p = pathlib.Path.home() / ".gemini" / "trustedFolders.json"; p.parent.mkdir(parents=True, exist_ok=True); ws = str(pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve()); p.write_text(json.dumps({ws: "TRUST_FOLDER"}, indent=2) + "\n", encoding="utf-8")'
+
+      - name: Run Google Gemini CLI Action (Read-Only Review)
+        if: steps.auth-check.outputs.has_key == 'true'
+        uses: google-github-actions/run-gemini-cli@f77273f4c914e4bf38440cf36a0369cb64a37489 # v0.1.22
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_cli_version: "0.72.0"
+          gemini_model: ${{ steps.auth-check.outputs.gemini_model }}
+          use_vertex_ai: "false"
+          use_gemini_code_assist: "false"
+          upload_artifacts: "false"
+          settings: '{"context":{"fileName":["AGENTS.md","GEMINI.md","REVIEW.md"]},"security":{"auth":{"selectedType":"gemini-api-key"}},"tools":{"core":["read_file","list_directory","glob","grep_search"],"exclude":["run_shell_command","write_file","replace","web_fetch"]},"mcpServers":{}}'
+          prompt: ${{ inputs.task }}

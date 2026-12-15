@@ -135,21 +135,21 @@
         "url": "https://github.com/seathatflowsinourveins/noesis",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "ee1309fee282faba92b88780e821e5dc63939420",
+        "commitSha": "92b185ac0b3a807f181b2244344283ec6a0de17c",
         "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
       },
       "mac-sota-ecosystem": {
         "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "99a6e78f3e8ab803a102736bb8fa006c49a05f67",
+        "commitSha": "9aa97eac30273bfaaccef07dac93efecbb619bdd",
         "role": "Apple Silicon workstation for general and creative AGY work, local Metal research, and optional Noesis federation."
       },
       "agy-sota-convergence": {
         "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "411c21adcb459ef57eacd1a752691eb5772d3d78",
+        "commitSha": "17d5985084e1f820b3c5f12cf71c31681570348c",
         "role": "Google Antigravity practice, plugin pack, and convergence manifest."
       }
     },
@@ -1289,8 +1289,8 @@
       "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
       "visibility": "public",
       "version": "3.4.6",
-      "commitSha": "411c21adcb459ef57eacd1a752691eb5772d3d78",
-      "manifestSha256": "269fa61e35342a6d8f14f67ca666648c090b88dc364b343aca3ef529cce3964a",
+      "commitSha": "17d5985084e1f820b3c5f12cf71c31681570348c",
+      "manifestSha256": "c9cde0952428741389e449657bd4a278d46598f38dbbdafdb916b86e3d25fa34",
       "liveCiRuns": {
         "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/46343499539",
         "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/46343499053"
@@ -1328,7 +1328,7 @@
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "ee1309fee282faba92b88780e821e5dc63939420",
+      "commitSha": "92b185ac0b3a807f181b2244344283ec6a0de17c",
       "riskPySha256": "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
       "liveCiRuns": {
         "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/46345064386",
@@ -1487,6 +1487,7 @@
     "githubSotaWorkflowStandard": {
       "reusableWorkflows": [
         "reusable-agy-sota-practice.yml",
+        "reusable-multi-model-review.yml",
         "reusable-sota-gate.yml",
         "reusable-sota-lane-maintenance.yml"
       ],
@@ -1506,7 +1507,7 @@
     "mac-sota-ecosystem": {
       "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
       "visibility": "public",
-      "commitSha": "99a6e78f3e8ab803a102736bb8fa006c49a05f67",
+      "commitSha": "9aa97eac30273bfaaccef07dac93efecbb619bdd",
       "rulesetId": 28352960,
       "shaPinningRequired": true,
       "liveCiRuns": {

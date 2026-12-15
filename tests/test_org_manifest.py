@@ -221,10 +221,10 @@ class TestOrgControlPlane(unittest.TestCase):
         )
         self.assertEqual(agy["visibility"], "public")
         self.assertEqual(agy["version"], "3.4.6")
-        self.assertEqual(agy["commitSha"], "411c21adcb459ef57eacd1a752691eb5772d3d78")
+        self.assertEqual(agy["commitSha"], "17d5985084e1f820b3c5f12cf71c31681570348c")
         self.assertEqual(
             agy["manifestSha256"],
-            "269fa61e35342a6d8f14f67ca666648c090b88dc364b343aca3ef529cce3964a",
+            "c9cde0952428741389e449657bd4a278d46598f38dbbdafdb916b86e3d25fa34",
         )
         self.assertIn("46343499539", agy["liveCiRuns"]["sotaConvergenceGates"])
         self.assertIn("sotaDocsPortalBuild", agy["liveCiRuns"])
@@ -258,11 +258,11 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(wpe["noesis"]["visibility"], "public")
         mac = wpe["mac-sota-ecosystem"]
         self.assertEqual(mac["visibility"], "public")
-        self.assertEqual(mac["commitSha"], "99a6e78f3e8ab803a102736bb8fa006c49a05f67")
+        self.assertEqual(mac["commitSha"], "9aa97eac30273bfaaccef07dac93efecbb619bdd")
         self.assertIn("46343114809", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
         self.assertEqual(
-            wpe["noesis"]["commitSha"], "ee1309fee282faba92b88780e821e5dc63939420"
+            wpe["noesis"]["commitSha"], "92b185ac0b3a807f181b2244344283ec6a0de17c"
         )
         active = m["repositories"]["nextEraActiveTier"]
         for peer in ("noesis", "mac-sota-ecosystem", "agy-sota-convergence"):
@@ -392,6 +392,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(wpe["tier0-quant"]["visibility"], "archived_private")
         std = wpe["githubSotaWorkflowStandard"]
         self.assertIn("reusable-agy-sota-practice.yml", std["reusableWorkflows"])
+        self.assertIn("reusable-multi-model-review.yml", std["reusableWorkflows"])
         self.assertIn(
             "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab", std["runnerHardening"]
         )
@@ -935,6 +936,168 @@ class TestOrgControlPlane(unittest.TestCase):
         with mock.patch.object(Path, "read_text", fake_read_text):
             drift_errs, _ = check_upstream_drift.check_parity(ROOT)
         self.assertTrue(any("ruff pin" in err for err in drift_errs), drift_errs)
+
+    def test_wave16_canonical_review_md_and_reusable_multi_model_review_contract(
+        self,
+    ) -> None:
+        review_path = ROOT / "REVIEW.md"
+        self.assertTrue(review_path.is_file())
+        self.assertFalse(review_path.is_symlink())
+        self.assertTrue(merge_gate._is_doc_or_manifest("REVIEW.md"))
+        review_txt = review_path.read_text(encoding="utf-8")
+        for token in (
+            "native-agent-stack/.github",
+            "47",
+            "ECOSYSTEM_ORG_MANIFEST.json",
+            "reusable-multi-model-review.yml",
+            "zizmor --strict-collection --offline --persona=pedantic",
+            "actionlint",
+            "gitleaks",
+            "Gemini 4 Neon",
+            "GPT-6.3-Astra",
+            "<= 50%",
+            "MAC_BROKER_PORTS=0",
+        ):
+            self.assertIn(token, review_txt)
+
+        wf_path = ROOT / ".github" / "workflows" / "reusable-multi-model-review.yml"
+        self.assertTrue(wf_path.is_file())
+        wf_txt = wf_path.read_text(encoding="utf-8")
+        self.assertNotIn("anthropics/claude-code-action", wf_txt)
+
+        doc = merge_gate._parse_yaml_doc(wf_txt)
+        self.assertIsInstance(doc, dict)
+        assert isinstance(doc, dict)
+        self.assertEqual(doc.get("permissions"), {})
+
+        on_block = doc.get("on")
+        self.assertIsInstance(on_block, dict)
+        assert isinstance(on_block, dict)
+        wf_call = on_block.get("workflow_call")
+        self.assertIsInstance(wf_call, dict)
+        assert isinstance(wf_call, dict)
+        inputs = wf_call.get("inputs")
+        secrets = wf_call.get("secrets")
+        self.assertIsInstance(inputs, dict)
+        self.assertIsInstance(secrets, dict)
+        assert isinstance(inputs, dict) and isinstance(secrets, dict)
+        self.assertEqual(inputs["codex-model"]["default"], "gpt-6.3-astra")
+        self.assertEqual(inputs["gemini-model"]["default"], "gemini-4-neon")
+        self.assertIn("REVIEW.md", str(inputs["task"]["default"]))
+        self.assertIn("OPENAI_API_KEY", secrets)
+        self.assertIn("GEMINI_API_KEY", secrets)
+        self.assertIs(secrets["OPENAI_API_KEY"]["required"], False)
+        self.assertIs(secrets["GEMINI_API_KEY"]["required"], False)
+
+        jobs = doc.get("jobs")
+        self.assertIsInstance(jobs, dict)
+        assert isinstance(jobs, dict)
+        self.assertEqual(set(jobs), {"codex-review", "gemini-review"})
+
+        for job_id, body in jobs.items():
+            self.assertIsInstance(body, dict)
+            assert isinstance(body, dict)
+            self.assertEqual(body.get("permissions"), {"contents": "read"})
+            self.assertTrue(
+                merge_gate._first_step_has_unconditional_harden_runner(body),
+                msg=f"{job_id} must start with unconditional harden-runner",
+            )
+            steps = body.get("steps")
+            self.assertIsInstance(steps, list)
+            assert isinstance(steps, list)
+            for step in steps:
+                self.assertIsInstance(step, dict)
+                assert isinstance(step, dict)
+                run_body = step.get("run")
+                if isinstance(run_body, str):
+                    self.assertNotIn(
+                        "${{ inputs.",
+                        run_body,
+                        msg=f"{job_id} must pass inputs via env:, not raw shell interpolation",
+                    )
+
+        codex_steps = jobs["codex-review"]["steps"]
+        codex_checkout = next(
+            s
+            for s in codex_steps
+            if str(s.get("uses", "")).startswith("actions/checkout@")
+        )
+        self.assertEqual(
+            codex_checkout["uses"],
+            "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        )
+        self.assertIs(codex_checkout["with"]["persist-credentials"], False)
+
+        codex_step = next(
+            s
+            for s in codex_steps
+            if str(s.get("uses", "")).startswith("openai/codex-action@")
+        )
+        self.assertEqual(
+            codex_step["uses"],
+            "openai/codex-action@306c6a196a99dcc6582530c396a19d2672d5e9ec",
+        )
+        self.assertEqual(codex_step["with"]["sandbox"], "read-only")
+        self.assertEqual(codex_step["with"]["safety-strategy"], "drop-sudo")
+
+        gemini_steps = jobs["gemini-review"]["steps"]
+        gemini_checkout = next(
+            s
+            for s in gemini_steps
+            if str(s.get("uses", "")).startswith("actions/checkout@")
+        )
+        self.assertEqual(
+            gemini_checkout["uses"],
+            "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        )
+        self.assertIs(gemini_checkout["with"]["persist-credentials"], False)
+
+        trust_step = next(
+            s for s in gemini_steps if "trustedFolders.json" in str(s.get("run", ""))
+        )
+        self.assertIn("TRUST_FOLDER", str(trust_step["run"]))
+        self.assertIn("GITHUB_WORKSPACE", str(trust_step["run"]))
+
+        gemini_step = next(
+            s
+            for s in gemini_steps
+            if str(s.get("uses", "")).startswith(
+                "google-github-actions/run-gemini-cli@"
+            )
+        )
+        self.assertEqual(
+            gemini_step["uses"],
+            "google-github-actions/run-gemini-cli@f77273f4c914e4bf38440cf36a0369cb64a37489",
+        )
+        gwith = gemini_step["with"]
+        self.assertEqual(gwith["gemini_cli_version"], "0.72.0")
+        self.assertEqual(gwith["upload_artifacts"], "false")
+        self.assertEqual(gwith["use_vertex_ai"], "false")
+        self.assertEqual(gwith["use_gemini_code_assist"], "false")
+
+        settings = json.loads(str(gwith["settings"]))
+        self.assertEqual(settings["mcpServers"], {})
+        self.assertEqual(settings["security"]["auth"]["selectedType"], "gemini-api-key")
+        self.assertIn("REVIEW.md", settings["context"]["fileName"])
+        self.assertEqual(
+            settings["tools"]["core"],
+            ["read_file", "list_directory", "glob", "grep_search"],
+        )
+        self.assertEqual(
+            set(settings["tools"]["exclude"]),
+            {"run_shell_command", "write_file", "replace", "web_fetch"},
+        )
+        self.assertEqual(
+            merge_gate._check_forbidden_broker_ports("REVIEW.md", review_txt), []
+        )
+        self.assertEqual(
+            merge_gate._validate_workflow_uses(
+                ".github/workflows/reusable-multi-model-review.yml", wf_txt
+            ),
+            [],
+        )
+        self.assertIn("^[A-Za-z0-9][A-Za-z0-9._:/\\[\\]-]*$", wf_txt)
+        self.assertIn("[ -s REVIEW.md ]", wf_txt)
 
 
 if __name__ == "__main__":

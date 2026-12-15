@@ -54,6 +54,7 @@ DOC_OR_MANIFEST_FILES = {
     "AGENTS.md",
     "ECOSYSTEM_ORG_MANIFEST.json",
     "README.md",
+    "REVIEW.md",
     "SECURITY.md",
     "UPSTREAM.md",
     "profile/README.md",

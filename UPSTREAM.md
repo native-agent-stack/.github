@@ -6,6 +6,8 @@
 | `actions/setup-python` | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` | MIT | https://github.com/actions/setup-python | 2026-11-28 | 40-char SHA-pinned Python runtime selector for reusable SOTA gate (`v7.1.0`) | upstream |
 | `actions/upload-artifact` | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` | MIT | https://github.com/actions/upload-artifact | 2026-11-30 | 40-char SHA-pinned artifact upload (`v7.0.2`) | upstream |
 | `step-security/harden-runner` | `a0aec960f8e7f7f2a0335a089fb53d28a4bedeab` | Apache-2.0 | https://github.com/step-security/harden-runner | 2026-12-14 | Egress-auditing CI runner hardening (`v2.24.0`) | upstream |
+| `openai/codex-action` | `306c6a196a99dcc6582530c396a19d2672d5e9ec` | Apache-2.0 | https://github.com/openai/codex-action | 2026-12-15 | 40-char SHA-pinned read-only Codex review action (`v1.14`) | upstream |
+| `google-github-actions/run-gemini-cli` | `f77273f4c914e4bf38440cf36a0369cb64a37489` | Apache-2.0 | https://github.com/google-github-actions/run-gemini-cli | 2026-12-15 | 40-char SHA-pinned read-only Gemini CLI review action (`v0.1.22`) | upstream |
 | `ruff` | `0.17.6` | MIT | https://github.com/astral-sh/ruff | 2026-11-30 | Python lint and formatting gate (`ruff check` + `ruff format --check`) | upstream |
 | `gitleaks` | `v8.30.1` | MIT | https://github.com/gitleaks/gitleaks | 2026-11-21 | Zero-secret & zero-PII repository scan across active & archived org repositories | upstream |
 | `zizmor` | `v1.33.1` | MIT | https://github.com/zizmorcore/zizmor | 2026-11-26 | Static GitHub Actions workflow security audit across `.github/workflows` | upstream |

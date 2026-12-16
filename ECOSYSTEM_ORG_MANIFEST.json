@@ -135,7 +135,7 @@
         "url": "https://github.com/seathatflowsinourveins/noesis",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "0f432c3c099f67fef50b0d98e332dd13f0c97e89",
+        "commitSha": "a87344d47f24be8537fec5978a533206f22ef229",
         "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
       },
       "mac-sota-ecosystem": {
@@ -1328,7 +1328,7 @@
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "0f432c3c099f67fef50b0d98e332dd13f0c97e89",
+      "commitSha": "a87344d47f24be8537fec5978a533206f22ef229",
       "riskPySha256": "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
       "liveCiRuns": {
         "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/46345064386",

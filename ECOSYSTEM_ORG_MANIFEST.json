@@ -135,7 +135,7 @@
         "url": "https://github.com/seathatflowsinourveins/noesis",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "6c88fbe99da3c46f180a505aa37fdda62cc02232",
+        "commitSha": "c7e8c581f2154f3bb5b983e9dac4972908db0c9e",
         "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
       },
       "mac-sota-ecosystem": {
@@ -1329,11 +1329,11 @@
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "6c88fbe99da3c46f180a505aa37fdda62cc02232",
+      "commitSha": "c7e8c581f2154f3bb5b983e9dac4972908db0c9e",
       "riskPySha256": "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
       "liveCiRuns": {
-        "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50149596247",
-        "tier0SotaSecurity": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50149596765"
+        "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50165644929",
+        "tier0SotaSecurity": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50165644806"
       },
       "role": "Active public Tier-0 quantitative trading & research successor on GitHub (79f3deed, PR #104-#134 merged incl. #123 exponential 422 backoff, #125 AGENTS.md 11L/1355c/0<!-- budget + gemini-3-pro test alignment, and PIT tier0.conviction-universe-rank.v1 6/6 PROMOTE; Mac dirty=0, CI 46345064324/46345064425 green, ibkr-paper running/healthy on 127.0.0.1:4002; risk.py SHA-256 unchanged, live_execution_enabled=False; all workflows hardened with step-security/harden-runner v2.23.0 + top-level permissions: {} + environment: sota-automation, sha_pinning_required=true, protect-main ruleset #28138316, secret_scanning + push_protection + dependabot_security_updates enabled, zero yfinance imports, zizmor rc=0, actionlint rc=0, MAC_BROKER_PORTS=0)",
       "shaPinningRequired": true

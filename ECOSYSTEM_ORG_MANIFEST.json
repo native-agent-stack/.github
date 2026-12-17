@@ -1,7 +1,7 @@
 {
   "schemaVersion": "4.0.0",
   "organization": "native-agent-stack",
-  "verifiedDate": "2026-11-30",
+  "verifiedDate": "2026-12-17",
   "studyWallDate": "2026-10-15",
   "executionFirewall": {
     "paperOnlyAutonomousExecution": true,
@@ -135,21 +135,21 @@
         "url": "https://github.com/seathatflowsinourveins/noesis",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "0f432c3c099f67fef50b0d98e332dd13f0c97e89",
+        "commitSha": "6c88fbe99da3c46f180a505aa37fdda62cc02232",
         "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
       },
       "mac-sota-ecosystem": {
         "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "9a966a4794a26cf1358e27a088f7b45916a2bd1e",
+        "commitSha": "39c24757599c321316533739ede236858c15a555",
         "role": "Apple Silicon workstation for general and creative AGY work, local Metal research, and optional Noesis federation."
       },
       "agy-sota-convergence": {
         "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "17d5985084e1f820b3c5f12cf71c31681570348c",
+        "commitSha": "c6f6830178463bc2fdb3ea5c62920551de0b7221",
         "role": "Google Antigravity practice, plugin pack, and convergence manifest."
       }
     },
@@ -1284,32 +1284,33 @@
   "canonicalOrcaLaneLeadsCount": 10,
   "preIpoOrcaRunId": "run_5c51382bc888",
   "workspacePracticeEcosystem": {
-    "verifiedDate": "2026-11-30",
+    "verifiedDate": "2026-12-17",
     "agy-sota-convergence": {
       "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
       "visibility": "public",
       "version": "3.4.6",
-      "commitSha": "17d5985084e1f820b3c5f12cf71c31681570348c",
-      "manifestSha256": "c9cde0952428741389e449657bd4a278d46598f38dbbdafdb916b86e3d25fa34",
+      "commitSha": "c6f6830178463bc2fdb3ea5c62920551de0b7221",
+      "manifestSha256": "8c68618762eb3130e04fbd5f9b17ef67354655701c19674daaa8b61561ebba91",
+      "manifestFileSha256": "ec618dd9423ccec39f3a0bd25c39719654bcf9ec17c2141bcfdd8317a63dd366",
       "liveCiRuns": {
-        "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/46343499539",
-        "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/46343499053"
+        "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50137665439",
+        "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50137663676"
       },
-      "trackedFiles": 93,
+      "trackedFiles": 112,
       "manifestGates": "18/18",
       "checkScriptGates": "15/15",
       "checkScriptReadOnlySandboxSafe": true,
-      "unittestCount": 85,
+      "unittestCount": 266,
       "cycle4XerjEcosystemAuditStatus": "PASS",
       "cycle2AdversarialGateStatus": "PASS_WITH_FINDINGS",
       "cycle2AdversarialGateRunId": "537fb7c3-edbc-4f67-8dd4-3333143517bf",
       "upstreamSpdxWinners": "65/65",
       "runtimeMapBijection": "5/5",
       "skillEvaluatorTier1": "4/4 Grade A 100.0/100",
-      "zensicalPortalPages": 26,
+      "zensicalPortalPages": 25,
       "agyPluginPack": {
         "path": "plugins/agy-sota-practice",
-        "files": 22,
+        "files": 25,
         "agyPluginValidateStrict": "rc=0, 0 errors, 0 warnings",
         "optInHooksEnabled": false,
         "idleRulesAgentsMd": false,
@@ -1328,11 +1329,11 @@
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "0f432c3c099f67fef50b0d98e332dd13f0c97e89",
+      "commitSha": "6c88fbe99da3c46f180a505aa37fdda62cc02232",
       "riskPySha256": "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
       "liveCiRuns": {
-        "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/46345064386",
-        "tier0SotaSecurity": "https://github.com/seathatflowsinourveins/noesis/actions/runs/46345064324"
+        "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50149596247",
+        "tier0SotaSecurity": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50149596765"
       },
       "role": "Active public Tier-0 quantitative trading & research successor on GitHub (79f3deed, PR #104-#134 merged incl. #123 exponential 422 backoff, #125 AGENTS.md 11L/1355c/0<!-- budget + gemini-3-pro test alignment, and PIT tier0.conviction-universe-rank.v1 6/6 PROMOTE; Mac dirty=0, CI 46345064324/46345064425 green, ibkr-paper running/healthy on 127.0.0.1:4002; risk.py SHA-256 unchanged, live_execution_enabled=False; all workflows hardened with step-security/harden-runner v2.23.0 + top-level permissions: {} + environment: sota-automation, sha_pinning_required=true, protect-main ruleset #28138316, secret_scanning + push_protection + dependabot_security_updates enabled, zero yfinance imports, zizmor rc=0, actionlint rc=0, MAC_BROKER_PORTS=0)",
       "shaPinningRequired": true
@@ -1507,11 +1508,11 @@
     "mac-sota-ecosystem": {
       "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
       "visibility": "public",
-      "commitSha": "9a966a4794a26cf1358e27a088f7b45916a2bd1e",
+      "commitSha": "39c24757599c321316533739ede236858c15a555",
       "rulesetId": 28352960,
       "shaPinningRequired": true,
       "liveCiRuns": {
-        "ci": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem/actions/runs/46343114809"
+        "ci": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem/actions/runs/50023144751"
       },
       "role": "Active public Sovereign Apple Silicon Mac SOTA Ecosystem (8ee2df59, PR #12-#20 merged: PR #18 Layer-A vs Layer-B ADR-0006 clarification aligned with noesis-atelier/.github ADR-0002, PR #20 upstream drift monitor + Orca automations, CI 46343114809, 55 passed, VERIFY_CLEAN_INSTALL_LAYERS_OK=1, PASS=37 WARN=0 FAIL=0, 11/11 prek, xerj :9200 fresh; workflows hardened with step-security/harden-runner v2.23.0 on Linux+macOS & aligned jdx/mise-action v5.3.0, protect-main ruleset #28352960, sha_pinning_required=true, secret_scanning + push_protection + dependabot_security_updates enabled, zizmor --persona=pedantic rc=0, actionlint rc=0, MAC_HYGIENE_RC=0)"
     }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "4.0.0",
   "organization": "native-agent-stack",
-  "verifiedDate": "2026-12-17",
+  "verifiedDate": "2026-12-18",
   "studyWallDate": "2026-10-15",
   "executionFirewall": {
     "paperOnlyAutonomousExecution": true,
@@ -135,7 +135,7 @@
         "url": "https://github.com/seathatflowsinourveins/noesis",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "293f9a0b4157b87fce1c2d79b3bf522488d03704",
+        "commitSha": "f7802e5a527fe901165d8c64c54f5a50112d44dc",
         "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
       },
       "mac-sota-ecosystem": {
@@ -149,7 +149,7 @@
         "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "c6f6830178463bc2fdb3ea5c62920551de0b7221",
+        "commitSha": "0ba3e61517fd4568b63204e98deb17df9cce9c7e",
         "role": "Google Antigravity practice, plugin pack, and convergence manifest."
       }
     },
@@ -1284,23 +1284,23 @@
   "canonicalOrcaLaneLeadsCount": 10,
   "preIpoOrcaRunId": "run_5c51382bc888",
   "workspacePracticeEcosystem": {
-    "verifiedDate": "2026-12-17",
+    "verifiedDate": "2026-12-18",
     "agy-sota-convergence": {
       "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
       "visibility": "public",
       "version": "3.4.6",
-      "commitSha": "c6f6830178463bc2fdb3ea5c62920551de0b7221",
-      "manifestSha256": "8c68618762eb3130e04fbd5f9b17ef67354655701c19674daaa8b61561ebba91",
-      "manifestFileSha256": "ec618dd9423ccec39f3a0bd25c39719654bcf9ec17c2141bcfdd8317a63dd366",
+      "commitSha": "0ba3e61517fd4568b63204e98deb17df9cce9c7e",
+      "manifestSha256": "69e54108ff7b6ba5fa888effbc5094392506d43ace20a2687b0317e2bd9de4a8",
+      "manifestFileSha256": "cacd722318d3a9b7ef8158da239aee93e4479eae2cd36b111ce97df88decd859",
       "liveCiRuns": {
-        "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50137665439",
-        "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50137663676"
+        "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50254625636",
+        "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50254624318"
       },
-      "trackedFiles": 112,
+      "trackedFiles": 114,
       "manifestGates": "18/18",
       "checkScriptGates": "15/15",
       "checkScriptReadOnlySandboxSafe": true,
-      "unittestCount": 266,
+      "unittestCount": 272,
       "cycle4XerjEcosystemAuditStatus": "PASS",
       "cycle2AdversarialGateStatus": "PASS_WITH_FINDINGS",
       "cycle2AdversarialGateRunId": "537fb7c3-edbc-4f67-8dd4-3333143517bf",
@@ -1310,7 +1310,7 @@
       "zensicalPortalPages": 25,
       "agyPluginPack": {
         "path": "plugins/agy-sota-practice",
-        "files": 25,
+        "files": 27,
         "agyPluginValidateStrict": "rc=0, 0 errors, 0 warnings",
         "optInHooksEnabled": false,
         "idleRulesAgentsMd": false,
@@ -1329,11 +1329,11 @@
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "293f9a0b4157b87fce1c2d79b3bf522488d03704",
+      "commitSha": "f7802e5a527fe901165d8c64c54f5a50112d44dc",
       "riskPySha256": "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
       "liveCiRuns": {
-        "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50179978634",
-        "tier0SotaSecurity": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50179978516"
+        "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50318006599",
+        "tier0SotaSecurity": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50318006823"
       },
       "role": "Active public Tier-0 quantitative trading & research successor on GitHub (79f3deed, PR #104-#134 merged incl. #123 exponential 422 backoff, #125 AGENTS.md 11L/1355c/0<!-- budget + gemini-3-pro test alignment, and PIT tier0.conviction-universe-rank.v1 6/6 PROMOTE; Mac dirty=0, CI 46345064324/46345064425 green, ibkr-paper running/healthy on 127.0.0.1:4002; risk.py SHA-256 unchanged, live_execution_enabled=False; all workflows hardened with step-security/harden-runner v2.23.0 + top-level permissions: {} + environment: sota-automation, sha_pinning_required=true, protect-main ruleset #28138316, secret_scanning + push_protection + dependabot_security_updates enabled, zero yfinance imports, zizmor rc=0, actionlint rc=0, MAC_BROKER_PORTS=0)",
       "shaPinningRequired": true

@@ -137,7 +137,7 @@
         "url": "https://github.com/seathatflowsinourveins/noesis",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "ec50954d6c2f0c197b7dae4d53aa0802438c32ee",
+        "commitSha": "64cc0380d2064622d594e5c30cc5ee0cd681f8c6",
         "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
       },
       "mac-sota-ecosystem": {
@@ -1166,13 +1166,20 @@
         "layer": "Organization governance",
         "title": "Promote Noesis, the Mac ecosystem, and AGY convergence",
         "status": "Accepted",
-        "date": "2026-11-29",
-        "evidenceGrade": "GitHub default-branch commits and upstream releases",
+        "date": "2026-12-19",
+        "evidenceGrade": "GitHub default-branch commits, upstream releases, and OSI falsification probes",
         "file": "docs/adr/ADR-0047-promote-active-peer-repositories.md",
         "githubUrls": [
+          "https://github.com/OpenHands/OpenHands",
+          "https://github.com/OrchestratorInc/agent-orchestrator",
+          "https://github.com/The-PR-Agent/pr-agent",
+          "https://github.com/aaif-goose/goose",
+          "https://github.com/github/gh-aw",
+          "https://github.com/google-antigravity/antigravity-cli",
           "https://github.com/seathatflowsinourveins/agy-sota-convergence",
           "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
-          "https://github.com/seathatflowsinourveins/noesis"
+          "https://github.com/seathatflowsinourveins/noesis",
+          "https://github.com/stablyai/orca"
         ]
       }
     ]
@@ -1331,14 +1338,14 @@
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "ec50954d6c2f0c197b7dae4d53aa0802438c32ee",
+      "commitSha": "64cc0380d2064622d594e5c30cc5ee0cd681f8c6",
       "riskPySha256": "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
       "liveCiRuns": {
-        "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50512228747",
-        "tier0SotaSecurity": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50512228756"
+        "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50532797368",
+        "tier0SotaSecurity": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50532797438"
       },
       "dec2026StarredReposConvergence": "Verified 2026-12-19T04:45Z across 4 active repos (noesis@64273b0d, mac-sota-ecosystem@d97e3416, agy-sota-convergence@0ba3e615, dot-github); earned-trigger watches: meridianlabs-ai/inspect_scout 0.7.1 (10.3d), meridianlabs-ai/inspect_swe 0.3.5 (10.3d), pschanely/hypothesis-crosshair 0.0.33 (17.2d), open-telemetry/semantic-conventions v1.46.0 (<7d held; 0.67b1+1.46.1 pinned), apple/container 1.8.0 (<7d held), mlx-lm 0.32.2 + xgrammar 0.2.9 (embeddings-only GPU); SPDX exclusions: stablyai/orca-plugins (NONE), NVIDIA-NeMo/Guardrails (NOASSERTION); falsified overlaps: hatchet 1.46.1, dapr-agents 1.2.0, google/adk-python (deferred ref), lm-evaluation-harness 0.4.13, OpenByteInc/QuantDinger v7.1.1 & hummingbot v2.18.0 (Layer-B only).",
-      "role": "Active public Tier-0 quantitative trading & research successor on GitHub (79f3deed, PR #104-#134 merged incl. #123 exponential 422 backoff, #125 AGENTS.md 11L/1355c/0<!-- budget + gemini-3-pro test alignment, and PIT tier0.conviction-universe-rank.v1 6/6 PROMOTE; Mac dirty=0, CI 46345064324/46345064425 green, ibkr-paper running/healthy on 127.0.0.1:4002; risk.py SHA-256 unchanged, live_execution_enabled=False; all workflows hardened with step-security/harden-runner v2.23.0 + top-level permissions: {} + environment: sota-automation, sha_pinning_required=true, protect-main ruleset #28138316, secret_scanning + push_protection + dependabot_security_updates enabled, zero yfinance imports, zizmor rc=0, actionlint rc=0, MAC_BROKER_PORTS=0)",
+      "role": "Active public Tier-0 quantitative trading & research successor on GitHub (64cc0380, PR #531 CLI-native Claude/AST hidden-file guards & PURGE-N10 pins merged after #525 ADR-0059 & #550; AGENTS.md 10L/1562c/0<!-- budget, zero retiring/legacy model slugs, 56/56 MADR 4.0 ADRs; Mac dirty=0, CI 50532797368/50532797438 green, ibkr-paper running/healthy on 127.0.0.1:4002; risk.py SHA-256 unchanged, live_execution_enabled=False; all 14/14 workflows hardened with step-security/harden-runner v2.24.0 + top-level permissions: {} + environment: sota-automation, sha_pinning_required=true, protect-main ruleset #28138316, secret_scanning + push_protection + dependabot_security_updates enabled, zero yfinance imports, zizmor rc=0, actionlint rc=0, MAC_BROKER_PORTS=0)",
       "shaPinningRequired": true
     },
     "compounding-research": {

@@ -73,7 +73,8 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertTrue(tlg["publicCiOnlyApiSecretFirewall"])
 
         self.assertIn("2.36.0", m["peerHarnesses"]["P0_antigravity"])
-        self.assertIn("CLI 1.5.20", m["peerHarnesses"]["P0_antigravity"])
+        self.assertIn("CLI 1.6.0", m["peerHarnesses"]["P0_antigravity"])
+        self.assertNotIn("P3_deepseek_harness", m["peerHarnesses"])
         p4_orca = m["peerHarnesses"]["P4_orca_cockpit"]
         self.assertIn("18 local Mac repos", p4_orca)
         self.assertNotIn("sota-research-convergence", p4_orca)
@@ -153,8 +154,8 @@ class TestOrgControlPlane(unittest.TestCase):
             self.assertNotIn(retired, shelf)
             self.assertNotIn(f"| `{retired}` |", upstream_txt)
         self.assertNotIn("| `openbb-workspace-backend` |", upstream_txt)
-        self.assertIn("| `orca` | `v1.4.282` | MIT |", upstream_txt)
-        self.assertIn("| `agy` | `1.5.20` | Proprietary |", upstream_txt)
+        self.assertIn("| `orca` | `v1.4.314` | MIT |", upstream_txt)
+        self.assertIn("| `agy` | `1.6.0` | Proprietary |", upstream_txt)
         self.assertIn("| `zensical` | `v0.1.4` | MIT |", upstream_txt)
         self.assertIn(
             "| `actions/setup-python` | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` | MIT |",
@@ -266,7 +267,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("50023144751", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
         self.assertEqual(
-            wpe["noesis"]["commitSha"], "cd62f42ef17a82efbbbdbb1d0de0ae866b9534e3"
+            wpe["noesis"]["commitSha"], "6adef893ac05ca34bdf7ea0c39c4bafebc581f05"
         )
         active = m["repositories"]["nextEraActiveTier"]
         for peer in ("noesis", "mac-sota-ecosystem", "agy-sota-convergence"):
@@ -275,8 +276,8 @@ class TestOrgControlPlane(unittest.TestCase):
             wpe["noesis"]["riskPySha256"],
             "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
         )
-        self.assertIn("50353700769", wpe["noesis"]["liveCiRuns"]["pushOnMain"])
-        self.assertIn("50353700822", wpe["noesis"]["liveCiRuns"]["tier0SotaSecurity"])
+        self.assertIn("50391420783", wpe["noesis"]["liveCiRuns"]["pushOnMain"])
+        self.assertIn("50391420790", wpe["noesis"]["liveCiRuns"]["tier0SotaSecurity"])
         cr = wpe["compounding-research"]
         self.assertEqual(cr["visibility"], "public")
         self.assertEqual(cr["commitSha"], "83404715ca1e371786ef33ce8ac48eb0c55a8107")
@@ -403,8 +404,8 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(std["gitleaksPin"], "v8.30.1")
         self.assertEqual(std["zizmorPin"], "v1.33.1")
         self.assertEqual(std["zensicalPin"], "0.1.4")
-        self.assertEqual(std["orcaPin"], "v1.4.282")
-        self.assertEqual(std["agyCliPin"], "1.5.20")
+        self.assertEqual(std["orcaPin"], "v1.4.314")
+        self.assertEqual(std["agyCliPin"], "1.6.0")
         self.assertEqual(std["orcaLicense"], "MIT")
         self.assertRegex(str(std["zizmorLinuxX64Sha256"]), r"^[0-9a-f]{64}$")
 

@@ -11,8 +11,8 @@
 | `ruff` | `0.17.6` | MIT | https://github.com/astral-sh/ruff | 2026-11-30 | Python lint and formatting gate (`ruff check` + `ruff format --check`) | upstream |
 | `gitleaks` | `v8.30.1` | MIT | https://github.com/gitleaks/gitleaks | 2026-11-21 | Zero-secret & zero-PII repository scan across active & archived org repositories | upstream |
 | `zizmor` | `v1.33.1` | MIT | https://github.com/zizmorcore/zizmor | 2026-11-26 | Static GitHub Actions workflow security audit across `.github/workflows` | upstream |
-| `orca` | `v1.4.282` | MIT | https://github.com/stablyai/orca | 2026-11-29 | Dual-machine (`Mac M5 Max <-> Noesis Win32 + Noesis-SOTA + Noesis-Carbon`) worktree orchestrator | upstream |
-| `agy` | `1.5.20` | Proprietary | https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.20 | 2026-11-29 | Google Antigravity CLI | upstream |
+| `orca` | `v1.4.314` | MIT | https://github.com/stablyai/orca | 2026-12-18 | Dual-machine (`Mac M5 Max <-> Noesis Win32 + Noesis-SOTA + Noesis-Carbon`) worktree orchestrator | upstream |
+| `agy` | `1.6.0` | Proprietary | https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.0 | 2026-12-18 | Google Antigravity CLI | upstream |
 | `codebase-memory-mcp` | `v0.12.1` | MIT | https://github.com/DeusData/codebase-memory-mcp | 2026-11-26 | Direct stdio AST/call-graph MCP across multi-model harnesses | upstream |
 | `xerj` | `v1.0.0-rc.105` | Apache-2.0 | https://github.com/xerj-org/xerj | 2026-11-26 | Rust BM25/vector Memory & RAG server (`:9200` + `xerj mcp`) | upstream |
 | `dspy` | `3.5.0` | MIT | https://github.com/stanfordnlp/dspy | 2026-11-21 | Programmatic LM signature & GEPA optimization | upstream |

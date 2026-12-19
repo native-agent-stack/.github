@@ -74,4 +74,15 @@ jobs:
           tar -xzf /tmp/zizmor.tar.gz -C /tmp/zizmor-bin
           ZIZMOR_BIN="$(find /tmp/zizmor-bin -type f -name zizmor | head -n 1)"
           chmod +x "$ZIZMOR_BIN"
-          "$ZIZMOR_BIN" --strict-collection --offline .github/workflows
+          "$ZIZMOR_BIN" --strict-collection --offline --persona=pedantic .github/workflows
+
+      - name: Run Actionlint Workflow Syntax Gate (SHA-256 pinned v1.7.12)
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/actionlint.tar.gz \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  /tmp/actionlint.tar.gz" | sha256sum -c -
+          mkdir -p /tmp/actionlint-bin
+          tar -xzf /tmp/actionlint.tar.gz -C /tmp/actionlint-bin actionlint
+          chmod +x /tmp/actionlint-bin/actionlint
+          /tmp/actionlint-bin/actionlint

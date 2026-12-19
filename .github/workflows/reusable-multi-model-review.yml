@@ -112,9 +112,14 @@ jobs:
         if: steps.auth-check.outputs.has_key == 'true'
         shell: bash
         env:
+          EVENT_NAME: ${{ github.event_name }}
           REQUIRE_REVIEW_MD: ${{ inputs.require-review-md }}
         run: |
           set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request_target" ]; then
+            echo "FAIL: untrusted pull_request_target caller prohibited for secret-bearing review lane (base-branch-only REVIEW.md policy)." >&2
+            exit 1
+          fi
           if [ -f REVIEW.md ] && [ ! -L REVIEW.md ] && [ -s REVIEW.md ]; then
             echo "REVIEW.md contract detected at repository root."
           elif [ "$REQUIRE_REVIEW_MD" = "true" ]; then
@@ -187,9 +192,14 @@ jobs:
         if: steps.auth-check.outputs.has_key == 'true'
         shell: bash
         env:
+          EVENT_NAME: ${{ github.event_name }}
           REQUIRE_REVIEW_MD: ${{ inputs.require-review-md }}
         run: |
           set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request_target" ]; then
+            echo "FAIL: untrusted pull_request_target caller prohibited for secret-bearing review lane (base-branch-only REVIEW.md policy)." >&2
+            exit 1
+          fi
           if [ -f REVIEW.md ] && [ ! -L REVIEW.md ] && [ -s REVIEW.md ]; then
             echo "REVIEW.md contract detected at repository root."
           elif [ "$REQUIRE_REVIEW_MD" = "true" ]; then

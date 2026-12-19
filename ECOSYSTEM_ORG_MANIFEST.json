@@ -137,21 +137,21 @@
         "url": "https://github.com/seathatflowsinourveins/noesis",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "64273b0d562412abd9fd4dd2da74d0c967020c22",
+        "commitSha": "ec50954d6c2f0c197b7dae4d53aa0802438c32ee",
         "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
       },
       "mac-sota-ecosystem": {
         "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "d97e34165c6bb49fe022297a7fb26f6d583a8271",
+        "commitSha": "8f77af102c0d0e14afd903d30426e430aaa9be71",
         "role": "Apple Silicon workstation for general and creative AGY work, local Metal research, and optional Noesis federation."
       },
       "agy-sota-convergence": {
         "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "0ba3e61517fd4568b63204e98deb17df9cce9c7e",
+        "commitSha": "d4340680d3a5a6bebf821a4a8ccce162cf95bd3a",
         "role": "Google Antigravity practice, plugin pack, and convergence manifest."
       }
     },
@@ -1291,12 +1291,12 @@
       "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
       "visibility": "public",
       "version": "3.4.6",
-      "commitSha": "0ba3e61517fd4568b63204e98deb17df9cce9c7e",
-      "manifestSha256": "69e54108ff7b6ba5fa888effbc5094392506d43ace20a2687b0317e2bd9de4a8",
-      "manifestFileSha256": "cacd722318d3a9b7ef8158da239aee93e4479eae2cd36b111ce97df88decd859",
+      "commitSha": "d4340680d3a5a6bebf821a4a8ccce162cf95bd3a",
+      "manifestSha256": "8adac2f6bac27a04eb293a6ec2a1ac7eea34b047bdf3773e505374c794729dfa",
+      "manifestFileSha256": "3abe4af4e9f686857d29cbee1b8df1440696c825cb8d85da5b15db5e132ff972",
       "liveCiRuns": {
-        "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50254625636",
-        "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50254624318"
+        "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50509676290",
+        "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50509675938"
       },
       "trackedFiles": 114,
       "manifestGates": "18/18",
@@ -1331,11 +1331,11 @@
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "64273b0d562412abd9fd4dd2da74d0c967020c22",
+      "commitSha": "ec50954d6c2f0c197b7dae4d53aa0802438c32ee",
       "riskPySha256": "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
       "liveCiRuns": {
-        "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50439069289",
-        "tier0SotaSecurity": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50439069256"
+        "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50512228747",
+        "tier0SotaSecurity": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50512228756"
       },
       "dec2026StarredReposConvergence": "Verified 2026-12-19T04:45Z across 4 active repos (noesis@64273b0d, mac-sota-ecosystem@d97e3416, agy-sota-convergence@0ba3e615, dot-github); earned-trigger watches: meridianlabs-ai/inspect_scout 0.7.1 (10.3d), meridianlabs-ai/inspect_swe 0.3.5 (10.3d), pschanely/hypothesis-crosshair 0.0.33 (17.2d), open-telemetry/semantic-conventions v1.46.0 (<7d held; 0.67b1+1.46.1 pinned), apple/container 1.8.0 (<7d held), mlx-lm 0.32.2 + xgrammar 0.2.9 (embeddings-only GPU); SPDX exclusions: stablyai/orca-plugins (NONE), NVIDIA-NeMo/Guardrails (NOASSERTION); falsified overlaps: hatchet 1.46.1, dapr-agents 1.2.0, google/adk-python (deferred ref), lm-evaluation-harness 0.4.13, OpenByteInc/QuantDinger v7.1.1 & hummingbot v2.18.0 (Layer-B only).",
       "role": "Active public Tier-0 quantitative trading & research successor on GitHub (79f3deed, PR #104-#134 merged incl. #123 exponential 422 backoff, #125 AGENTS.md 11L/1355c/0<!-- budget + gemini-3-pro test alignment, and PIT tier0.conviction-universe-rank.v1 6/6 PROMOTE; Mac dirty=0, CI 46345064324/46345064425 green, ibkr-paper running/healthy on 127.0.0.1:4002; risk.py SHA-256 unchanged, live_execution_enabled=False; all workflows hardened with step-security/harden-runner v2.23.0 + top-level permissions: {} + environment: sota-automation, sha_pinning_required=true, protect-main ruleset #28138316, secret_scanning + push_protection + dependabot_security_updates enabled, zero yfinance imports, zizmor rc=0, actionlint rc=0, MAC_BROKER_PORTS=0)",
@@ -1511,11 +1511,11 @@
     "mac-sota-ecosystem": {
       "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
       "visibility": "public",
-      "commitSha": "d97e34165c6bb49fe022297a7fb26f6d583a8271",
+      "commitSha": "8f77af102c0d0e14afd903d30426e430aaa9be71",
       "rulesetId": 28352960,
       "shaPinningRequired": true,
       "liveCiRuns": {
-        "ci": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem/actions/runs/50440952757"
+        "ci": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem/actions/runs/50519769991"
       },
       "role": "Active public Sovereign Apple Silicon Mac SOTA Ecosystem (8ee2df59, PR #12-#20 merged: PR #18 Layer-A vs Layer-B ADR-0006 clarification aligned with noesis-atelier/.github ADR-0002, PR #20 upstream drift monitor + Orca automations, CI 46343114809, 55 passed, VERIFY_CLEAN_INSTALL_LAYERS_OK=1, PASS=37 WARN=0 FAIL=0, 11/11 prek, xerj :9200 fresh; workflows hardened with step-security/harden-runner v2.23.0 on Linux+macOS & aligned jdx/mise-action v5.3.0, protect-main ruleset #28352960, sha_pinning_required=true, secret_scanning + push_protection + dependabot_security_updates enabled, zizmor --persona=pedantic rc=0, actionlint rc=0, MAC_HYGIENE_RC=0)"
     }

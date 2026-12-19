@@ -230,17 +230,17 @@ class TestOrgControlPlane(unittest.TestCase):
         )
         self.assertEqual(agy["visibility"], "public")
         self.assertEqual(agy["version"], "3.4.6")
-        self.assertEqual(agy["commitSha"], "0ba3e61517fd4568b63204e98deb17df9cce9c7e")
+        self.assertEqual(agy["commitSha"], "d4340680d3a5a6bebf821a4a8ccce162cf95bd3a")
         self.assertEqual(
             agy["manifestSha256"],
-            "69e54108ff7b6ba5fa888effbc5094392506d43ace20a2687b0317e2bd9de4a8",
+            "8adac2f6bac27a04eb293a6ec2a1ac7eea34b047bdf3773e505374c794729dfa",
         )
         self.assertEqual(
             agy["manifestFileSha256"],
-            "cacd722318d3a9b7ef8158da239aee93e4479eae2cd36b111ce97df88decd859",
+            "3abe4af4e9f686857d29cbee1b8df1440696c825cb8d85da5b15db5e132ff972",
         )
-        self.assertIn("50254625636", agy["liveCiRuns"]["sotaConvergenceGates"])
-        self.assertIn("50254624318", agy["liveCiRuns"]["sotaDocsPortalBuild"])
+        self.assertIn("50509676290", agy["liveCiRuns"]["sotaConvergenceGates"])
+        self.assertIn("50509675938", agy["liveCiRuns"]["sotaDocsPortalBuild"])
         self.assertEqual(
             agy["wave24Sentinels"]["commitSha"],
             "79942842763a9f0ced12e4bbd50dedcac01c3071",
@@ -271,11 +271,11 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(wpe["noesis"]["visibility"], "public")
         mac = wpe["mac-sota-ecosystem"]
         self.assertEqual(mac["visibility"], "public")
-        self.assertEqual(mac["commitSha"], "d97e34165c6bb49fe022297a7fb26f6d583a8271")
-        self.assertIn("50440952757", mac["liveCiRuns"]["ci"])
+        self.assertEqual(mac["commitSha"], "8f77af102c0d0e14afd903d30426e430aaa9be71")
+        self.assertIn("50519769991", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
         self.assertEqual(
-            wpe["noesis"]["commitSha"], "64273b0d562412abd9fd4dd2da74d0c967020c22"
+            wpe["noesis"]["commitSha"], "ec50954d6c2f0c197b7dae4d53aa0802438c32ee"
         )
         active = m["repositories"]["nextEraActiveTier"]
         for peer in ("noesis", "mac-sota-ecosystem", "agy-sota-convergence"):
@@ -284,8 +284,8 @@ class TestOrgControlPlane(unittest.TestCase):
             wpe["noesis"]["riskPySha256"],
             "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
         )
-        self.assertIn("50439069289", wpe["noesis"]["liveCiRuns"]["pushOnMain"])
-        self.assertIn("50439069256", wpe["noesis"]["liveCiRuns"]["tier0SotaSecurity"])
+        self.assertIn("50512228747", wpe["noesis"]["liveCiRuns"]["pushOnMain"])
+        self.assertIn("50512228756", wpe["noesis"]["liveCiRuns"]["tier0SotaSecurity"])
         self.assertIn("inspect_scout", wpe["noesis"]["dec2026StarredReposConvergence"])
         self.assertIn("orca-plugins", wpe["noesis"]["dec2026StarredReposConvergence"])
         cr = wpe["compounding-research"]

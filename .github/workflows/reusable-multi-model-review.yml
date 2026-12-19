@@ -108,13 +108,46 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Checkout trusted base-branch REVIEW.md contract
+        if: steps.auth-check.outputs.has_key == 'true' && github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .trusted-base-contract
+          sparse-checkout: |
+            REVIEW.md
+            AGENTS.md
+            GEMINI.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
       - name: Verify REVIEW.md contract presence
         if: steps.auth-check.outputs.has_key == 'true'
         shell: bash
         env:
+          EVENT_NAME: ${{ github.event_name }}
           REQUIRE_REVIEW_MD: ${{ inputs.require-review-md }}
         run: |
           set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request_target" ]; then
+            echo "FAIL: untrusted pull_request_target caller prohibited for secret-bearing review lane (base-branch-only REVIEW.md policy)." >&2
+            exit 1
+          fi
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            for f in REVIEW.md AGENTS.md; do
+              rm -f "$f"
+              if [ -f ".trusted-base-contract/${f}" ] && [ ! -L ".trusted-base-contract/${f}" ] && [ -s ".trusted-base-contract/${f}" ]; then
+                cp ".trusted-base-contract/${f}" "$f"
+              fi
+            done
+            rm -f GEMINI.md
+            if [ -L .trusted-base-contract/GEMINI.md ] && [ "$(readlink .trusted-base-contract/GEMINI.md)" = "AGENTS.md" ]; then
+              ln -s AGENTS.md GEMINI.md
+            elif [ -f .trusted-base-contract/GEMINI.md ] && [ ! -L .trusted-base-contract/GEMINI.md ] && [ -s .trusted-base-contract/GEMINI.md ]; then
+              cp .trusted-base-contract/GEMINI.md GEMINI.md
+            fi
+            rm -rf .trusted-base-contract
+          fi
           if [ -f REVIEW.md ] && [ ! -L REVIEW.md ] && [ -s REVIEW.md ]; then
             echo "REVIEW.md contract detected at repository root."
           elif [ "$REQUIRE_REVIEW_MD" = "true" ]; then
@@ -183,13 +216,46 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Checkout trusted base-branch REVIEW.md contract
+        if: steps.auth-check.outputs.has_key == 'true' && github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .trusted-base-contract
+          sparse-checkout: |
+            REVIEW.md
+            AGENTS.md
+            GEMINI.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
       - name: Verify REVIEW.md contract and trust workspace for headless Gemini CLI 0.72.0
         if: steps.auth-check.outputs.has_key == 'true'
         shell: bash
         env:
+          EVENT_NAME: ${{ github.event_name }}
           REQUIRE_REVIEW_MD: ${{ inputs.require-review-md }}
         run: |
           set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request_target" ]; then
+            echo "FAIL: untrusted pull_request_target caller prohibited for secret-bearing review lane (base-branch-only REVIEW.md policy)." >&2
+            exit 1
+          fi
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            for f in REVIEW.md AGENTS.md; do
+              rm -f "$f"
+              if [ -f ".trusted-base-contract/${f}" ] && [ ! -L ".trusted-base-contract/${f}" ] && [ -s ".trusted-base-contract/${f}" ]; then
+                cp ".trusted-base-contract/${f}" "$f"
+              fi
+            done
+            rm -f GEMINI.md
+            if [ -L .trusted-base-contract/GEMINI.md ] && [ "$(readlink .trusted-base-contract/GEMINI.md)" = "AGENTS.md" ]; then
+              ln -s AGENTS.md GEMINI.md
+            elif [ -f .trusted-base-contract/GEMINI.md ] && [ ! -L .trusted-base-contract/GEMINI.md ] && [ -s .trusted-base-contract/GEMINI.md ]; then
+              cp .trusted-base-contract/GEMINI.md GEMINI.md
+            fi
+            rm -rf .trusted-base-contract
+          fi
           if [ -f REVIEW.md ] && [ ! -L REVIEW.md ] && [ -s REVIEW.md ]; then
             echo "REVIEW.md contract detected at repository root."
           elif [ "$REQUIRE_REVIEW_MD" = "true" ]; then

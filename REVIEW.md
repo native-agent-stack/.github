@@ -1,6 +1,6 @@
 # Code Review Contract (`native-agent-stack/.github`)
 
-Canonical fail-closed review standard for automated and opposite-family PR reviews (Claude Code `/code-review` & `/eval-builder`, Codex `codex review` / `codex exec`, and Gemini CLI PR review). Every finding must cite an exact file path, line range, and reproducible verification command or counterexample.
+Canonical fail-closed review standard for automated and opposite-family PR reviews (Claude Code `/code-review` & `/eval-builder`, Codex `codex review` / `codex exec`, and Gemini CLI PR review). **Base-branch-only anchoring (`claude.dev` Dec 2026 contract):** hosted Claude Code reads `REVIEW.md` exclusively from the trusted default/base branch (`main`), never from incoming PR edits to `REVIEW.md`; local and CI Codex, AGY, and Gemini reviewers MUST likewise anchor `REVIEW.md` to the trusted base ref (never untrusted PR-head overrides or `pull_request_target` fork checkouts). Every finding must cite an exact file path, line range, and reproducible verification command or counterexample.
 
 ## Severity & Merge Policy
 

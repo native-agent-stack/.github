@@ -72,10 +72,18 @@ class TestOrgControlPlane(unittest.TestCase):
         )
         self.assertTrue(tlg["publicCiOnlyApiSecretFirewall"])
 
+        chart = tlg["chartAssetDualProvenance"]
+        self.assertEqual(chart["upstreamShelfPinVersion"], "5.3.0")
+        self.assertEqual(chart["upstreamShelfCommitPrefix"], "c29c51e1")
+        self.assertEqual(chart["cooledUpstreamCandidateVersion"], "5.4.0")
+        self.assertEqual(chart["cooledUpstreamCandidateCommitPrefix"], "09f8159f")
+
         self.assertIn("2.36.0", m["peerHarnesses"]["P0_antigravity"])
         self.assertIn("CLI 1.6.0", m["peerHarnesses"]["P0_antigravity"])
+        self.assertIn("skillevaluator 1.4.0", m["peerHarnesses"]["P0_antigravity"])
         self.assertNotIn("P3_deepseek_harness", m["peerHarnesses"])
         p4_orca = m["peerHarnesses"]["P4_orca_cockpit"]
+        self.assertIn("v1.4.314", p4_orca)
         self.assertIn("18 local Mac repos", p4_orca)
         self.assertNotIn("sota-research-convergence", p4_orca)
         self.assertNotIn("tier0-quant", p4_orca)
@@ -404,6 +412,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertEqual(std["gitleaksPin"], "v8.30.1")
         self.assertEqual(std["zizmorPin"], "v1.33.1")
         self.assertEqual(std["zensicalPin"], "0.1.4")
+        self.assertEqual(std["skillEvaluatorPin"], "1.4.0")
         self.assertEqual(std["orcaPin"], "v1.4.314")
         self.assertEqual(std["agyCliPin"], "1.6.0")
         self.assertEqual(std["orcaLicense"], "MIT")

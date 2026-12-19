@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import os
+import posixpath
+import re
 import subprocess
 import sys
 import tempfile
@@ -275,7 +277,7 @@ class TestOrgControlPlane(unittest.TestCase):
         self.assertIn("50519769991", mac["liveCiRuns"]["ci"])
         self.assertTrue(mac["shaPinningRequired"])
         self.assertEqual(
-            wpe["noesis"]["commitSha"], "ec50954d6c2f0c197b7dae4d53aa0802438c32ee"
+            wpe["noesis"]["commitSha"], "64cc0380d2064622d594e5c30cc5ee0cd681f8c6"
         )
         active = m["repositories"]["nextEraActiveTier"]
         for peer in ("noesis", "mac-sota-ecosystem", "agy-sota-convergence"):
@@ -284,8 +286,8 @@ class TestOrgControlPlane(unittest.TestCase):
             wpe["noesis"]["riskPySha256"],
             "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
         )
-        self.assertIn("50512228747", wpe["noesis"]["liveCiRuns"]["pushOnMain"])
-        self.assertIn("50512228756", wpe["noesis"]["liveCiRuns"]["tier0SotaSecurity"])
+        self.assertIn("50532797368", wpe["noesis"]["liveCiRuns"]["pushOnMain"])
+        self.assertIn("50532797438", wpe["noesis"]["liveCiRuns"]["tier0SotaSecurity"])
         self.assertIn("inspect_scout", wpe["noesis"]["dec2026StarredReposConvergence"])
         self.assertIn("orca-plugins", wpe["noesis"]["dec2026StarredReposConvergence"])
         cr = wpe["compounding-research"]
@@ -1147,6 +1149,152 @@ class TestOrgControlPlane(unittest.TestCase):
             0,
             msg=f"Bash model regex probe failed: {bash_probe.stderr or bash_probe.stdout}",
         )
+
+    def test_w114_legacy_purge_adr0047_and_hardened_claude_sandbox(self) -> None:
+        legacy_slug = "gemini-3-" + "pro"
+        profile_txt = (ROOT / "profile" / "README.md").read_text(encoding="utf-8")
+        manifest_raw = (ROOT / "ECOSYSTEM_ORG_MANIFEST.json").read_text(
+            encoding="utf-8"
+        )
+        manifest = json.loads(manifest_raw)
+        noesis_role = manifest["workspacePracticeEcosystem"]["noesis"]["role"]
+
+        for txt in (profile_txt, manifest_raw):
+            self.assertNotIn(legacy_slug, txt)
+            self.assertNotIn("79f3deed", txt)
+            self.assertNotIn("PR #104-#134", txt)
+        self.assertNotIn("32/32", profile_txt)
+        self.assertNotIn("v2.23.0", noesis_role)
+        for token in (
+            "64cc0380",
+            "#531",
+            "56/56",
+            "v2.24.0",
+            "50532797368",
+            "50532797438",
+        ):
+            self.assertIn(token, profile_txt)
+            self.assertIn(token, noesis_role)
+
+        adr47 = (
+            ROOT / "docs" / "adr" / "ADR-0047-promote-active-peer-repositories.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("v1.4.314", adr47)
+        self.assertIn("1.6.0", adr47)
+        self.assertIn("orca.yaml", adr47)
+        falsified_urls = re.findall(
+            r"https://github\.com/(?:OrchestratorInc/agent-orchestrator|OpenHands/OpenHands|aaif-goose/goose|github/gh-aw|The-PR-Agent/pr-agent)",
+            adr47,
+        )
+        self.assertGreaterEqual(len(set(falsified_urls)), 3)
+
+        settings_path = ROOT / ".claude" / "settings.json"
+        self.assertTrue(settings_path.is_file())
+        self.assertFalse(settings_path.is_symlink())
+        raw = settings_path.read_text(encoding="utf-8")
+
+        def _no_dups(pairs: list[tuple[str, object]]) -> dict[str, object]:
+            out: dict[str, object] = {}
+            for k, v in pairs:
+                if k in out:
+                    raise ValueError(f"Duplicate JSON key: {k!r}")
+                out[k] = v
+            return out
+
+        cfg = json.loads(raw, object_pairs_hook=_no_dups)
+        self.assertNotIn("hooks", cfg)
+
+        perms = cfg["permissions"]
+        self.assertIsInstance(perms, dict)
+        assert isinstance(perms, dict)
+        self.assertEqual(perms.get("ask"), [])
+        self.assertNotIn("defaultMode", perms)
+        deny = perms.get("deny")
+        self.assertIsInstance(deny, list)
+        assert isinstance(deny, list)
+        self.assertGreaterEqual(len(deny), 40)
+        self.assertEqual(len(deny), len(set(deny)))
+        for rule in deny:
+            self.assertIsInstance(rule, str)
+            assert isinstance(rule, str)
+            self.assertTrue(rule.strip())
+            self.assertNotIn("~/", rule)
+            self.assertFalse(
+                rule.startswith("Write("),
+                msg=f"Write(...) deny is ignored by Claude Code 2.1.352: {rule!r}",
+            )
+        for required_rule in (
+            "Read(.env)",
+            "Edit(.env)",
+            "Edit(.claude/settings*.json)",
+            "Edit(/.claude/settings*.json)",
+            "Bash(git * --hard*)",
+            "Bash(*--no-verify*)",
+            "Bash(gh pr merge *)",
+        ):
+            self.assertIn(required_rule, deny)
+
+        sandbox = cfg["sandbox"]
+        self.assertIsInstance(sandbox, dict)
+        assert isinstance(sandbox, dict)
+        self.assertIs(sandbox.get("enabled"), True)
+        self.assertIs(sandbox.get("failIfUnavailable"), True)
+        self.assertIs(sandbox.get("allowUnsandboxedCommands"), False)
+        self.assertIs(sandbox.get("autoAllowBashIfSandboxed"), True)
+
+        fs_cfg = sandbox.get("filesystem")
+        self.assertIsInstance(fs_cfg, dict)
+        assert isinstance(fs_cfg, dict)
+        deny_write = fs_cfg.get("denyWrite")
+        deny_read = fs_cfg.get("denyRead")
+        self.assertIsInstance(deny_write, list)
+        self.assertIsInstance(deny_read, list)
+        assert isinstance(deny_write, list) and isinstance(deny_read, list)
+        self.assertGreaterEqual(len(deny_write), 3)
+        self.assertGreaterEqual(len(deny_read), 20)
+        self.assertEqual(len(deny_write), len(set(deny_write)))
+        self.assertEqual(len(deny_read), len(set(deny_read)))
+
+        glob_chars = frozenset("*?[]")
+        for entry in (*deny_write, *deny_read):
+            self.assertIsInstance(entry, str)
+            assert isinstance(entry, str)
+            self.assertEqual(entry, entry.strip())
+            self.assertNotIn("~/", entry)
+            self.assertFalse(entry.startswith("//**/"))
+            basename = entry.rsplit("/", 1)[-1]
+            if basename != "**":
+                self.assertFalse(
+                    any(ch in glob_chars for ch in basename),
+                    msg=f"Filename wildcard unsupported on Linux/WSL2: {entry!r}",
+                )
+        for entry in deny_write:
+            stripped = entry.removesuffix("/**")
+            self.assertFalse(
+                any(ch in glob_chars for ch in stripped),
+                msg=f"denyWrite wildcard other than trailing /** unsupported: {entry!r}",
+            )
+        for entry in deny_read:
+            resolved = (
+                entry
+                if entry.startswith("/")
+                else posixpath.normpath(f"/virtual-workspace/repo/{entry}")
+            )
+            first_part = next((p for p in resolved.split("/") if p), "")
+            self.assertTrue(first_part)
+            self.assertFalse(
+                any(ch in glob_chars for ch in first_part),
+                msg=f"denyRead first component wildcard unsupported on Linux/WSL2: {entry!r}",
+            )
+
+        self.assertEqual(
+            merge_gate._check_forbidden_broker_ports(".claude/settings.json", raw), []
+        )
+        for label, rx in merge_gate.TRIPWIRE_PATTERNS:
+            self.assertIsNone(
+                rx.search(raw),
+                msg=f".claude/settings.json triggered merge_gate tripwire {label!r}",
+            )
 
 
 if __name__ == "__main__":

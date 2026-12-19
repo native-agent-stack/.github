@@ -1,7 +1,7 @@
 {
   "schemaVersion": "4.0.0",
   "organization": "native-agent-stack",
-  "verifiedDate": "2026-12-18",
+  "verifiedDate": "2026-12-19",
   "studyWallDate": "2026-10-15",
   "executionFirewall": {
     "paperOnlyAutonomousExecution": true,
@@ -58,11 +58,10 @@
     }
   },
   "peerHarnesses": {
-    "P0_antigravity": "Google Antigravity (App 2.36.0 / CLI 1.5.20 / IDE 2.8.0 / Python SDK 0.1.24) + run_workflow + native swarm + direct upstream codebase-memory-mcp 0.12.1, xerj v1.0.0-rc.105, zizmor 1.33.1 & skillevaluator 1.2.1",
+    "P0_antigravity": "Google Antigravity (App 2.36.0 / CLI 1.6.0 / IDE 2.8.0 / Python SDK 0.1.24) + run_workflow + native swarm + direct upstream codebase-memory-mcp 0.12.1, xerj v1.0.0-rc.105, zizmor 1.33.1 & skillevaluator 1.4.0",
     "P1_claude_code": "Claude Code (Tier-0 Charter + direct upstream codebase-memory-mcp 0.12.1 & xerj v1.0.0-rc.105)",
     "P2_openai_codex": "OpenAI Codex CLI + direct upstream codebase-memory-mcp 0.12.1 & xerj v1.0.0-rc.105",
-    "P3_deepseek_harness": "DeepSeek Harness + 3-OS privacy gate + direct upstream codebase-memory-mcp 0.12.1 & xerj v1.0.0-rc.105",
-    "P4_orca_cockpit": "stablyai/orca v1.4.282 (local Orca.app CLI 1.4.280) isolated worktree supervisor (18 local Mac repos: dot-github, studio-org-dot-github, noesis, agy-sota-convergence, mac-sota-ecosystem, td-studio, compounding-research, illustration-studio, week9-pixel-studio, week10-sound-studio, week11-sound-lab, librarium, librarium-course, nas-ops, phoyo, and 3 air-gapped labs ai-systems-lab, systems-design-lab, Personal/studio)"
+    "P4_orca_cockpit": "stablyai/orca v1.4.314 (local Orca.app CLI 1.4.314) isolated worktree supervisor (18 local Mac repos: dot-github, studio-org-dot-github, noesis, agy-sota-convergence, mac-sota-ecosystem, td-studio, compounding-research, illustration-studio, week9-pixel-studio, week10-sound-studio, week11-sound-lab, librarium, librarium-course, nas-ops, phoyo, and 3 air-gapped labs ai-systems-lab, systems-design-lab, Personal/studio)"
   },
   "compoundingPromotionStages": [
     "STAGE_1_PREWALL_RESEARCH_LE_2026_10_15",
@@ -83,6 +82,9 @@
     "chartAssetDualProvenance": {
       "upstreamShelfPinVersion": "5.3.0",
       "upstreamShelfCommitPrefix": "c29c51e1",
+      "cooledUpstreamCandidateVersion": "5.4.0",
+      "cooledUpstreamCandidateCommitPrefix": "09f8159f",
+      "cooledUpstreamCandidatePublishedUtc": "2026-12-09T12:02:44Z",
       "deployedOfflineBrowserAssetVersion": "5.0.8",
       "deployedOfflineAssetSha256": "bcdca2a528db7c9b386918c99c544bde3eda3f0204ec2d23a64411d4cb4686c9"
     },
@@ -135,21 +137,21 @@
         "url": "https://github.com/seathatflowsinourveins/noesis",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "f7802e5a527fe901165d8c64c54f5a50112d44dc",
+        "commitSha": "ec50954d6c2f0c197b7dae4d53aa0802438c32ee",
         "role": "Tier-0 quantitative research and single-engine NautilusTrader successor to tier0-quant."
       },
       "mac-sota-ecosystem": {
         "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "39c24757599c321316533739ede236858c15a555",
+        "commitSha": "8f77af102c0d0e14afd903d30426e430aaa9be71",
         "role": "Apple Silicon workstation for general and creative AGY work, local Metal research, and optional Noesis federation."
       },
       "agy-sota-convergence": {
         "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
         "visibility": "public",
         "actionsEnabled": true,
-        "commitSha": "0ba3e61517fd4568b63204e98deb17df9cce9c7e",
+        "commitSha": "d4340680d3a5a6bebf821a4a8ccce162cf95bd3a",
         "role": "Google Antigravity practice, plugin pack, and convergence manifest."
       }
     },
@@ -1284,17 +1286,17 @@
   "canonicalOrcaLaneLeadsCount": 10,
   "preIpoOrcaRunId": "run_5c51382bc888",
   "workspacePracticeEcosystem": {
-    "verifiedDate": "2026-12-18",
+    "verifiedDate": "2026-12-19",
     "agy-sota-convergence": {
       "url": "https://github.com/seathatflowsinourveins/agy-sota-convergence",
       "visibility": "public",
       "version": "3.4.6",
-      "commitSha": "0ba3e61517fd4568b63204e98deb17df9cce9c7e",
-      "manifestSha256": "69e54108ff7b6ba5fa888effbc5094392506d43ace20a2687b0317e2bd9de4a8",
-      "manifestFileSha256": "cacd722318d3a9b7ef8158da239aee93e4479eae2cd36b111ce97df88decd859",
+      "commitSha": "d4340680d3a5a6bebf821a4a8ccce162cf95bd3a",
+      "manifestSha256": "8adac2f6bac27a04eb293a6ec2a1ac7eea34b047bdf3773e505374c794729dfa",
+      "manifestFileSha256": "3abe4af4e9f686857d29cbee1b8df1440696c825cb8d85da5b15db5e132ff972",
       "liveCiRuns": {
-        "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50254625636",
-        "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50254624318"
+        "sotaConvergenceGates": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50509676290",
+        "sotaDocsPortalBuild": "https://github.com/seathatflowsinourveins/agy-sota-convergence/actions/runs/50509675938"
       },
       "trackedFiles": 114,
       "manifestGates": "18/18",
@@ -1329,12 +1331,13 @@
     "noesis": {
       "url": "https://github.com/seathatflowsinourveins/noesis",
       "visibility": "public",
-      "commitSha": "f7802e5a527fe901165d8c64c54f5a50112d44dc",
+      "commitSha": "ec50954d6c2f0c197b7dae4d53aa0802438c32ee",
       "riskPySha256": "ad8071dcd4196c4c529c02107114ebfdda6692bc9d7c220031f1b19ea3e4d847",
       "liveCiRuns": {
-        "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50318006599",
-        "tier0SotaSecurity": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50318006823"
+        "pushOnMain": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50512228747",
+        "tier0SotaSecurity": "https://github.com/seathatflowsinourveins/noesis/actions/runs/50512228756"
       },
+      "dec2026StarredReposConvergence": "Verified 2026-12-19T04:45Z across 4 active repos (noesis@64273b0d, mac-sota-ecosystem@d97e3416, agy-sota-convergence@0ba3e615, dot-github); earned-trigger watches: meridianlabs-ai/inspect_scout 0.7.1 (10.3d), meridianlabs-ai/inspect_swe 0.3.5 (10.3d), pschanely/hypothesis-crosshair 0.0.33 (17.2d), open-telemetry/semantic-conventions v1.46.0 (<7d held; 0.67b1+1.46.1 pinned), apple/container 1.8.0 (<7d held), mlx-lm 0.32.2 + xgrammar 0.2.9 (embeddings-only GPU); SPDX exclusions: stablyai/orca-plugins (NONE), NVIDIA-NeMo/Guardrails (NOASSERTION); falsified overlaps: hatchet 1.46.1, dapr-agents 1.2.0, google/adk-python (deferred ref), lm-evaluation-harness 0.4.13, OpenByteInc/QuantDinger v7.1.1 & hummingbot v2.18.0 (Layer-B only).",
       "role": "Active public Tier-0 quantitative trading & research successor on GitHub (79f3deed, PR #104-#134 merged incl. #123 exponential 422 backoff, #125 AGENTS.md 11L/1355c/0<!-- budget + gemini-3-pro test alignment, and PIT tier0.conviction-universe-rank.v1 6/6 PROMOTE; Mac dirty=0, CI 46345064324/46345064425 green, ibkr-paper running/healthy on 127.0.0.1:4002; risk.py SHA-256 unchanged, live_execution_enabled=False; all workflows hardened with step-security/harden-runner v2.23.0 + top-level permissions: {} + environment: sota-automation, sha_pinning_required=true, protect-main ruleset #28138316, secret_scanning + push_protection + dependabot_security_updates enabled, zero yfinance imports, zizmor rc=0, actionlint rc=0, MAC_BROKER_PORTS=0)",
       "shaPinningRequired": true
     },
@@ -1499,20 +1502,20 @@
       "gitleaksLinuxX64Sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
       "zizmorPin": "v1.33.1",
       "zizmorLinuxX64Sha256": "3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43",
-      "skillEvaluatorPin": "1.2.1",
+      "skillEvaluatorPin": "1.4.0",
       "zensicalPin": "0.1.4",
-      "orcaPin": "v1.4.282",
+      "orcaPin": "v1.4.314",
       "orcaLicense": "MIT",
-      "agyCliPin": "1.5.20"
+      "agyCliPin": "1.6.0"
     },
     "mac-sota-ecosystem": {
       "url": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem",
       "visibility": "public",
-      "commitSha": "39c24757599c321316533739ede236858c15a555",
+      "commitSha": "8f77af102c0d0e14afd903d30426e430aaa9be71",
       "rulesetId": 28352960,
       "shaPinningRequired": true,
       "liveCiRuns": {
-        "ci": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem/actions/runs/50023144751"
+        "ci": "https://github.com/seathatflowsinourveins/mac-sota-ecosystem/actions/runs/50519769991"
       },
       "role": "Active public Sovereign Apple Silicon Mac SOTA Ecosystem (8ee2df59, PR #12-#20 merged: PR #18 Layer-A vs Layer-B ADR-0006 clarification aligned with noesis-atelier/.github ADR-0002, PR #20 upstream drift monitor + Orca automations, CI 46343114809, 55 passed, VERIFY_CLEAN_INSTALL_LAYERS_OK=1, PASS=37 WARN=0 FAIL=0, 11/11 prek, xerj :9200 fresh; workflows hardened with step-security/harden-runner v2.23.0 on Linux+macOS & aligned jdx/mise-action v5.3.0, protect-main ruleset #28352960, sha_pinning_required=true, secret_scanning + push_protection + dependabot_security_updates enabled, zizmor --persona=pedantic rc=0, actionlint rc=0, MAC_HYGIENE_RC=0)"
     }
